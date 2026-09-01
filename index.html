@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Syed Saad Hasan Emad — Senior ML Engineer &amp; AI Researcher</title>
+  <meta name="description" content="Senior ML engineer and applied researcher. 1st place, MediaEval Medico 2026. I ship production AI end to end: computer vision, LLMs, and AWS cloud.">
+  <meta name="keywords" content="machine learning engineer, AI researcher, computer vision, LLMs, RAG, MediaEval Medico 2026, MLOps, AWS">
+  <meta name="author" content="Syed Saad Hasan Emad">
+  <link rel="canonical" href="https://saademad200.github.io/">
+
+  <!-- Theme colour follows the current theme; updated by the inline script + toggle -->
+  <meta name="theme-color" content="#0A0C10">
+
+  <!-- Favicon: the amber registration diamond, inline so there is no extra request -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A0C10'/%3E%3Crect x='9.5' y='9.5' width='13' height='13' fill='%23FFB84D' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Syed Saad Hasan Emad — Senior ML Engineer &amp; AI Researcher">
+  <meta property="og:description" content="Senior ML engineer and applied researcher. 1st place, MediaEval Medico 2026. I ship production AI end to end.">
+  <meta property="og:url" content="https://saademad200.github.io/">
+  <meta property="og:image" content="https://saademad200.github.io/assets/portrait-white.png">
+
+  <!--
+    Set the theme BEFORE first paint to avoid a flash of the wrong palette, and
+    drop the no-js class so JS-only affordances (the mobile menu button) show.
+    Default is ALWAYS dark for first-time visitors — OS prefers-color-scheme is
+    intentionally NOT consulted; only a previously saved choice overrides it.
+    Wrapped in try/catch because localStorage can throw in private-mode /
+    sandboxed contexts. The theme-colour meta is synced here so it isn't stale
+    before main.js runs (the toggles' aria state is synced once they exist, just
+    before main.js — see the inline script at the end of <body>).
+  -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.remove('no-js');
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) { /* keep the default dark theme */ }
+      d.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#FBFAF8' : '#0A0C10');
+    })();
+  </script>
+
+  <!-- Preload the fonts that paint the LCP text (headline + lead + kicker) -->
+  <link rel="preload" href="assets/fonts/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================== NAV ============================== -->
+  <header class="nav" id="top">
+    <div class="nav__inner container">
+      <a class="nav__brand" href="#top" aria-label="Saad — back to top">saad</a>
+
+      <nav class="nav__links" id="navPanel" aria-label="Primary">
+        <ul class="nav__list" id="navList">
+          <li><a class="nav__link" href="#about"      data-nav="about">about</a></li>
+          <li><a class="nav__link" href="#experience" data-nav="experience">experience</a></li>
+          <li><a class="nav__link" href="#work"       data-nav="work">work</a></li>
+          <li><a class="nav__link" href="#research"   data-nav="research">research</a></li>
+          <li><a class="nav__link" href="#contact"    data-nav="contact">contact</a></li>
+        </ul>
+        <!-- The amber active-section tick slides under the current link (JS) -->
+        <span class="nav__tick" id="navTick" aria-hidden="true"></span>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" type="button"
+                aria-pressed="false" aria-label="Switch to light theme" title="Toggle theme">
+          <!-- sun + moon are swapped by CSS on [data-theme] -->
+          <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/>
+              <line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/>
+              <line x1="5.2" y1="5.2" x2="7" y2="7"/><line x1="17" y1="17" x2="18.8" y2="18.8"/>
+              <line x1="18.8" y1="5.2" x2="17" y2="7"/><line x1="7" y1="17" x2="5.2" y2="18.8"/>
+            </g>
+          </svg>
+        </button>
+
+        <a class="btn btn--ghost nav__cv" href="assets/Syed_Saad_Hasan_Emad_CV.pdf" download>
+          <span class="btn__glyph" aria-hidden="true">↓</span> CV
+        </a>
+
+        <button class="nav__menu-btn" id="menuBtn" type="button"
+                aria-expanded="false" aria-controls="navPanel" aria-label="Open menu">menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-name">
+      <!-- Decorative calibration field; CSS dot-grid shows through when JS is off -->
+      <canvas class="hero__field" id="heroField" aria-hidden="true"></canvas>
+
+      <figure class="hero__portrait">
+        <img src="assets/portrait.png" alt="Syed Saad Hasan Emad"
+             width="492" height="507" decoding="async" fetchpriority="high">
+        <span class="hero__grain" aria-hidden="true"></span>
+        <span class="hero__ticks" aria-hidden="true"></span>
+      </figure>
+
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="hero__content container">
+        <p class="kicker hero__kicker">SENIOR ML ENGINEER · AI RESEARCHER</p>
+        <h1 class="display" id="hero-name">Syed Saad Hasan Emad</h1>
+        <p class="lead hero__lead">
+          Senior ML engineer who ships whole systems and wins on hard problems.
+          I build production AI end to end, from the model to the FastAPI service to the AWS infrastructure.
+        </p>
+
+        <p class="hero__badge">
+          <span class="award-badge">
+            <span class="award-badge__mark" aria-hidden="true"></span>
+            1ST PLACE
+          </span>
+          <span class="hero__badge-text">Task&nbsp;2 — MediaEval Medico 2026 · calibrated, safety-aware medical VQA</span>
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">
+            <span class="btn__glyph" aria-hidden="true">→</span> Get in touch
+          </a>
+          <a class="btn btn--ghost" href="assets/Syed_Saad_Hasan_Emad_CV.pdf" download>
+            <span class="btn__glyph" aria-hidden="true">↓</span> Download CV
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ABOUT ============================== -->
+    <section class="section" id="about" aria-labelledby="about-h">
+      <div class="container section__grid">
+        <div class="rail" aria-hidden="true"><span class="rail__index">01</span></div>
+        <div class="section__body">
+          <p class="kicker section__kicker">01 <span class="dash">—</span> ABOUT</p>
+          <h2 class="h1" id="about-h">Measure, calibrate, ship.</h2>
+          <div class="prose">
+            <p class="lead">
+              I am a senior ML engineer and applied researcher. My work runs the full span of a real
+              system: the model, the backend services that serve it, and the cloud infrastructure that
+              keeps it running. I started in computer vision — detection, tracking, pose, segmentation —
+              and now work across LLMs, RAG, document AI, and calibrated, uncertainty-aware ML.
+            </p>
+            <p>
+              The through-line is rigor. My award-winning research is about ML that knows when to trust
+              itself: distribution-free uncertainty, reliable explanations, calibrated answers. Not
+              accuracy chasing on a leaderboard, but systems that behave when it matters. I like problems
+              that are well specified and hard, and I like shipping the whole thing rather than handing
+              off a notebook.
+            </p>
+          </div>
+
+          <ul class="readouts" aria-label="At a glance">
+            <li><span class="readouts__k">FOCUS</span><span class="readouts__v">CALIBRATED / UNCERTAINTY-AWARE ML</span></li>
+            <li><span class="readouts__k">SPAN</span><span class="readouts__v">MODEL · BACKEND · CLOUD</span></li>
+            <li><span class="readouts__k">MS DATA SCIENCE</span><span class="readouts__v">IBA KARACHI · CGPA 3.96</span></li>
+            <li><span class="readouts__k">BE COMPUTER SYSTEMS</span><span class="readouts__v">NED UNIVERSITY · CGPA 3.882 · 8TH POSITION</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== EXPERIENCE ============================== -->
+    <section class="section" id="experience" aria-labelledby="exp-h">
+      <div class="container section__grid">
+        <div class="rail" aria-hidden="true"><span class="rail__index">02</span></div>
+        <div class="section__body">
+          <p class="kicker section__kicker">02 <span class="dash">—</span> EXPERIENCE</p>
+          <h2 class="h1" id="exp-h">Where I&#39;ve built.</h2>
+
+          <ol class="timeline">
+            <li class="tl">
+              <div class="tl__meta">
+                <span class="tl__date">SEP 2024 — PRESENT</span>
+                <span class="tl__node tl__node--current" aria-hidden="true"></span>
+              </div>
+              <div class="tl__content">
+                <h3 class="h3 tl__title">Senior ML Engineer</h3>
+                <p class="tl__org">Couro <span class="tl__loc">· US company · remote</span> <span class="tag tag--flag">FLAGSHIP</span></p>
+                <p class="tl__body">
+                  My flagship role. I build production systems across ML, backend, and cloud DevOps for a
+                  sports AI platform: FastAPI services for video upload, processing orchestration, model
+                  inference, and result delivery, on AWS with blue/green deployments and scalable
+                  workflows for pose estimation and athlete performance analysis.
+                </p>
+                <ul class="taglist" aria-label="Stack">
+                  <li class="tag">FastAPI</li><li class="tag">AWS ECS</li><li class="tag">Fargate</li>
+                  <li class="tag">SageMaker</li><li class="tag">S3</li><li class="tag">CloudFront</li>
+                  <li class="tag">Cognito</li><li class="tag">DynamoDB</li><li class="tag">Terraform</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="tl">
+              <div class="tl__meta">
+                <span class="tl__date">SEP 2022 — SEP 2024</span>
+                <span class="tl__node" aria-hidden="true"></span>
+              </div>
+              <div class="tl__content">
+                <h3 class="h3 tl__title">Software Engineer</h3>
+                <p class="tl__org">Folio3 <span class="tl__loc">· US company · remote</span></p>
+                <p class="tl__body">
+                  Led computer vision and MLOps: object segmentation, logo classification, brand
+                  visibility analysis, and real-time tracking, with the pipelines and cloud
+                  infrastructure to run them at scale.
+                </p>
+                <ul class="taglist" aria-label="Stack">
+                  <li class="tag">AWS ECS</li><li class="tag">Fargate</li><li class="tag">Lambda</li>
+                  <li class="tag">SageMaker</li><li class="tag">SQS</li><li class="tag">API Gateway</li>
+                  <li class="tag">CloudWatch</li><li class="tag">Kafka</li><li class="tag">Celery</li>
+                  <li class="tag">Redis</li><li class="tag">ClearML</li><li class="tag">Docker</li>
+                  <li class="tag">ONNX</li><li class="tag">TensorRT</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="tl">
+              <div class="tl__meta">
+                <span class="tl__date">MAR 2022 — AUG 2022</span>
+                <span class="tl__node" aria-hidden="true"></span>
+              </div>
+              <div class="tl__content">
+                <h3 class="h3 tl__title">Associate Software Engineer</h3>
+                <p class="tl__org">Folio3</p>
+                <p class="tl__body">
+                  Built real-time license plate detection with ONNX and TensorRT, plus a PyQt application
+                  for testing, visualization, and deployment validation.
+                </p>
+                <ul class="taglist" aria-label="Stack">
+                  <li class="tag">ONNX</li><li class="tag">TensorRT</li><li class="tag">PyQt</li><li class="tag">OpenCV</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PROJECTS / WORK ============================== -->
+    <section class="section" id="work" aria-labelledby="work-h">
+      <div class="container section__grid">
+        <div class="rail" aria-hidden="true"><span class="rail__index">03</span></div>
+        <div class="section__body">
+          <p class="kicker section__kicker">03 <span class="dash">—</span> SELECTED WORK</p>
+          <h2 class="h1" id="work-h">Systems, shipped.</h2>
+
+          <div class="cards">
+            <!-- ----- PUBLIC, clickable tiles (whole card is a real link) ----- -->
+            <a class="card card--link" href="https://github.com/saademad200/tesseract-caprock" target="_blank" rel="noopener">
+              <div class="card__top">
+                <span class="card__idcat">
+                  <span class="card__index">P-01</span>
+                  <span class="card__cat">RESEARCH</span>
+                </span>
+                <span class="card__meta-right">
+                  <span class="status status--public">PUBLIC <span aria-hidden="true">↗</span></span>
+                </span>
+              </div>
+              <h3 class="h3 card__title">Differentiable Multi-Physics Simulation</h3>
+              <p class="card__body">
+                Tesseract Hackathon 2026 (Track 02): CO₂-storage caprock integrity from satellite InSAR
+                uplift. Three solvers with different derivative methods composed into one end-to-end
+                differentiable function for inverse modeling.
+              </p>
+              <p class="card__metric">3 TESSERACTS · 1 DIFFERENTIABLE PIPELINE</p>
+              <p class="card__stackline">Julia · JAX · C++ · Python</p>
+              <span class="card__link" aria-hidden="true">→ github.com/saademad200/tesseract-caprock</span>
+              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
+            </a>
+
+            <a class="card card--link" href="https://github.com/saademad200/ai-contact-center-starter-kit" target="_blank" rel="noopener">
+              <div class="card__top">
+                <span class="card__idcat">
+                  <span class="card__index">P-02</span>
+                  <span class="card__cat">AGENTS</span>
+                </span>
+                <span class="card__meta-right">
+                  <span class="card__stars" aria-label="4 GitHub stars">★ 4</span>
+                  <span class="status status--public">PUBLIC <span aria-hidden="true">↗</span></span>
+                </span>
+              </div>
+              <h3 class="h3 card__title">Agentic AI Support Backend</h3>
+              <p class="card__body">
+                Production agentic RAG backend: OpenAI tool-calling with an extensible tool registry,
+                RAG over a knowledge base, observability, and human-escalation — deployed on AWS with
+                Terraform IaC.
+              </p>
+              <p class="card__metric">TOOL-CALLING + RAG + AWS IaC</p>
+              <p class="card__stackline">FastAPI · OpenAI · RAG · Docker · Terraform</p>
+              <span class="card__link" aria-hidden="true">→ github.com/saademad200/ai-contact-center-starter-kit</span>
+              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
+            </a>
+
+            <a class="card card--link" href="https://github.com/saademad200/arc-whitebox" target="_blank" rel="noopener">
+              <div class="card__top">
+                <span class="card__idcat">
+                  <span class="card__index">P-03</span>
+                  <span class="card__cat">RESEARCH</span>
+                </span>
+                <span class="card__meta-right">
+                  <span class="status status--public">PUBLIC <span aria-hidden="true">↗</span></span>
+                </span>
+              </div>
+              <h3 class="h3 card__title">arc-whitebox</h3>
+              <p class="card__body">
+                White-box neuron-activation estimator with a spec-parity test harness: two independent
+                implementations cross-checked against a written specification, so the tests prove the math.
+              </p>
+              <p class="card__metric">TWO IMPLS CROSS-CHECKED vs SPEC</p>
+              <p class="card__stackline">Python</p>
+              <span class="card__link" aria-hidden="true">→ github.com/saademad200/arc-whitebox</span>
+              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
+            </a>
+
+            <a class="card card--link" href="https://github.com/saademad200/RAG-Based-QA" target="_blank" rel="noopener">
+              <div class="card__top">
+                <span class="card__idcat">
+                  <span class="card__index">P-04</span>
+                  <span class="card__cat">DOC AI</span>
+                </span>
+                <span class="card__meta-right">
+                  <span class="status status--public">PUBLIC <span aria-hidden="true">↗</span></span>
+                </span>
+              </div>
+              <h3 class="h3 card__title">Medical RAG-QA</h3>
+              <p class="card__body">
+                Retrieval-augmented medical QA built around a formal evaluation harness — retrieval and
+                answer quality measured, not assumed. Hybrid search over Qdrant, multiple chunking
+                strategies benchmarked. Dockerized, Streamlit UI.
+              </p>
+              <p class="card__metric">RETRIEVAL QUALITY MEASURED</p>
+              <p class="card__stackline">LangChain · Qdrant · Docker · Streamlit</p>
+              <span class="card__link" aria-hidden="true">→ github.com/saademad200/RAG-Based-QA</span>
+              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
+            </a>
+
+            <a class="card card--link" href="https://github.com/saademad200/forge-saas-foundation" target="_blank" rel="noopener">
+              <div class="card__top">
+                <span class="card__idcat">
+                  <span class="card__index">P-05</span>
+                  <span class="card__cat">INFRA</span>
+                </span>
+                <span class="card__meta-right">
+                  <span class="status status--public">PUBLIC <span aria-hidden="true">↗</span></span>
+                </span>
+              </div>
+              <h3 class="h3 card__title">AI-Native SaaS Foundation</h3>
+              <p class="card__body">
+                A production-grade, reusable, AI-native full-stack foundation for building multi-tenant
+                AI SaaS apps fast.
+              </p>
+              <p class="card__metric">REUSABLE MULTI-TENANT FOUNDATION</p>
+              <p class="card__stackline">TypeScript · full-stack</p>
+              <span class="card__link" aria-hidden="true">→ github.com/saademad200/forge-saas-foundation</span>
+              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
+            </a>
+
+            <a class="card card--link" href="https://github.com/saademad200/CARES-MedVQA" target="_blank" rel="noopener">
+              <div class="card__top">
+                <span class="card__idcat">
+                  <span class="card__index">P-06</span>
+                  <span class="card__cat">RESEARCH</span>
+                </span>
+                <span class="card__meta-right">
+                  <span class="status status--public">PUBLIC <span aria-hidden="true">↗</span></span>
+                </span>
+              </div>
+              <h3 class="h3 card__title">Trustworthy Medical VQA (CARES)</h3>
+              <p class="card__body">
+                The award-winning gastrointestinal VQA work: calibrated, aspect-reliable explanations
+                with safety-aware abstention that holds under distribution shift. Ties the Publications
+                section to real code.
+              </p>
+              <p class="card__metric">1ST PLACE · MEDIAEVAL MEDICO 2026</p>
+              <p class="card__stackline">PyTorch · Computer Vision</p>
+              <span class="card__link" aria-hidden="true">→ github.com/saademad200/CARES-MedVQA</span>
+              <span class="card__paper">paper · MediaEval Medico 2026 (Task 2) · paper9.pdf</span>
+              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
+            </a>
+
+            <!-- ----- COMPANY / NDA tiles: NON-interactive, no link, no hover affordance ----- -->
+            <article class="card card--company">
+              <div class="card__top">
+                <span class="card__idcat">
+                  <span class="card__index">P-07</span>
+                  <span class="card__cat">VISION</span>
+                </span>
+                <span class="card__meta-right">
+                  <span class="status status--company">COMPANY · NDA</span>
+                </span>
+              </div>
+              <h3 class="h3 card__title">Couro — Sports AI Platform</h3>
+              <p class="card__body">
+                Senior ML Engineer on a production sports-AI platform: FastAPI services for video upload,
+                processing orchestration, model inference and delivery, plus computer-vision pose
+                estimation and athlete performance analysis on AWS with Terraform and blue/green releases.
+              </p>
+              <p class="card__metric">POSE + PERFORMANCE, IN PRODUCTION</p>
+              <p class="card__stackline">FastAPI · AWS · Computer Vision · Terraform</p>
+              <span class="card__private">Private — available on request</span>
+            </article>
+
+            <article class="card card--company">
+              <div class="card__top">
+                <span class="card__idcat">
+                  <span class="card__index">P-08</span>
+                  <span class="card__cat">VISION</span>
+                </span>
+                <span class="card__meta-right">
+                  <span class="status status--company">COMPANY · NDA</span>
+                </span>
+              </div>
+              <h3 class="h3 card__title">Brand &amp; Logo Detection at Scale (Athletia)</h3>
+              <p class="card__body">
+                Sponsor/brand-logo detection with incremental-learning YOLOv8 managing 1,900+ logo
+                classes and multi-object tracking, wired into a Terraform-provisioned, SQS-autoscaled
+                AWS pipeline.
+              </p>
+              <p class="card__metric">1,900+ LOGO CLASSES</p>
+              <p class="card__stackline">YOLOv8 · AWS · Terraform · Python</p>
+              <span class="card__private">Private — available on request</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PUBLICATIONS / RESEARCH (the peak) ============================== -->
+    <section class="section section--research" id="research" aria-labelledby="res-h">
+      <div class="container section__grid">
+        <div class="rail" aria-hidden="true"><span class="rail__index">04</span></div>
+        <div class="section__body">
+          <p class="kicker section__kicker">04 <span class="dash">—</span> PUBLICATIONS · 2026</p>
+          <h2 class="h1" id="res-h">Research that wins.</h2>
+
+          <div class="pubs">
+            <article class="pub">
+              <div class="pub__badge">
+                <span class="award-badge award-badge--lg">
+                  <span class="award-badge__mark" aria-hidden="true"></span>
+                  1ST PLACE
+                </span>
+                <span class="award-badge__sub">TASK 2</span>
+              </div>
+              <div class="pub__main">
+                <p class="kicker pub__venue">MEDIAEVAL MEDICO 2026</p>
+                <h3 class="pub__title">Calibrated Aspect-Reliable Explanations &amp; Safety for Gastrointestinal VQA</h3>
+                <div class="conf" aria-hidden="true"><span class="conf__fill"></span></div>
+                <p class="pub__gist">
+                  A frozen-backbone system with a training-free reliability layer that knows when to trust
+                  its own answers, delivering calibrated, safety-aware responses to medical visual
+                  questions. It won its task.
+                </p>
+                <a class="link pub__link" href="https://2026.multimediaeval.com/paper9.pdf" target="_blank" rel="noopener"
+                   aria-label="Read the MediaEval Medico 2026 paper (PDF)">
+                  → read paper (PDF)
+                </a>
+              </div>
+            </article>
+
+            <article class="pub">
+              <div class="pub__badge">
+                <span class="award-badge award-badge--lg">
+                  <span class="award-badge__mark" aria-hidden="true"></span>
+                  HIGHEST F1
+                </span>
+                <span class="award-badge__sub">OPEN RUN</span>
+              </div>
+              <div class="pub__main">
+                <p class="kicker pub__venue">MEDIAEVAL SYNTHETIC IMAGE 2026</p>
+                <h3 class="pub__title">Multi-Backbone Frozen Features &amp; OOF-Stacked Ensembling for Synthetic Images</h3>
+                <div class="conf" aria-hidden="true"><span class="conf__fill"></span></div>
+                <p class="pub__gist">
+                  Detecting synthetic images by stacking frozen features from multiple backbones into an
+                  out-of-fold ensemble, an approach that posted the highest F1 of any open run on the task.
+                </p>
+                <a class="link pub__link" href="https://2026.multimediaeval.com/paper10.pdf" target="_blank" rel="noopener"
+                   aria-label="Read the MediaEval Synthetic Image 2026 paper (PDF)">
+                  → read paper (PDF)
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SKILLS + CREDENTIALS + ACHIEVEMENTS ============================== -->
+    <section class="section" id="skills" aria-labelledby="skills-h">
+      <div class="container section__grid">
+        <div class="rail" aria-hidden="true"><span class="rail__index">05</span></div>
+        <div class="section__body">
+          <p class="kicker section__kicker">05 <span class="dash">—</span> SKILLS</p>
+          <h2 class="h1" id="skills-h">The calibrated matrix.</h2>
+
+          <div class="matrix">
+            <div class="matrix__group matrix__group--domains">
+              <p class="matrix__label">DOMAINS</p>
+              <ul class="chips chips--primary" aria-label="Domains">
+                <li class="chip chip--primary">Computer vision</li>
+                <li class="chip chip--primary">LLMs &amp; RAG</li>
+                <li class="chip chip--primary">Document AI</li>
+                <li class="chip chip--primary">MLOps</li>
+                <li class="chip chip--primary">Calibrated / uncertainty-aware ML</li>
+              </ul>
+              <p class="matrix__note">Computer vision spans detection · tracking · pose · segmentation.</p>
+            </div>
+            <div class="matrix__group">
+              <p class="matrix__label">ML &amp; AI</p>
+              <ul class="chips" aria-label="ML and AI">
+                <li class="chip">PyTorch</li><li class="chip">TensorFlow</li><li class="chip">Hugging Face</li>
+                <li class="chip">LangChain</li><li class="chip">ONNX</li><li class="chip">OpenCV</li>
+                <li class="chip">FastAPI</li><li class="chip">Streamlit</li>
+              </ul>
+            </div>
+            <div class="matrix__group">
+              <p class="matrix__label">CLOUD (AWS)</p>
+              <ul class="chips" aria-label="Cloud (AWS)">
+                <li class="chip">ECS</li><li class="chip">Fargate</li><li class="chip">Lambda</li>
+                <li class="chip">SageMaker</li><li class="chip">API Gateway</li><li class="chip">DynamoDB</li>
+                <li class="chip">SQS</li><li class="chip">SNS</li><li class="chip">ECR</li>
+                <li class="chip">S3</li><li class="chip">CloudFront</li><li class="chip">CloudWatch</li><li class="chip">Cognito</li>
+              </ul>
+            </div>
+            <div class="matrix__group">
+              <p class="matrix__label">INFRASTRUCTURE &amp; DATA</p>
+              <ul class="chips" aria-label="Infrastructure and data">
+                <li class="chip">Terraform</li><li class="chip">Docker</li><li class="chip">Kafka</li>
+                <li class="chip">Celery</li><li class="chip">Redis</li><li class="chip">ClearML</li><li class="chip">TensorRT</li>
+              </ul>
+            </div>
+            <div class="matrix__group">
+              <p class="matrix__label">LANGUAGES</p>
+              <ul class="chips" aria-label="Languages">
+                <li class="chip">Python</li><li class="chip">SQL</li><li class="chip">Bash / Shell</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Credentials: each a verifiable, clickable link -->
+          <div class="credentials">
+            <p class="kicker credentials__kicker">CREDENTIALS <span class="dash">—</span> VERIFIABLE</p>
+            <ul class="cred__list">
+              <li><a class="cred" href="https://www.credly.com/badges/b58bf793-73c3-49ac-a3df-df351e534b11/" target="_blank" rel="noopener">
+                <span class="cred__name">AWS Machine Learning – Specialty</span>
+                <span class="cred__src">Credly <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="cred" href="https://coursera.org/share/4a66cfd9c6143d218d8a0e964ce7f96c" target="_blank" rel="noopener">
+                <span class="cred__name">Deep Learning Specialization</span>
+                <span class="cred__src">Coursera <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="cred" href="https://coursera.org/share/758ef08c2eabd5f60d5bef72449da1d1" target="_blank" rel="noopener">
+                <span class="cred__name">Machine Learning — Stanford University</span>
+                <span class="cred__src">Coursera <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="cred" href="https://coursera.org/share/3d96743ed5b3367afd6aa6d3e63e10be" target="_blank" rel="noopener">
+                <span class="cred__name">Machine Learning in Production</span>
+                <span class="cred__src">Coursera <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="cred" href="https://confirm.udacity.com/e/efbbec18-ee8f-11ed-97e6-773b220a4aa9" target="_blank" rel="noopener">
+                <span class="cred__name">ML Fundamentals Nanodegree</span>
+                <span class="cred__src">Udacity <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="cred" href="https://graduation.udacity.com/confirm/UDPFRTDM" target="_blank" rel="noopener">
+                <span class="cred__name">AI Programming with Python Nanodegree</span>
+                <span class="cred__src">Udacity <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="cred" href="https://www.credly.com/badges/b2b7fe1b-9eb6-4319-8760-283982016790" target="_blank" rel="noopener">
+                <span class="cred__name">MTA 98-381 — Python</span>
+                <span class="cred__src">Credly <span aria-hidden="true">↗</span></span></a></li>
+              <li><a class="cred" href="https://drive.google.com/file/d/1jGXDcS3A8ger_KXvB3EtUBOV5-XiDnty/view" target="_blank" rel="noopener">
+                <span class="cred__name">Image Processing &amp; Computer Vision</span>
+                <span class="cred__src">Certificate <span aria-hidden="true">↗</span></span></a></li>
+            </ul>
+          </div>
+
+          <!-- Achievements -->
+          <div class="achievements">
+            <p class="kicker achievements__kicker">ACHIEVEMENTS</p>
+            <ul class="ach__list">
+              <li><span class="ach__mark" aria-hidden="true"></span><span class="ach__place">PRIZE</span> NVIDIA Nemotron Model Reasoning Challenge — Progress Prize</li>
+              <li><span class="ach__mark" aria-hidden="true"></span><span class="ach__place">1ST</span> Folio3 Coding Champs</li>
+              <li><span class="ach__mark" aria-hidden="true"></span><span class="ach__place">1ST</span> Folio3 AI ACES</li>
+              <li><span class="ach__mark" aria-hidden="true"></span><span class="ach__place">2ND</span> AIC Kaggle Competition</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-h">
+      <div class="container section__grid">
+        <div class="rail" aria-hidden="true"><span class="rail__index">06</span></div>
+        <div class="section__body">
+          <p class="kicker section__kicker">06 <span class="dash">—</span> CONTACT</p>
+          <h2 class="h1" id="contact-h">Let&#39;s talk.</h2>
+          <p class="lead prose">
+            I&#39;m open to senior ML and applied research work, and to hard, well-specified problems in
+            general. The fastest way to reach me is email or LinkedIn.
+          </p>
+
+          <div class="contact__grid">
+            <ul class="contact__links">
+              <li><a class="contact__link" href="mailto:syedsaadhasanemad2000@gmail.com">
+                <span class="contact__k">EMAIL <span aria-hidden="true">→</span></span>
+                <span class="contact__v">syedsaadhasanemad2000@gmail.com</span></a></li>
+              <li><a class="contact__link" href="https://linkedin.com/in/saademad" target="_blank" rel="noopener">
+                <span class="contact__k">LINKEDIN <span aria-hidden="true">→</span></span>
+                <span class="contact__v">linkedin.com/in/saademad</span></a></li>
+              <li><a class="contact__link" href="https://github.com/saademad200" target="_blank" rel="noopener">
+                <span class="contact__k">GITHUB <span aria-hidden="true">→</span></span>
+                <span class="contact__v">github.com/saademad200</span></a></li>
+            </ul>
+
+            <div class="contact__cv">
+              <a class="btn btn--primary btn--block" href="assets/Syed_Saad_Hasan_Emad_CV.pdf" download>
+                <span class="btn__glyph" aria-hidden="true">↓</span> Download CV (PDF)
+              </a>
+              <p class="contact__avail">
+                <span class="contact__avail-dot" aria-hidden="true"></span>
+                <span>Available for senior ML / applied research work</span>
+              </p>
+              <p class="contact__avail-meta">KARACHI, PK · UTC+5 · REMOTE</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__coords">KARACHI, PK · 24.86°N 67.01°E · UTC+5 · REMOTE</p>
+      <div class="footer__right">
+        <button class="theme-toggle theme-toggle--footer" id="themeToggleFooter" type="button"
+                aria-pressed="false" aria-label="Switch to light theme" title="Toggle theme">
+          <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/>
+              <line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/>
+              <line x1="5.2" y1="5.2" x2="7" y2="7"/><line x1="17" y1="17" x2="18.8" y2="18.8"/>
+              <line x1="18.8" y1="5.2" x2="17" y2="7"/><line x1="7" y1="17" x2="5.2" y2="18.8"/>
+            </g>
+          </svg>
+          <span class="theme-toggle__label">theme</span>
+        </button>
+        <p class="footer__copy">© <span id="year">2026</span> Syed Saad Hasan Emad</p>
+      </div>
+    </div>
+  </footer>
+
+  <!--
+    Sync the theme toggles' aria-pressed/label to the resolved theme now that
+    both buttons exist in the DOM, so assistive tech never reads a stale state
+    in the window before the deferred main.js runs. (data-theme + theme-color
+    were already set in the <head> script above.)
+  -->
+  <script>
+    (function () {
+      var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      var ids = ['themeToggle', 'themeToggleFooter'];
+      for (var i = 0; i < ids.length; i++) {
+        var b = document.getElementById(ids[i]);
+        if (!b) continue;
+        b.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+        b.setAttribute('aria-label', 'Switch to ' + (isLight ? 'dark' : 'light') + ' theme');
+      }
+    })();
+  </script>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
