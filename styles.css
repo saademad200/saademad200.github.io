@@ -553,6 +553,8 @@ a.card { text-decoration: none; color: inherit; cursor: pointer; }
   white-space: nowrap; flex: none;
 }
 .status--public { color: var(--accent); background: var(--accent-dim); border: 1px solid var(--accent-line); }
+/* PRIVATE and COMPANY · NDA read as muted — never amber, never "available" */
+.status--private,
 .status--company { color: var(--text-3); background: var(--surface-2); border: 1px solid var(--line); }
 
 /* One metric readout + one stack line (replaces the old chip + tag rows) */
@@ -576,14 +578,14 @@ a.card { text-decoration: none; color: inherit; cursor: pointer; }
   font-size: .6875rem; letter-spacing: .04em; color: var(--text-3);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Company / NDA tiles — non-interactive: no lift, no top bar, no ticks (none in markup) */
-.card--company { cursor: default; }
-.card--company:hover, .card--company:focus-within { border-color: var(--line); transform: none; }
-.card--company:hover::before, .card--company:focus-within::before { width: 0; }
-.card__private {
-  margin-top: auto; padding-top: var(--s-6); font-family: var(--font-mono);
-  font-size: .8125rem; letter-spacing: .02em; color: var(--text-3);
-}
+/* PRIVATE + COMPANY · NDA tiles — non-interactive: no lift, no top bar, no ticks (none in markup) */
+.card--static { cursor: default; }
+.card--static:hover, .card--static:focus-within { border-color: var(--line); transform: none; }
+.card--static:hover::before, .card--static:focus-within::before { width: 0; }
+
+/* Grouped catalog — three labeled groups, each its own card grid, mono subheading */
+.worklist { display: grid; gap: var(--s-16); }
+.workgroup__head { margin-bottom: var(--s-6); }
 
 /* open-source strip */
 .repos { margin-top: var(--s-12); border-top: 1px solid var(--line); padding-top: var(--s-8); }
