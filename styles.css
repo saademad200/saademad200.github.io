@@ -552,7 +552,9 @@ a.card { text-decoration: none; color: inherit; cursor: pointer; }
   letter-spacing: .1em; border-radius: var(--radius-sm); padding: .18rem .45rem;
   white-space: nowrap; flex: none;
 }
-.status--public { color: var(--accent); background: var(--accent-dim); border: 1px solid var(--accent-line); }
+/* PUBLIC ↗ and PRODUCT share the amber "available / launching" treatment */
+.status--public,
+.status--product { color: var(--accent); background: var(--accent-dim); border: 1px solid var(--accent-line); }
 /* PRIVATE and COMPANY · NDA read as muted — never amber, never "available" */
 .status--private,
 .status--company { color: var(--text-3); background: var(--surface-2); border: 1px solid var(--line); }
@@ -582,6 +584,33 @@ a.card { text-decoration: none; color: inherit; cursor: pointer; }
 .card--static { cursor: default; }
 .card--static:hover, .card--static:focus-within { border-color: var(--line); transform: none; }
 .card--static:hover::before, .card--static:focus-within::before { width: 0; }
+
+/* ---- Featured product pair (Independent Builds): sibling flagship tools ---- */
+.workgroup__intro {
+  margin-top: calc(-1 * var(--s-4)); margin-bottom: var(--s-6);
+  max-width: 64ch; font-family: var(--font-mono); font-size: .8125rem;
+  line-height: 1.5; letter-spacing: .01em; color: var(--text-2);
+}
+/* the two products sit in a matched, evenly-sized row above the dense grid */
+.cards--pair { margin-bottom: var(--s-8); }
+/* flagship tiles carry a persistent amber top bar so they read as launching, not muted */
+.card--product::before { width: 100%; }
+.card--product:hover::before, .card--product:focus-within::before { width: 100%; }
+/* launch CTA pinned to the lower edge — amber pill; swap the span for <a class="card__cta-tag"> at launch */
+.card__cta { margin-top: auto; padding-top: var(--s-6); }
+.card__cta-tag {
+  display: inline-block; font-family: var(--font-mono);
+  font-size: .75rem; letter-spacing: .06em; color: var(--accent);
+  background: var(--accent-dim); border: 1px solid var(--accent-line);
+  border-radius: var(--radius-sm); padding: .3rem .7rem;
+}
+a.card__cta-tag { text-decoration: none; transition: color var(--ease-micro); }
+a.card__cta-tag:hover { color: var(--accent-strong); }
+/* keep the pair to two evenly-sized columns at desktop (base grid goes to 3);
+   .cards.cards--pair outranks the later 3-col .cards rule regardless of order */
+@media (min-width: 1024px) {
+  .cards.cards--pair { grid-template-columns: repeat(2, 1fr); }
+}
 
 /* Grouped catalog — three labeled groups, each its own card grid, mono subheading */
 .worklist { display: grid; gap: var(--s-16); }

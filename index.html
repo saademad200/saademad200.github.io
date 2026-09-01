@@ -406,46 +406,55 @@
             <!-- ============ GROUP 2 · INDEPENDENT BUILDS ============ -->
             <div class="workgroup">
               <p class="kicker workgroup__head">INDEPENDENT BUILDS <span class="dash">—</span> PRIVATE</p>
-              <div class="cards">
-            <!-- ===== PRIVATE — owner's own builds: NON-interactive, no link ===== -->
-            <article class="card card--static">
+              <p class="workgroup__intro">Products I'm building. Ledger and Sentinel are sibling tools, designed to work together.</p>
+              <!-- ===== FEATURED PRODUCT PAIR — launching; non-interactive, no link yet ===== -->
+              <div class="cards cards--pair">
+            <a class="card card--link card--product" href="https://ledger-website-azure.vercel.app/" target="_blank" rel="noopener">
               <div class="card__top">
                 <span class="card__idcat">
                   <span class="card__index">P-07</span>
                   <span class="card__cat">LLM</span>
                 </span>
                 <span class="card__meta-right">
-                  <span class="status status--private">PRIVATE</span>
+                  <span class="status status--product">PRODUCT</span>
                 </span>
               </div>
               <h3 class="h3 card__title">Ledger — Document Extraction</h3>
               <p class="card__body">
-                Config-driven document extraction with certified selective acceptance: auto-accept only
-                what clears a proven error bound; the rest routes to review.
+                Config-driven document extraction with certified selective acceptance. It auto-accepts
+                only the fields that clear a proven error bound and routes the rest to review, so teams
+                get automation they can actually trust. I'm building it into a product.
               </p>
               <p class="card__metric">CERTIFIED ACCEPTANCE</p>
               <p class="card__stackline">Python · LLM · vision</p>
-            </article>
+              <span class="card__link" aria-hidden="true">Visit Ledger →</span>
+              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
+            </a>
 
-            <article class="card card--static">
+            <article class="card card--static card--product">
               <div class="card__top">
                 <span class="card__idcat">
                   <span class="card__index">P-08</span>
                   <span class="card__cat">SYSTEMS</span>
                 </span>
                 <span class="card__meta-right">
-                  <span class="status status--private">PRIVATE</span>
+                  <span class="status status--product">PRODUCT</span>
                 </span>
               </div>
-              <h3 class="h3 card__title">Sentinel — Browser Automation / RPA</h3>
+              <h3 class="h3 card__title">Sentinel — Browser Automation</h3>
               <p class="card__body">
                 Spec-driven RPA: an LLM solves a task once, then compiles it to a deterministic plan that
-                replays with zero model calls.
+                runs with zero model calls. A sibling to Ledger, built to integrate with it.
               </p>
               <p class="card__metric">ZERO MODEL CALLS ON REPLAY</p>
               <p class="card__stackline">Python · LLM</p>
+              <!-- swap this span for <a class="card__cta-tag" href="..."> at launch -->
+              <p class="card__cta"><span class="card__cta-tag">Coming soon</span></p>
             </article>
+              </div>
 
+              <!-- ===== PRIVATE — owner's own builds: NON-interactive, no link ===== -->
+              <div class="cards">
             <article class="card card--static">
               <div class="card__top">
                 <span class="card__idcat">
