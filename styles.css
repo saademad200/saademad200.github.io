@@ -672,7 +672,7 @@ a.card__cta-tag:hover { color: var(--accent-strong); }
   font-size: .8125rem; }
 
 /* --------------------------------------------------------------- 13. SKILLS */
-.matrix { display: grid; gap: var(--s-8); }
+.matrix { display: grid; gap: var(--s-8); align-items: start; }
 .matrix__group { display: grid; gap: var(--s-3); }
 .matrix__label { font-size: .75rem; letter-spacing: .12em; color: var(--text-3); }
 .matrix__note { font-family: var(--font-body); font-size: .8125rem; line-height: 1.5;
