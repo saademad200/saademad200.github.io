@@ -5,10 +5,10 @@ Static, dark-first, dual-theme, built to WCAG AA, and fully functional with Java
 
 ## Concept: "Calibrated"
 
-The whole site behaves like a well-calibrated instrument: a hairline measurement grid,
+The site is styled like a well-calibrated instrument: a hairline measurement grid,
 monospace "readouts" for every fact, one amber signal accent, and a hero **Calibration
-Field** where uncertain cool points resolve into crisp amber points on a lattice, the
-visual thesis of his award-winning, uncertainty-aware research.
+Field** where uncertain cool points resolve into crisp amber points on a lattice. The
+field is a picture of his research on uncertainty-aware ML.
 
 ## Files
 

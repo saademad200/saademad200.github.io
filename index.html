@@ -202,8 +202,8 @@
         <h1 class="display" id="hero-name">Syed Saad Hasan Emad</h1>
         <p class="lead hero__lead">
           I build production AI systems in Python and AWS: RAG and document AI, LLM agents and MCP
-          integrations, and computer vision. I take on fixed-scope projects, from checking whether an
-          AI assistant&#39;s answers are correct to taking a prototype to production. Remote from
+          integrations, and computer vision. I take on fixed-scope projects, such as checking whether
+          an AI assistant&#39;s answers are correct or taking a prototype to production. Remote from
           Karachi, with 4+ hours of US East / EU overlap.
         </p>
 
@@ -233,22 +233,21 @@
         <div class="section__body">
           <p class="kicker section__kicker">01 <span class="dash">/</span> ABOUT</p>
           <h2 class="h1" id="about-h">Senior applied AI engineer, model to cloud</h2>
-          <p class="section__tagline">Design, build, ship.</p>
+          <p class="section__tagline">I build the whole system and keep it running.</p>
           <div class="prose">
             <p class="lead">
-              I am a senior software and ML engineer. I build production systems end to end: the model,
-              the backend services that serve it, and the cloud and DevOps that keep them running. I move
-              as comfortably through systems, backend, and infrastructure work as through the machine
-              learning on top, whether that's computer vision, LLMs, or data science. And I ship the whole
-              thing, not just a notebook.
+              I am a senior software and ML engineer, and I take systems past the notebook and into
+              production. I build them end to end: the model, the backend services that serve it, and the
+              cloud and DevOps that keep them running. I am as comfortable with the systems, backend, and
+              infrastructure work as with the machine learning on top, whether that's computer vision,
+              LLMs, or data science.
             </p>
             <p>
               I also do research on trustworthy, calibrated ML, which took 1st place at MediaEval Medico
               2026. That shows up in the LLM and agent systems I build: I write ADRs before I commit to a
               design, put guardrails around each agent, test metrics declaratively in YAML, and keep my
-              evaluation harnesses deterministic. Research is still only part of the picture, though. Most
-              of my work is getting real systems built, deployed, and kept reliable in production, and I
-              like problems that are well specified and hard.
+              evaluation harnesses deterministic. Most of my work, though, is getting real systems built,
+              deployed, and kept reliable in production. I like problems that are well specified and hard.
             </p>
           </div>
 
@@ -283,8 +282,8 @@
                 <p class="tl__body">
                   I build production systems across ML, backend, and cloud DevOps for a
                   sports AI platform: FastAPI services for video upload, processing orchestration, model
-                  inference, and result delivery, on AWS with blue/green deployments and scalable
-                  workflows for pose estimation and athlete performance analysis.
+                  inference, and result delivery. They run on AWS, with blue/green deployments and
+                  scalable workflows for pose estimation and athlete performance analysis.
                 </p>
                 <ul class="taglist" aria-label="Stack">
                   <li class="tag">FastAPI</li><li class="tag">AWS ECS</li><li class="tag">Fargate</li>
@@ -303,9 +302,9 @@
                 <h3 class="h3 tl__title">Software Engineer</h3>
                 <p class="tl__org">Folio3</p>
                 <p class="tl__body">
-                  Owned computer-vision and MLOps work end to end across a range of projects: trained and
-                  shipped detection, segmentation, tracking and classification models, and built the
-                  streaming pipelines and AWS infrastructure to run them reliably at scale. Shipped
+                  Owned computer-vision and MLOps work end to end on several projects. Trained and shipped
+                  detection, segmentation, tracking and classification models, and built the streaming
+                  pipelines and AWS infrastructure that ran them in production. Shipped
                   highlights: 1,900+ logo brands (incremental YOLOv8 on AWS), multiple concurrent live-stream
                   models (Kafka/GStreamer), and 4-camera 60&nbsp;FPS real-time tracking.
                 </p>
@@ -349,7 +348,7 @@
         <div class="section__body">
           <p class="kicker section__kicker">03 <span class="dash">/</span> SELECTED WORK</p>
           <h2 class="h1" id="work-h">Selected work: production AI systems</h2>
-          <p class="section__tagline">Systems, shipped.</p>
+          <p class="section__tagline">Public repositories, company systems and two projects of my own.</p>
 
           <div class="worklist">
             <!-- ============ GROUP 1 · OPEN SOURCE ============ -->
@@ -369,12 +368,12 @@
               </div>
               <h3 class="h3 card__title">Aegis-FDE: Grounded Multi-Tenant Triage Platform</h3>
               <p class="card__body">
-                A multi-tenant incident-triage backend on PostgreSQL + pgvector: forced row-level security
-                per tenant, hybrid retrieval (HNSW + tsvector, RRF), and an injection-hardened LLM step
-                that commits only when every citation is grounded and confidence clears a bar, else
-                escalates to a human. Formal ADRs separate REST, read-only MCP, and Ed25519-signed A2A;
-                metrics are declared in YAML and compiled to tenant-scoped SQL behind golden-test parity
-                gates.
+                A multi-tenant incident-triage backend on PostgreSQL + pgvector, with forced row-level
+                security per tenant and hybrid retrieval (HNSW + tsvector, RRF). Its injection-hardened
+                LLM step commits only when every citation is grounded and confidence clears a bar;
+                otherwise it escalates to a human. Formal ADRs separate REST, read-only MCP, and
+                Ed25519-signed A2A. Metrics are declared in YAML and compiled to tenant-scoped SQL behind
+                golden-test parity gates.
               </p>
               <p class="card__metric">GROUNDED-OR-ESCALATE · RLS PER TENANT</p>
               <p class="card__stackline">FastAPI · PostgreSQL · pgvector · MCP/A2A</p>
@@ -415,8 +414,8 @@
               </div>
               <h3 class="h3 card__title">Trustworthy Medical VQA (CARES)</h3>
               <p class="card__body">
-                Award-winning gastrointestinal VQA: calibrated aspect-reliable explanations with
-                safety-aware abstention. 1st place, MediaEval Medico 2026 (Task 2).
+                Gastrointestinal VQA with calibrated aspect-reliable explanations and safety-aware
+                abstention. 1st place, MediaEval Medico 2026 (Task 2).
               </p>
               <p class="card__metric">1ST PLACE · MEDIAEVAL 2026</p>
               <p class="card__stackline">PyTorch · Computer Vision</p>
@@ -509,10 +508,10 @@
               </div>
               <h3 class="h3 card__title">Brand &amp; Logo Detection at Scale (AWS)</h3>
               <p class="card__body">
-                Detect and track logos across ~1,900 brands. Warm Lambda with provisioned concurrency for
-                low-latency synchronous image ops; async video via an ECS cluster on g4dn EC2, orchestrated
-                with API Gateway and SQS; an incremental YOLOv8 pipeline that learns new logos without full
-                retraining; all infrastructure in Terraform.
+                Detects and tracks logos across ~1,900 brands. Synchronous image ops run on a warm Lambda
+                with provisioned concurrency for low latency. Video runs asynchronously on an ECS cluster on
+                g4dn EC2, orchestrated with API Gateway and SQS. An incremental YOLOv8 pipeline learns new
+                logos without full retraining, and all infrastructure is in Terraform.
               </p>
               <p class="card__metric">1,900 BRANDS · INCREMENTAL YOLOV8</p>
               <p class="card__stackline">YOLOv8 · AWS Lambda · ECS · Terraform</p>
@@ -531,8 +530,8 @@
               <h3 class="h3 card__title">Real-Time Tennis Ball Tracking</h3>
               <p class="card__body">
                 Four 1080p 60&nbsp;FPS cameras detect the ball&#39;s exact contact point against court zones
-                (service box, no-go, out); a math algorithm estimates position when high-speed motion
-                outruns the cameras. Real-time.
+                (service box, no-go, out). When high-speed motion outruns the cameras, a math algorithm
+                estimates the position.
               </p>
               <p class="card__metric">4 CAMERAS · 60 FPS · REAL-TIME</p>
               <p class="card__stackline">Python · OpenCV · Computer Vision</p>
@@ -550,10 +549,10 @@
               </div>
               <h3 class="h3 card__title">High-Volume Multi-Model Detection</h3>
               <p class="card__body">
-                One system running multiple ML models (PPE, smoking, fall, license-plate, phone-use,
-                fighting) over many simultaneous live camera streams. Modular via the Factory pattern and
-                SOLID; Kafka for real-time inference flow, DynamoDB for results, GStreamer ingest, Docker
-                Compose deploy.
+                One system runs multiple ML models (PPE, smoking, fall, license-plate, phone-use,
+                fighting) over many simultaneous live camera streams. It is modular, built with the
+                Factory pattern and SOLID. GStreamer ingests the streams, Kafka carries the real-time
+                inference flow, DynamoDB stores results, and Docker Compose deploys it.
               </p>
               <p class="card__metric">MULTIPLE MODELS · MANY LIVE STREAMS</p>
               <p class="card__stackline">Kafka · DynamoDB · Docker · GStreamer</p>
@@ -585,7 +584,7 @@
             <!-- ============ GROUP 3 · INDEPENDENT CASE STUDIES ============ -->
             <div class="workgroup">
               <p class="kicker workgroup__head">OWN PROJECTS <span class="dash">/</span> RELIABILITY-FIRST AUTOMATION</p>
-              <p class="workgroup__intro">Two projects in reliability-first automation. Ledger is open source; Sentinel is a private design study. They are designed as a pair, so a compiled plan can drive extraction that only accepts what it can certify.</p>
+              <p class="workgroup__intro">Ledger is open source; Sentinel is a private design study. They are designed as a pair, so a plan compiled by Sentinel can drive Ledger&#39;s extraction, which accepts only what it can certify.</p>
               <div class="cards cards--pair">
             <a class="card card--link" href="https://github.com/saademad200/ledger-document-extraction" target="_blank" rel="noopener">
               <div class="card__top">
@@ -599,9 +598,8 @@
               </div>
               <h3 class="h3 card__title">Ledger: Selective-Acceptance Document Extraction</h3>
               <p class="card__body">
-                A document-extraction architecture with certified selective acceptance: it auto-accepts
-                only the fields that clear a proven conformal error bound and routes the rest to review,
-                so teams get automation they can actually trust.
+                A document-extraction architecture with certified selective acceptance. It auto-accepts
+                only the fields that clear a proven conformal error bound and routes the rest to review.
               </p>
               <p class="card__metric">CERTIFIED CONFORMAL ACCEPTANCE</p>
               <p class="card__stackline">Python · LLM · vision</p>
@@ -622,8 +620,8 @@
               <h3 class="h3 card__title">Sentinel: Compile-Once Deterministic Browser Execution</h3>
               <p class="card__body">
                 A spec-driven browser-automation architecture: an LLM solves a task once, then compiles
-                it to a deterministic plan that replays with zero model calls. A sibling to Ledger, designed
-                to integrate with it.
+                it to a deterministic plan that replays with zero model calls. It is designed to integrate
+                with Ledger.
               </p>
               <p class="card__metric">ZERO MODEL CALLS ON REPLAY</p>
               <p class="card__stackline">Python · LLM</p>
@@ -642,7 +640,7 @@
         <div class="section__body">
           <p class="kicker section__kicker">04 <span class="dash">/</span> PUBLICATIONS · 2026</p>
           <h2 class="h1" id="res-h">Research: MediaEval 2026 papers</h2>
-          <p class="section__tagline">Research that wins.</p>
+          <p class="section__tagline">Two 2026 papers you can read in full.</p>
 
           <div class="pubs">
             <article class="pub">
@@ -658,9 +656,9 @@
                 <h3 class="pub__title">Calibrated Aspect-Reliable Explanations &amp; Safety for Gastrointestinal VQA</h3>
                 <div class="conf" aria-hidden="true"><span class="conf__fill"></span></div>
                 <p class="pub__gist">
-                  A frozen-backbone system with a training-free reliability layer that abstains when its
-                  answer is likely wrong, giving calibrated, safety-aware responses to medical visual
-                  questions. It won its task.
+                  A frozen-backbone system that gives calibrated, safety-aware responses to medical visual
+                  questions. A training-free reliability layer makes it abstain when its answer is likely
+                  wrong. It won its task.
                 </p>
                 <a class="link pub__link" href="https://2026.multimediaeval.com/paper9.pdf" target="_blank" rel="noopener"
                    aria-label="Read the MediaEval Medico 2026 paper (PDF)">
@@ -682,8 +680,8 @@
                 <h3 class="pub__title">Multi-Backbone Frozen Features &amp; OOF-Stacked Ensembling for Synthetic Images</h3>
                 <div class="conf" aria-hidden="true"><span class="conf__fill"></span></div>
                 <p class="pub__gist">
-                  Detecting synthetic images by stacking frozen features from multiple backbones into an
-                  out-of-fold ensemble, an approach that posted the highest F1 of any open run on the task.
+                  A synthetic-image detector that stacks frozen features from multiple backbones into an
+                  out-of-fold ensemble. It posted the highest F1 of any open run on the task.
                 </p>
                 <a class="link pub__link" href="https://2026.multimediaeval.com/paper10.pdf" target="_blank" rel="noopener"
                    aria-label="Read the MediaEval Synthetic Image 2026 paper (PDF)">
@@ -703,7 +701,7 @@
         <div class="section__body">
           <p class="kicker section__kicker">05 <span class="dash">/</span> SKILLS</p>
           <h2 class="h1" id="skills-h">Skills and credentials</h2>
-          <p class="section__tagline">Across the full stack.</p>
+          <p class="section__tagline">Stack, credentials and awards.</p>
 
           <div class="matrix">
             <div class="matrix__group matrix__group--domains">
