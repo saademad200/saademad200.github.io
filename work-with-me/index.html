@@ -360,9 +360,10 @@
 
           <!--
             ======================= ENQUIRY FORM SETTINGS (Web3Forms) =======================
-            1. ACCESS KEY: replace WEB3FORMS_ACCESS_KEY_HERE in the access_key input below
-               with the key from web3forms.com (create it there with the email address that
-               should receive enquiries). This is the only place the key goes. Web3Forms
+            1. ACCESS KEY: the access_key input below holds the key for the web3forms.com form
+               "Portfolio – Work with me" (it delivers to the founder's inbox). This is the
+               only place the key goes. To turn the form off, put a value ending in _KEY_HERE
+               back in. Web3Forms
                designs the key to be public: it only lets this form send mail to that
                address, so it is safe in the HTML.
             2. hCaptcha: data-hcaptcha="off" on the <form>. To use Web3Forms' free hCaptcha,
@@ -380,7 +381,7 @@
           <form class="enquiry" id="enquiryForm"
                 action="https://api.web3forms.com/submit" method="POST"
                 accept-charset="UTF-8" data-hcaptcha="off">
-            <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY_HERE">
+            <input type="hidden" name="access_key" value="3d14aaa4-ca11-4ad7-a15f-3a6aaaa5a614">
             <input type="hidden" name="subject" value="New enquiry from saademad200.github.io">
             <input type="hidden" name="from_name" value="saademad200.github.io enquiry form">
             <!-- Honeypot (Web3Forms "botcheck"): people never see it; bots that tick it are dropped -->
