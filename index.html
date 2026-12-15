@@ -368,12 +368,9 @@
               </div>
               <h3 class="h3 card__title">Aegis-FDE: Grounded Multi-Tenant Triage Platform</h3>
               <p class="card__body">
-                A multi-tenant incident-triage backend on PostgreSQL + pgvector, with forced row-level
-                security per tenant and hybrid retrieval (HNSW + tsvector, RRF). Its injection-hardened
-                LLM step commits only when every citation is grounded and confidence clears a bar;
-                otherwise it escalates to a human. Formal ADRs separate REST, read-only MCP, and
-                Ed25519-signed A2A. Metrics are declared in YAML and compiled to tenant-scoped SQL behind
-                golden-test parity gates.
+                A multi-tenant incident-triage backend with hybrid retrieval. Its LLM step commits only
+                when every citation is grounded and confidence clears a bar; otherwise it escalates to a
+                human.
               </p>
               <p class="card__metric">GROUNDED-OR-ESCALATE · RLS PER TENANT</p>
               <p class="card__stackline">FastAPI · PostgreSQL · pgvector · MCP/A2A</p>
