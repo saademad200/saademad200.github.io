@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" class="no-js">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,10 +9,11 @@
   <meta name="author" content="Syed Saad Hasan Emad">
   <link rel="canonical" href="https://saademad200.github.io/work-with-me/">
 
-  <!-- Theme colour follows the current theme; updated by the inline script + toggle -->
-  <meta name="theme-color" content="#0A0C10">
+  <!-- Theme colour: follows the OS without JS; the inline script and the toggle keep it in step -->
+  <meta name="theme-color" content="#FBFCFE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
 
-  <!-- Favicon: the amber registration diamond, inline so there is no extra request -->
+  <!-- Favicon: inline, so there is no extra request -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A0C10'/%3E%3Crect x='9.5' y='9.5' width='13' height='13' fill='%23FFB84D' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
 
   <!-- Open Graph / social -->
@@ -51,25 +52,25 @@
   }
   </script>
 
-  <!-- Theme before first paint (same as the home page): dark by default, saved choice wins -->
+
+  <!-- Theme before first paint (same as the home page): a saved choice wins, otherwise the OS decides -->
   <script>
     (function () {
       var d = document.documentElement;
       d.classList.remove('no-js');
-      var theme = 'dark';
+      var theme = null;
       try {
         var saved = localStorage.getItem('theme');
         if (saved === 'light' || saved === 'dark') theme = saved;
-      } catch (e) { /* keep the default dark theme */ }
+      } catch (e) { /* no saved choice */ }
+      if (!theme) theme = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
       d.setAttribute('data-theme', theme);
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'light' ? '#FBFAF8' : '#0A0C10');
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', theme === 'light' ? '#FBFCFE' : '#111418');
     })();
   </script>
 
-  <link rel="preload" href="../assets/fonts/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/CitedSerif-Var.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="../styles.css">
 </head>
@@ -77,26 +78,27 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============================== NAV ============================== -->
+  <!-- ============================== HEADER ============================== -->
   <header class="nav" id="top">
     <div class="nav__inner container">
-      <a class="nav__brand" href="../" aria-label="Saad, home page">saad</a>
+      <a class="nav__brand" href="../">Syed Saad Hasan Emad</a>
 
       <nav class="nav__links" id="navPanel" aria-label="Primary">
         <ul class="nav__list" id="navList">
-          <li><a class="nav__link" href="../#about">about</a></li>
-          <li><a class="nav__link" href="../#experience">experience</a></li>
-          <li><a class="nav__link" href="../#work">work</a></li>
-          <li><a class="nav__link" href="../#research">research</a></li>
-          <li><a class="nav__link" href="../#contact">contact</a></li>
-          <li><a class="nav__link nav__link--page" href="./" aria-current="page">work with me</a></li>
+          <li><a class="nav__link" href="../#work">Work</a></li>
+          <li><a class="nav__link" href="../#research">Research</a></li>
+          <li><a class="nav__link" href="../#experience">Experience</a></li>
+          <li><a class="nav__link" href="../#about">About</a></li>
+          <li><a class="nav__link" href="../#contact">Contact</a></li>
+          <li class="nav__item--menu"><a class="nav__link" href="./" aria-current="page">Work with me</a></li>
+          <li class="nav__item--menu"><a class="nav__link" href="../assets/saadhasan_resume_ats_1page.pdf" download>Download CV (PDF)</a></li>
         </ul>
         <span class="nav__tick" id="navTick" aria-hidden="true"></span>
       </nav>
 
       <div class="nav__actions">
         <button class="theme-toggle" id="themeToggle" type="button"
-                aria-pressed="false" aria-label="Switch to light theme" title="Toggle theme">
+                aria-label="Switch to dark theme" title="Switch theme">
           <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
           </svg>
@@ -110,13 +112,10 @@
             </g>
           </svg>
         </button>
-
-        <a class="btn btn--ghost nav__cv" href="../assets/saadhasan_resume_ats_1page.pdf" download>
-          <span class="btn__glyph" aria-hidden="true">↓</span> CV
-        </a>
-
+        <a class="nav__cv" href="../assets/saadhasan_resume_ats_1page.pdf" download>CV</a>
+        <a class="btn btn--primary" href="#enquiry">Send an enquiry</a>
         <button class="nav__menu-btn" id="menuBtn" type="button"
-                aria-expanded="false" aria-controls="navPanel" aria-label="Open menu">menu</button>
+                aria-expanded="false" aria-controls="navPanel">Menu</button>
       </div>
     </div>
   </header>
@@ -126,238 +125,91 @@
     <!-- ============================== PAGE HEAD ============================== -->
     <section class="page-head" aria-labelledby="page-h">
       <div class="container">
-        <p class="kicker">WORK WITH ME <span class="dash">/</span> ENQUIRIES</p>
         <h1 class="display" id="page-h">Work with me</h1>
         <p class="lead page-head__lead">
           I&#39;m Syed Saad Hasan Emad, a senior applied AI engineer in Karachi. I build production AI
           systems in Python and AWS: RAG and document AI, LLM agents and MCP, and computer vision. If
           you have an AI system that needs to work properly, or one you want built, tell me about it.
         </p>
-        <p class="kicker page-head__meta">REMOTE · KARACHI, PK · UTC+5 · 4+ HOURS US EAST / EU OVERLAP</p>
+        <p class="page-head__where">Remote from Karachi (UTC+5), with 4+ hours of US East / EU overlap.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#enquiry">
-            <span class="btn__glyph" aria-hidden="true">→</span> Send an enquiry
-          </a>
-          <a class="btn btn--ghost" href="mailto:syedsaadhasanemad2000@gmail.com?subject=Enquiry%20from%20your%20website">
-            <span class="btn__glyph" aria-hidden="true">@</span> Email me
-          </a>
+          <a class="btn btn--primary" href="#enquiry">Send an enquiry</a>
+          <a class="btn btn--plain" href="mailto:syedsaadhasanemad2000@gmail.com?subject=Enquiry%20from%20your%20website">Email me</a>
         </div>
       </div>
     </section>
 
-    <!-- ============================== WHAT I CAN HELP WITH ============================== -->
-    <section class="section" id="help" aria-labelledby="help-h">
-      <div class="container section__grid">
-        <div class="rail" aria-hidden="true"><span class="rail__index">01</span></div>
-        <div class="section__body">
-          <p class="kicker section__kicker">01 <span class="dash">/</span> WHAT I DO</p>
-          <h2 class="h1" id="help-h">What I can help with</h2>
-          <p class="section__tagline">Three kinds of project, each with public work you can check.</p>
+    <div class="band">
+    <div class="container wwm">
+      <!-- ============================== WHAT I CAN HELP WITH ============================== -->
+      <section id="help" aria-labelledby="help-h">
+        <h2 class="section__h" id="help-h">What I can help with</h2>
+        <p class="section__intro">Three kinds of project, each with public work you can check.</p>
 
-          <div class="cards cards--help">
-            <article class="card card--static">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">W-01</span>
-                  <span class="card__cat">CHECK OR FIX</span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">Your AI assistant or document pipeline gives wrong answers</h3>
-              <p class="card__body">
-                A chatbot that answers from your own documents but gets things wrong, cites the wrong
-                source, or misses what&#39;s there. I build a set of test questions with known answers,
-                measure where it fails (search, how documents are split, prompts, or the documents
-                themselves), and fix what&#39;s broken.
-              </p>
-              <div class="card__proof">
-                <p class="card__proof-k">WHAT YOU CAN CHECK</p>
-                <a class="link" href="https://github.com/saademad200/RAG-Based-QA" target="_blank" rel="noopener">Medical RAG-QA: built around an eval harness</a>
-                <a class="link" href="https://github.com/saademad200/aegis-fde" target="_blank" rel="noopener">Aegis-FDE: commits only when every citation is grounded</a>
-              </div>
-            </article>
-
-            <article class="card card--static">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">W-02</span>
-                  <span class="card__cat">BUILD</span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">You need an AI system built and running in production</h3>
-              <p class="card__body">
-                I turn a prototype or an idea into a service that runs on AWS, with the model or LLM,
-                the FastAPI backend, the infrastructure in Terraform, and the deployment around it. That
-                includes computer vision: detection, tracking and real-time video.
-              </p>
-              <div class="card__proof">
-                <p class="card__proof-k">WHAT YOU CAN CHECK</p>
-                <a class="link" href="../#experience">Experience at Couro and Folio3</a>
-                <a class="link" href="https://github.com/saademad200/ai-contact-center-starter-kit" target="_blank" rel="noopener">Agentic AI support backend</a>
-              </div>
-            </article>
-
-            <article class="card card--static">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">W-03</span>
-                  <span class="card__cat">AGENTS · MCP</span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">You want an agent or MCP integration you can trust</h3>
-              <p class="card__body">
-                Tool-calling agents and MCP servers that let an AI assistant use your systems, with
-                the limits decided first: what it may read, what it may never do, and when it hands
-                over to a person.
-              </p>
-              <div class="card__proof">
-                <p class="card__proof-k">WHAT YOU CAN CHECK</p>
-                <a class="link" href="https://github.com/saademad200/aegis-fde" target="_blank" rel="noopener">Aegis-FDE: REST, read-only MCP and signed A2A</a>
-              </div>
-            </article>
-          </div>
-
-          <p class="callout">
-            <strong>A note on my track record.</strong> My production work so far comes from my roles
-            at Couro and Folio3, plus public repositories and research you can read in full. Company
-            systems are described on the home page without code, because that code belongs to those
-            companies.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== HOW A PROJECT RUNS ============================== -->
-    <section class="section" id="how" aria-labelledby="how-h">
-      <div class="container section__grid">
-        <div class="rail" aria-hidden="true"><span class="rail__index">02</span></div>
-        <div class="section__body">
-          <p class="kicker section__kicker">02 <span class="dash">/</span> HOW IT WORKS</p>
-          <h2 class="h1" id="how-h">How a project runs</h2>
-          <p class="section__tagline">Small and checkable first, then milestones.</p>
-
-          <ol class="timeline">
-            <li class="tl">
-              <div class="tl__meta">
-                <span class="tl__date">STEP 1</span>
-                <span class="tl__node" aria-hidden="true"></span>
-              </div>
-              <div class="tl__content">
-                <h3 class="h3 tl__title">A scope call</h3>
-                <p class="tl__body">
-                  We talk through the problem, your data, and what a good result looks like. A call or
-                  a written exchange, whichever suits you. By the end we both know whether I&#39;m the
-                  right person for it.
-                </p>
-              </div>
-            </li>
-            <li class="tl">
-              <div class="tl__meta">
-                <span class="tl__date">STEP 2</span>
-                <span class="tl__node" aria-hidden="true"></span>
-              </div>
-              <div class="tl__content">
-                <h3 class="h3 tl__title">A fixed first step</h3>
-                <p class="tl__body">
-                  A small piece of work with a clear scope and a result you can check, agreed before
-                  it starts. For an assistant that gives wrong answers, that might be a test set and a
-                  written diagnosis. For a new system, a working prototype on your data.
-                </p>
-              </div>
-            </li>
-            <li class="tl">
-              <div class="tl__meta">
-                <span class="tl__date">STEP 3</span>
-                <span class="tl__node" aria-hidden="true"></span>
-              </div>
-              <div class="tl__content">
-                <h3 class="h3 tl__title">Milestones</h3>
-                <p class="tl__body">
-                  If you want to go further, the rest of the work is split into milestones. Each one
-                  ends in something you can run or review: code, tests, and short design notes that
-                  explain the choices.
-                </p>
-              </div>
-            </li>
-          </ol>
-
-          <p class="steps__after">
-            I work remotely from Karachi (UTC+5), with 4+ hours of overlap with US East and EU working
-            hours, and I&#39;m happy to work asynchronously.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== QUESTIONS ============================== -->
-    <section class="section" id="questions" aria-labelledby="faq-h">
-      <div class="container section__grid">
-        <div class="rail" aria-hidden="true"><span class="rail__index">03</span></div>
-        <div class="section__body">
-          <p class="kicker section__kicker">03 <span class="dash">/</span> QUESTIONS</p>
-          <h2 class="h1" id="faq-h">Questions people ask first</h2>
-
-          <div class="faq">
-            <div class="faq__item">
-              <h3 class="faq__q">Our chatbot gives wrong answers from our own documents. Can you find out why?</h3>
-              <p class="faq__a">
-                Yes, and it&#39;s a good first step. I would put together a small set of questions with
-                known answers from your documents, run them, and trace each failure to its cause: the
-                search step, how the documents are split, the prompt, or the documents themselves. You
-                get a written list of what&#39;s failing and why, and I can then fix it.
-              </p>
+        <ul class="offers">
+          <li class="offer">
+            <h3 class="offer__title">Your AI assistant or document pipeline gives wrong answers</h3>
+            <p class="offer__body">
+              A chatbot that answers from your own documents but gets things wrong, cites the wrong
+              source, or misses what&#39;s there. I build a set of test questions with known answers,
+              measure where it fails (search, how documents are split, prompts, or the documents
+              themselves), and fix what&#39;s broken.
+            </p>
+            <div class="offer__check">
+              <p class="offer__check-k" id="check-1">What you can check</p>
+              <ul aria-labelledby="check-1">
+                <li><a class="link" href="https://github.com/saademad200/RAG-Based-QA" target="_blank" rel="noopener">Medical RAG-QA: built around an eval harness<span class="vh"> (opens in a new tab)</span></a></li>
+                <li><a class="link" href="https://github.com/saademad200/aegis-fde" target="_blank" rel="noopener">Aegis-FDE: commits only when every citation is grounded<span class="vh"> (opens in a new tab)</span></a></li>
+              </ul>
             </div>
-            <div class="faq__item">
-              <h3 class="faq__q">Do you only work on RAG and chatbots?</h3>
-              <p class="faq__a">
-                No. I also build computer vision systems (detection, tracking, real-time video), LLM
-                agents and MCP integrations, and the backend and AWS infrastructure they run on.
-              </p>
-            </div>
-            <div class="faq__item">
-              <h3 class="faq__q">Can you work with our existing stack?</h3>
-              <p class="faq__a">
-                Most of my work is in Python on AWS, with FastAPI, PostgreSQL, Docker and Terraform. If
-                your stack is different, say so in your message and I&#39;ll tell you plainly whether I&#39;m
-                a good fit.
-              </p>
-            </div>
-            <div class="faq__item">
-              <h3 class="faq__q">Which time zone do you work in?</h3>
-              <p class="faq__a">
-                Karachi, Pakistan (UTC+5). I keep 4+ hours of overlap with US East and EU working hours,
-                and I&#39;m comfortable working asynchronously.
-              </p>
-            </div>
-            <div class="faq__item">
-              <h3 class="faq__q">Can I see work you&#39;ve done?</h3>
-              <p class="faq__a">
-                Yes. The <a class="link" href="../#work">home page</a> lists my public repositories and
-                two 2026 research papers you can read in full. Systems I built at Couro and Folio3 are
-                described there without code, because that code belongs to those companies.
-              </p>
-            </div>
-            <div class="faq__item">
-              <h3 class="faq__q">What happens after I get in touch?</h3>
-              <p class="faq__a">
-                Your message comes straight to my email, and I reply from there. You can always email
-                me directly at
-                <a class="link" href="mailto:syedsaadhasanemad2000@gmail.com">syedsaadhasanemad2000@gmail.com</a>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          </li>
 
-    <!-- ============================== ENQUIRY FORM ============================== -->
-    <section class="section section--contact" id="enquiry" aria-labelledby="enquiry-h">
-      <div class="container section__grid">
-        <div class="rail" aria-hidden="true"><span class="rail__index">04</span></div>
-        <div class="section__body">
-          <p class="kicker section__kicker">04 <span class="dash">/</span> ENQUIRY</p>
-          <h2 class="h1" id="enquiry-h">Send an enquiry</h2>
-          <p class="section__tagline">Tell me what you&#39;re working on.</p>
+          <li class="offer">
+            <h3 class="offer__title">You need an AI system built and running in production</h3>
+            <p class="offer__body">
+              I turn a prototype or an idea into a service that runs on AWS, with the model or LLM,
+              the FastAPI backend, the infrastructure in Terraform, and the deployment around it. That
+              includes computer vision: detection, tracking and real-time video.
+            </p>
+            <div class="offer__check">
+              <p class="offer__check-k" id="check-2">What you can check</p>
+              <ul aria-labelledby="check-2">
+                <li><a class="link" href="../#experience">Experience at Couro and Folio3</a></li>
+                <li><a class="link" href="https://github.com/saademad200/ai-contact-center-starter-kit" target="_blank" rel="noopener">Agentic AI support backend<span class="vh"> (opens in a new tab)</span></a></li>
+              </ul>
+            </div>
+          </li>
 
+          <li class="offer">
+            <h3 class="offer__title">You want an agent or MCP integration you can trust</h3>
+            <p class="offer__body">
+              Tool-calling agents and MCP servers that let an AI assistant use your systems, with
+              the limits decided first: what it may read, what it may never do, and when it hands
+              over to a person.
+            </p>
+            <div class="offer__check">
+              <p class="offer__check-k" id="check-3">What you can check</p>
+              <ul aria-labelledby="check-3">
+                <li><a class="link" href="https://github.com/saademad200/aegis-fde" target="_blank" rel="noopener">Aegis-FDE: REST, read-only MCP and signed A2A<span class="vh"> (opens in a new tab)</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+
+        <p class="callout">
+          <strong>A note on my track record.</strong> My production work so far comes from my roles
+          at Couro and Folio3, plus public repositories and research you can read in full. Company
+          systems are described on the home page without code, because that code belongs to those
+          companies.
+        </p>
+      </section>
+
+      <!-- ============================== ENQUIRY FORM ============================== -->
+      <section id="enquiry" aria-labelledby="enquiry-h">
+        <h2 class="section__h" id="enquiry-h">Send an enquiry</h2>
+        <p class="section__intro">Tell me what you&#39;re working on.</p>
+
+        <div class="enquiry-box">
           <!--
             ======================= ENQUIRY FORM SETTINGS (Web3Forms) =======================
             1. ACCESS KEY: the access_key input below holds the key for the web3forms.com form
@@ -464,8 +316,8 @@
             <div class="enquiry__captcha" id="enquiryCaptcha"></div>
 
             <div class="enquiry__actions">
-              <button class="btn btn--primary" type="submit" id="enquirySubmit">
-                <span class="btn__glyph" aria-hidden="true">→</span>
+              <!-- Fixed width, so the label can change to "Sending…" without the button moving -->
+              <button class="btn btn--primary enquiry__submit" type="submit" id="enquirySubmit">
                 <span class="enquiry__submit-label">Send enquiry</span>
               </button>
             </div>
@@ -478,9 +330,116 @@
             </p>
             <p class="enquiry__privacy">
               Your message is delivered to me by Web3Forms and used only to reply to you.
-              <a class="link" href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms privacy policy</a>.
+              <a class="link" href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms privacy policy<span class="vh"> (opens in a new tab)</span></a>.
             </p>
           </form>
+        </div>
+      </section>
+    </div>
+    </div>
+
+    <!-- ============================== HOW A PROJECT RUNS ============================== -->
+    <section class="section" id="how" aria-labelledby="how-h">
+      <div class="container">
+        <h2 class="section__h" id="how-h">How a project runs</h2>
+        <p class="section__intro">Small and checkable first, then milestones.</p>
+
+        <ol class="section__body steps">
+          <li class="step">
+            <p class="step__n">Step 1</p>
+            <div>
+              <h3 class="step__title">A scope call</h3>
+              <p class="step__body">
+                We talk through the problem, your data, and what a good result looks like. A call or
+                a written exchange, whichever suits you. By the end we both know whether I&#39;m the
+                right person for it.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <p class="step__n">Step 2</p>
+            <div>
+              <h3 class="step__title">A fixed first step</h3>
+              <p class="step__body">
+                A small piece of work with a clear scope and a result you can check, agreed before
+                it starts. For an assistant that gives wrong answers, that might be a test set and a
+                written diagnosis. For a new system, a working prototype on your data.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <p class="step__n">Step 3</p>
+            <div>
+              <h3 class="step__title">Milestones</h3>
+              <p class="step__body">
+                If you want to go further, the rest of the work is split into milestones. Each one
+                ends in something you can run or review: code, tests, and short design notes that
+                explain the choices.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="steps__after">
+          I work remotely from Karachi (UTC+5), with 4+ hours of overlap with US East and EU working
+          hours, and I&#39;m happy to work asynchronously.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== QUESTIONS ============================== -->
+    <section class="section" id="questions" aria-labelledby="faq-h">
+      <div class="container">
+        <h2 class="section__h" id="faq-h">Questions people ask first</h2>
+
+        <div class="section__body faq">
+          <div class="faq__item">
+            <h3 class="faq__q">Our chatbot gives wrong answers from our own documents. Can you find out why?</h3>
+            <p class="faq__a">
+              Yes, and it&#39;s a good first step. I would put together a small set of questions with
+              known answers from your documents, run them, and trace each failure to its cause: the
+              search step, how the documents are split, the prompt, or the documents themselves. You
+              get a written list of what&#39;s failing and why, and I can then fix it.
+            </p>
+          </div>
+          <div class="faq__item">
+            <h3 class="faq__q">Do you only work on RAG and chatbots?</h3>
+            <p class="faq__a">
+              No. I also build computer vision systems (detection, tracking, real-time video), LLM
+              agents and MCP integrations, and the backend and AWS infrastructure they run on.
+            </p>
+          </div>
+          <div class="faq__item">
+            <h3 class="faq__q">Can you work with our existing stack?</h3>
+            <p class="faq__a">
+              Most of my work is in Python on AWS, with FastAPI, PostgreSQL, Docker and Terraform. If
+              your stack is different, say so in your message and I&#39;ll tell you plainly whether I&#39;m
+              a good fit.
+            </p>
+          </div>
+          <div class="faq__item">
+            <h3 class="faq__q">Which time zone do you work in?</h3>
+            <p class="faq__a">
+              Karachi, Pakistan (UTC+5). I keep 4+ hours of overlap with US East and EU working hours,
+              and I&#39;m comfortable working asynchronously.
+            </p>
+          </div>
+          <div class="faq__item">
+            <h3 class="faq__q">Can I see work you&#39;ve done?</h3>
+            <p class="faq__a">
+              Yes. The <a class="link" href="../#work">home page</a> lists my public repositories and
+              two 2026 research papers you can read in full. Systems I built at Couro and Folio3 are
+              described there without code, because that code belongs to those companies.
+            </p>
+          </div>
+          <div class="faq__item">
+            <h3 class="faq__q">What happens after I get in touch?</h3>
+            <p class="faq__a">
+              Your message comes straight to my email, and I reply from there. You can always email
+              me directly at
+              <a class="link" href="mailto:syedsaadhasanemad2000@gmail.com">syedsaadhasanemad2000@gmail.com</a>.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -490,10 +449,9 @@
   <footer class="footer">
     <div class="container footer__inner">
       <p class="footer__about">Syed Saad Hasan Emad. Senior applied AI engineer in Karachi. Builds production AI systems in Python and AWS: RAG and document AI, LLM agents and MCP, computer vision.</p>
-      <p class="footer__coords">KARACHI, PK · 24.86°N 67.01°E · UTC+5 · REMOTE</p>
       <div class="footer__right">
         <button class="theme-toggle theme-toggle--footer" id="themeToggleFooter" type="button"
-                aria-pressed="false" aria-label="Switch to light theme" title="Toggle theme">
+                aria-label="Switch to dark theme" title="Switch theme">
           <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
           </svg>
@@ -506,23 +464,21 @@
               <line x1="18.8" y1="5.2" x2="17" y2="7"/><line x1="7" y1="17" x2="5.2" y2="18.8"/>
             </g>
           </svg>
-          <span class="theme-toggle__label">theme</span>
+          <span class="theme-toggle__label" aria-hidden="true">Theme</span>
         </button>
         <p class="footer__copy">© <span id="year">2026</span> Syed Saad Hasan Emad</p>
       </div>
     </div>
   </footer>
 
-  <!-- Sync the theme toggles' aria state before main.js runs (same as the home page) -->
+  <!-- Sync the theme toggles' labels before main.js runs (same as the home page) -->
   <script>
     (function () {
       var isLight = document.documentElement.getAttribute('data-theme') === 'light';
       var ids = ['themeToggle', 'themeToggleFooter'];
       for (var i = 0; i < ids.length; i++) {
         var b = document.getElementById(ids[i]);
-        if (!b) continue;
-        b.setAttribute('aria-pressed', isLight ? 'true' : 'false');
-        b.setAttribute('aria-label', 'Switch to ' + (isLight ? 'dark' : 'light') + ' theme');
+        if (b) b.setAttribute('aria-label', 'Switch to ' + (isLight ? 'dark' : 'light') + ' theme');
       }
     })();
   </script>

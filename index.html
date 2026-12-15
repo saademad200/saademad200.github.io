@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" class="no-js">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,10 +17,11 @@
     and leave them in place for good: removing a tag loses the verification.
   -->
 
-  <!-- Theme colour follows the current theme; updated by the inline script + toggle -->
-  <meta name="theme-color" content="#0A0C10">
+  <!-- Theme colour: follows the OS without JS; the inline script and the toggle keep it in step -->
+  <meta name="theme-color" content="#FBFCFE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
 
-  <!-- Favicon: the amber registration diamond, inline so there is no extra request -->
+  <!-- Favicon: inline, so there is no extra request -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A0C10'/%3E%3Crect x='9.5' y='9.5' width='13' height='13' fill='%23FFB84D' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
 
   <!-- Open Graph / social -->
@@ -97,34 +98,30 @@
   </script>
 
   <!--
-    Set the theme BEFORE first paint to avoid a flash of the wrong palette, and
-    drop the no-js class so JS-only affordances (the mobile menu button) show.
-    Default is ALWAYS dark for first-time visitors; OS prefers-color-scheme is
-    intentionally NOT consulted; only a previously saved choice overrides it.
-    Wrapped in try/catch because localStorage can throw in private-mode /
-    sandboxed contexts. The theme-colour meta is synced here so it isn't stale
-    before main.js runs (the toggles' aria state is synced once they exist, just
-    before main.js; see the inline script at the end of <body>).
+    Set the theme BEFORE first paint, so the page never shows the wrong palette,
+    and drop the no-js class so JS-only parts (the menu button, the theme toggles)
+    show. A saved choice wins; otherwise the OS setting decides. Wrapped in
+    try/catch because localStorage can throw in private or sandboxed contexts.
+    With JS off there is no data-theme, and the CSS follows the OS by itself.
   -->
   <script>
     (function () {
       var d = document.documentElement;
       d.classList.remove('no-js');
-      var theme = 'dark';
+      var theme = null;
       try {
         var saved = localStorage.getItem('theme');
         if (saved === 'light' || saved === 'dark') theme = saved;
-      } catch (e) { /* keep the default dark theme */ }
+      } catch (e) { /* no saved choice */ }
+      if (!theme) theme = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
       d.setAttribute('data-theme', theme);
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'light' ? '#FBFAF8' : '#0A0C10');
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', theme === 'light' ? '#FBFCFE' : '#111418');
     })();
   </script>
 
-  <!-- Preload the fonts that paint the LCP text (headline + lead + kicker) -->
-  <link rel="preload" href="assets/fonts/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Preload the font that paints the LCP text (name and lead) -->
+  <link rel="preload" href="assets/fonts/CitedSerif-Var.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -132,28 +129,29 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============================== NAV ============================== -->
+  <!-- ============================== HEADER ============================== -->
   <header class="nav" id="top">
     <div class="nav__inner container">
-      <a class="nav__brand" href="#top" aria-label="Saad, back to top">saad</a>
+      <a class="nav__brand" href="#top">Syed Saad Hasan Emad</a>
 
       <nav class="nav__links" id="navPanel" aria-label="Primary">
         <ul class="nav__list" id="navList">
-          <li><a class="nav__link" href="#about"      data-nav="about">about</a></li>
-          <li><a class="nav__link" href="#experience" data-nav="experience">experience</a></li>
-          <li><a class="nav__link" href="#work"       data-nav="work">work</a></li>
-          <li><a class="nav__link" href="#research"   data-nav="research">research</a></li>
-          <li><a class="nav__link" href="#contact"    data-nav="contact">contact</a></li>
-          <li><a class="nav__link nav__link--page" href="work-with-me/">work with me</a></li>
+          <li><a class="nav__link" href="#work"       data-nav="work">Work</a></li>
+          <li><a class="nav__link" href="#research"   data-nav="research">Research</a></li>
+          <li><a class="nav__link" href="#experience" data-nav="experience">Experience</a></li>
+          <li><a class="nav__link" href="#about"      data-nav="about">About</a></li>
+          <li><a class="nav__link" href="#contact"    data-nav="contact">Contact</a></li>
+          <li class="nav__item--menu"><a class="nav__link" href="work-with-me/">Work with me</a></li>
+          <li class="nav__item--menu"><a class="nav__link" href="assets/saadhasan_resume_ats_1page.pdf" download>Download CV (PDF)</a></li>
         </ul>
-        <!-- The amber active-section tick slides under the current link (JS) -->
+        <!-- A short line slides under the link of the section in view (JS) -->
         <span class="nav__tick" id="navTick" aria-hidden="true"></span>
       </nav>
 
       <div class="nav__actions">
         <button class="theme-toggle" id="themeToggle" type="button"
-                aria-pressed="false" aria-label="Switch to light theme" title="Toggle theme">
-          <!-- sun + moon are swapped by CSS on [data-theme] -->
+                aria-label="Switch to dark theme" title="Switch theme">
+          <!-- moon in light, sun in dark; swapped by CSS on [data-theme] -->
           <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
           </svg>
@@ -167,13 +165,10 @@
             </g>
           </svg>
         </button>
-
-        <a class="btn btn--ghost nav__cv" href="assets/saadhasan_resume_ats_1page.pdf" download>
-          <span class="btn__glyph" aria-hidden="true">↓</span> CV
-        </a>
-
+        <a class="nav__cv" href="assets/saadhasan_resume_ats_1page.pdf" download>CV</a>
+        <a class="btn btn--primary" href="work-with-me/">Work with me</a>
         <button class="nav__menu-btn" id="menuBtn" type="button"
-                aria-expanded="false" aria-controls="navPanel" aria-label="Open menu">menu</button>
+                aria-expanded="false" aria-controls="navPanel">Menu</button>
       </div>
     </div>
   </header>
@@ -182,670 +177,492 @@
 
     <!-- ============================== HERO ============================== -->
     <section class="hero" aria-labelledby="hero-name">
-      <!-- Decorative calibration field; CSS dot-grid shows through when JS is off -->
-      <canvas class="hero__field" id="heroField" aria-hidden="true"></canvas>
+      <div class="container with-margin">
+        <div class="hero__main">
+          <div class="hero__who">
+            <picture>
+              <source srcset="assets/headshot.webp" type="image/webp">
+              <img src="assets/headshot.png" alt="Syed Saad Hasan Emad" width="160" height="160">
+            </picture>
+            <p class="hero__role">Senior applied AI engineer and AI platform architect</p>
+          </div>
+          <h1 class="display" id="hero-name">Syed Saad Hasan Emad</h1>
+          <p class="lead hero__lead">
+            I build production AI systems in Python and AWS: RAG and document AI, LLM agents and MCP
+            integrations, and computer vision. I take on fixed-scope projects, such as checking whether
+            an AI assistant&#39;s answers are correct or taking a prototype to production. Remote from
+            Karachi, with 4+ hours of US East / EU overlap.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="work-with-me/">Work with me</a>
+            <a class="btn btn--plain" href="assets/saadhasan_resume_ats_1page.pdf" download>Download CV (PDF)</a>
+          </div>
 
-      <figure class="hero__portrait">
-        <picture>
-          <source srcset="assets/portrait.webp" type="image/webp">
-          <img src="assets/portrait.png" alt="Syed Saad Hasan Emad"
-               width="492" height="507" decoding="async" fetchpriority="high">
-        </picture>
-        <span class="hero__grain" aria-hidden="true"></span>
-        <span class="hero__ticks" aria-hidden="true"></span>
-      </figure>
+          <!-- Each claim carries a numbered marker that points to its public source -->
+          <ul class="claims">
+            <li>1st place, MediaEval Medico 2026 (Task&nbsp;2)&nbsp;<a class="cite" href="#src-1" aria-describedby="src-1-link"><span class="vh">Source </span>1</a></li>
+            <li>Highest F1 of any open run on the task, MediaEval Synthetic Image 2026&nbsp;<a class="cite" href="#src-2" aria-describedby="src-2-link"><span class="vh">Source </span>2</a></li>
+            <li>Founding Engineer (Senior ML &amp; Platform) at Couro, Sep 2024 – present&nbsp;<a class="cite" href="#src-3" aria-describedby="src-3-link"><span class="vh">Source </span>3</a></li>
+            <li>AWS Machine Learning – Specialty (2023–2026)&nbsp;<a class="cite" href="#src-4" aria-describedby="src-4-link"><span class="vh">Source </span>4</a></li>
+            <li>Upwork (Top Rated Plus)&nbsp;<a class="cite" href="#src-5" aria-describedby="src-5-link"><span class="vh">Source </span>5</a></li>
+          </ul>
+        </div>
 
-      <div class="hero__scrim" aria-hidden="true"></div>
+        <aside class="sources" aria-labelledby="sources-h">
+          <p class="sources__h label" id="sources-h">Sources</p>
+          <ol>
+            <li id="src-1"><span class="sources__n" aria-hidden="true">1</span><span><span class="sources__kind">Paper (PDF)</span><a class="link" id="src-1-link" href="https://2026.multimediaeval.com/paper9.pdf" target="_blank" rel="noopener">MediaEval Medico 2026 (Task&nbsp;2)<span class="vh"> (opens in a new tab)</span></a></span></li>
+            <li id="src-2"><span class="sources__n" aria-hidden="true">2</span><span><span class="sources__kind">Paper (PDF)</span><a class="link" id="src-2-link" href="https://2026.multimediaeval.com/paper10.pdf" target="_blank" rel="noopener">MediaEval Synthetic Image 2026<span class="vh"> (opens in a new tab)</span></a></span></li>
+            <li id="src-3"><span class="sources__n" aria-hidden="true">3</span><span><span class="sources__kind">LinkedIn</span><a class="link" id="src-3-link" href="https://www.linkedin.com/in/saademad/" target="_blank" rel="noopener">linkedin.com/in/saademad<span class="vh"> (opens in a new tab)</span></a></span></li>
+            <li id="src-4"><span class="sources__n" aria-hidden="true">4</span><span><span class="sources__kind">Credly</span><a class="link" id="src-4-link" href="https://www.credly.com/badges/b58bf793-73c3-49ac-a3df-df351e534b11/" target="_blank" rel="noopener">AWS Machine Learning – Specialty (2023–2026)<span class="vh"> (opens in a new tab)</span></a></span></li>
+            <li id="src-5"><span class="sources__n" aria-hidden="true">5</span><span><span class="sources__kind">Upwork</span><a class="link" id="src-5-link" href="https://www.upwork.com/freelancers/~01300ab2580cf3d533" target="_blank" rel="noopener">Upwork (Top Rated Plus)<span class="vh"> (opens in a new tab)</span></a></span></li>
+          </ol>
+        </aside>
+      </div>
+    </section>
 
-      <div class="hero__content container">
-        <p class="kicker hero__kicker">SENIOR APPLIED AI ENGINEER · AI PLATFORM ARCHITECT</p>
-        <h1 class="display" id="hero-name">Syed Saad Hasan Emad</h1>
-        <p class="lead hero__lead">
-          I build production AI systems in Python and AWS: RAG and document AI, LLM agents and MCP
-          integrations, and computer vision. I take on fixed-scope projects, such as checking whether
-          an AI assistant&#39;s answers are correct or taking a prototype to production. Remote from
-          Karachi, with 4+ hours of US East / EU overlap.
-        </p>
+    <!-- ============================== WORK ============================== -->
+    <section class="section" id="work" aria-labelledby="work-h">
+      <div class="container">
+        <h2 class="section__h" id="work-h">Selected work: AI systems I&#39;ve built</h2>
+        <p class="section__intro">Public repositories, company systems and two projects of my own.</p>
 
-        <p class="hero__badge">
-          <span class="award-badge">
-            <span class="award-badge__mark" aria-hidden="true"></span>
-            1ST PLACE
-          </span>
-          <span class="hero__badge-text">Task&nbsp;2 · MediaEval Medico 2026 · calibrated, safety-aware medical VQA</span>
-        </p>
+        <div class="section__body">
+          <!-- ============ Open source ============ -->
+          <div class="group">
+            <p class="group__label">Open source</p>
 
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="work-with-me/">
-            <span class="btn__glyph" aria-hidden="true">→</span> Work with me
-          </a>
-          <a class="btn btn--ghost" href="assets/saadhasan_resume_ats_1page.pdf" download>
-            <span class="btn__glyph" aria-hidden="true">↓</span> Download CV
-          </a>
+            <article class="feature with-margin" aria-labelledby="p-aegis">
+              <div>
+                <h3 class="feature__title" id="p-aegis">Aegis-FDE: Grounded Multi-Tenant Triage Platform</h3>
+                <p class="feature__body">
+                  A multi-tenant incident-triage backend with hybrid retrieval. Its LLM step commits only
+                  when every citation is grounded and confidence clears a bar; otherwise it escalates to a
+                  human.&nbsp;<a class="cite" href="#src-6" aria-describedby="src-6-link"><span class="vh">Source </span>6</a>
+                </p>
+                <p class="fact">GROUNDED-OR-ESCALATE · RLS PER TENANT</p>
+                <ul class="stack"><li>FastAPI</li><li>PostgreSQL</li><li>pgvector</li><li>HNSW + tsvector (RRF)</li><li>MCP/A2A</li></ul>
+              </div>
+              <aside class="sources" aria-label="Source for Aegis-FDE">
+                <ol>
+                  <li id="src-6"><span class="sources__n" aria-hidden="true">6</span><span><span class="sources__kind">GitHub</span><a class="link" id="src-6-link" href="https://github.com/saademad200/aegis-fde" target="_blank" rel="noopener">saademad200/<wbr>aegis-fde<span class="vh"> (opens in a new tab)</span></a></span></li>
+                </ol>
+              </aside>
+            </article>
+
+            <article class="feature with-margin" aria-labelledby="p-cares">
+              <div>
+                <h3 class="feature__title" id="p-cares">Trustworthy Medical VQA (CARES)</h3>
+                <p class="feature__body">
+                  Gastrointestinal VQA with calibrated aspect-reliable explanations and safety-aware
+                  abstention.&nbsp;<a class="cite" href="#src-7" aria-describedby="src-7-link"><span class="vh">Source </span>7</a>
+                  1st place, MediaEval Medico 2026 (Task&nbsp;2).&nbsp;<a class="cite" href="#src-8" aria-describedby="src-8-link"><span class="vh">Source </span>8</a>
+                </p>
+                <p class="fact">1ST PLACE · MEDIAEVAL 2026</p>
+                <ul class="stack"><li>PyTorch</li><li>Computer Vision</li></ul>
+              </div>
+              <aside class="sources" aria-label="Sources for CARES">
+                <ol>
+                  <li id="src-7"><span class="sources__n" aria-hidden="true">7</span><span><span class="sources__kind">GitHub</span><a class="link" id="src-7-link" href="https://github.com/saademad200/CARES-MedVQA" target="_blank" rel="noopener">saademad200/<wbr>CARES-MedVQA<span class="vh"> (opens in a new tab)</span></a></span></li>
+                  <li id="src-8"><span class="sources__n" aria-hidden="true">8</span><span><span class="sources__kind">Paper (PDF)</span><a class="link" id="src-8-link" href="https://2026.multimediaeval.com/paper9.pdf" target="_blank" rel="noopener">MediaEval Medico 2026 (Task&nbsp;2)<span class="vh"> (opens in a new tab)</span></a></span></li>
+                </ol>
+              </aside>
+            </article>
+
+            <ul class="rows">
+              <li class="row">
+                <div class="row__head">
+                  <h3 class="row__title">Agentic AI Support Backend</h3>
+                </div>
+                <div class="row__main">
+                  <p>
+                    Production agentic RAG: OpenAI tool-calling with an extensible tool registry, retrieval,
+                    observability, and human escalation, with Terraform for AWS deployment.
+                  </p>
+                  <p class="fact">TOOL-CALLING + RAG + IaC</p>
+                  <ul class="stack"><li>FastAPI</li><li>OpenAI</li><li>Docker</li></ul>
+                  <p><a class="link path" href="https://github.com/saademad200/ai-contact-center-starter-kit" target="_blank" rel="noopener">github.com/saademad200/ai-contact-center-starter-kit<span class="vh"> (opens in a new tab)</span></a></p>
+                </div>
+              </li>
+              <li class="row">
+                <div class="row__head">
+                  <h3 class="row__title">Medical RAG-QA</h3>
+                </div>
+                <div class="row__main">
+                  <p>
+                    Retrieval-augmented medical QA built around a formal eval harness; hybrid search over
+                    Qdrant with chunking strategies benchmarked. Containerized with Docker.
+                  </p>
+                  <p class="fact">RETRIEVAL QUALITY MEASURED</p>
+                  <ul class="stack"><li>LangChain</li><li>Qdrant</li><li>Docker</li></ul>
+                  <p><a class="link path" href="https://github.com/saademad200/RAG-Based-QA" target="_blank" rel="noopener">github.com/saademad200/RAG-Based-QA<span class="vh"> (opens in a new tab)</span></a></p>
+                </div>
+              </li>
+              <li class="row">
+                <div class="row__head">
+                  <h3 class="row__title">Differentiable Multi-Physics Simulation</h3>
+                </div>
+                <div class="row__main">
+                  <p>
+                    Tesseract Hackathon 2026: composed Julia (JutulDarcy adjoint), Python/JAX autodiff, and
+                    C++ finite-difference solvers into one end-to-end differentiable pipeline for CO₂-storage
+                    caprock inversion from InSAR uplift.
+                  </p>
+                  <p class="fact">3 SOLVERS · 1 DIFFERENTIABLE FN</p>
+                  <ul class="stack"><li>Julia</li><li>JAX</li><li>C++</li></ul>
+                  <p><a class="link path" href="https://github.com/saademad200/tesseract-caprock" target="_blank" rel="noopener">github.com/saademad200/tesseract-caprock<span class="vh"> (opens in a new tab)</span></a></p>
+                </div>
+              </li>
+              <li class="row">
+                <div class="row__head">
+                  <h3 class="row__title">arc-whitebox</h3>
+                </div>
+                <div class="row__main">
+                  <p>
+                    A white-box estimator of neuron activation with a spec-parity test harness: two independent
+                    implementations cross-checked against a written spec.
+                  </p>
+                  <p class="fact">TWO IMPLS vs SPEC</p>
+                  <ul class="stack"><li>Python</li></ul>
+                  <p><a class="link path" href="https://github.com/saademad200/arc-whitebox" target="_blank" rel="noopener">github.com/saademad200/arc-whitebox<span class="vh"> (opens in a new tab)</span></a></p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ============ Company work (the code belongs to the companies) ============ -->
+          <div class="group">
+            <p class="group__label">Company work</p>
+            <ul class="rows">
+              <li class="row">
+                <div class="row__head">
+                  <h3 class="row__title">Brand &amp; Logo Detection at Scale (AWS)</h3>
+                  <p class="status">PRIVATE CODE</p>
+                </div>
+                <div class="row__main">
+                  <p>
+                    Detects and tracks brand logos; the system was designed for about 1,900 brands. Image
+                    requests run synchronously on a warm Lambda, and video runs asynchronously on ECS with g4dn
+                    GPU instances. An incremental YOLOv8 pipeline learns new logos without full retraining.
+                  </p>
+                  <p class="fact">DESIGNED FOR ~1,900 BRANDS · INCREMENTAL YOLOV8</p>
+                  <ul class="stack"><li>YOLOv8</li><li>AWS Lambda</li><li>ECS</li><li>API Gateway</li><li>SQS</li><li>Terraform</li></ul>
+                </div>
+              </li>
+              <li class="row">
+                <div class="row__head">
+                  <h3 class="row__title">Real-Time Tennis Ball Tracking</h3>
+                  <p class="status">PRIVATE CODE</p>
+                </div>
+                <div class="row__main">
+                  <p>
+                    Four 1080p 60&nbsp;FPS cameras detect the ball&#39;s exact contact point against court zones
+                    (service box, no-go, out). When high-speed motion outruns the cameras, the system
+                    estimates the ball&#39;s position with trajectory and sub-frame interpolation and 3D
+                    extrapolation.
+                  </p>
+                  <p class="fact">4 CAMERAS · 60 FPS · REAL-TIME</p>
+                  <ul class="stack"><li>Python</li><li>OpenCV</li><li>Computer Vision</li></ul>
+                </div>
+              </li>
+              <li class="row">
+                <div class="row__head">
+                  <h3 class="row__title">High-Volume Multi-Model Detection</h3>
+                  <p class="status">PRIVATE CODE</p>
+                </div>
+                <div class="row__main">
+                  <p>
+                    One system runs multiple ML models (PPE, smoking, fall, license-plate, phone-use,
+                    fighting) over many simultaneous live camera streams. It is modular, built with the
+                    Factory pattern and SOLID. GStreamer ingests the streams, Kafka carries the real-time
+                    inference flow, DynamoDB stores results, and Docker Compose deploys it.
+                  </p>
+                  <p class="fact">MULTIPLE MODELS · MANY LIVE STREAMS</p>
+                  <ul class="stack"><li>Kafka</li><li>DynamoDB</li><li>Docker</li><li>GStreamer</li></ul>
+                </div>
+              </li>
+              <li class="row">
+                <div class="row__head">
+                  <h3 class="row__title">Multi-Tenant Serverless Image Pipeline</h3>
+                  <p class="status">PRIVATE CODE</p>
+                </div>
+                <div class="row__main">
+                  <p>
+                    An AWS Lambda image-processing pipeline: pull from S3, detect page contours and crop
+                    margins, watermark, and emit a full-size JPEG plus thumbnails in several sizes, with Google
+                    Document AI integration and a structured callback. Built multi-tenant with automated
+                    per-tenant deployment and cost-configurable steps.
+                  </p>
+                  <p class="fact">MULTI-TENANT · CONFIGURABLE STEPS</p>
+                  <ul class="stack"><li>AWS Lambda</li><li>S3</li><li>OpenCV</li><li>Pillow</li></ul>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ============ Own projects ============ -->
+          <div class="group">
+            <p class="group__label">Own projects</p>
+            <p class="group__intro">Ledger and leak-dye both check whether AI output can be trusted: Ledger for fields extracted from documents, and leak-dye for whether a RAG system has really forgotten deleted data.</p>
+
+            <article class="feature with-margin" aria-labelledby="p-ledger">
+              <div>
+                <p class="status">OPEN SOURCE (MIT)</p>
+                <h3 class="feature__title" id="p-ledger">Ledger: Selective-Acceptance Document Extraction</h3>
+                <p class="feature__body">
+                  A document-extraction architecture with certified selective acceptance. It auto-accepts
+                  only the fields that clear a proven conformal error bound and routes the rest to review.&nbsp;<a class="cite" href="#src-9" aria-describedby="src-9-link"><span class="vh">Source </span>9</a>
+                </p>
+                <p class="fact">CERTIFIED CONFORMAL ACCEPTANCE</p>
+                <ul class="stack"><li>Python</li><li>LLM</li><li>vision</li></ul>
+              </div>
+              <aside class="sources" aria-label="Source for Ledger">
+                <ol>
+                  <li id="src-9"><span class="sources__n" aria-hidden="true">9</span><span><span class="sources__kind">GitHub</span><a class="link" id="src-9-link" href="https://github.com/saademad200/ledger-document-extraction" target="_blank" rel="noopener">saademad200/<wbr>ledger-document-extraction<span class="vh"> (opens in a new tab)</span></a></span></li>
+                </ol>
+              </aside>
+            </article>
+
+            <ul class="rows">
+              <li class="row">
+                <div class="row__head">
+                  <h3 class="row__title">leak-dye: Deletion Tests for RAG Assistants</h3>
+                  <p class="status">PRIVATE CODE</p>
+                </div>
+                <div class="row__main">
+                  <p>
+                    Adds test documents with invented figures, deletes or replaces them, then checks the answers
+                    for those figures. It catches Open WebUI 0.11.3&#39;s folder-deletion bug and passes the fixed
+                    0.11.4.
+                  </p>
+                  <p class="fact">NO JUDGE MODEL, NO API KEY</p>
+                  <ul class="stack"><li>Python</li><li>RAG</li><li>CI (JSON, JUnit)</li></ul>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================== ABOUT ============================== -->
-    <section class="section" id="about" aria-labelledby="about-h">
-      <div class="container section__grid">
-        <div class="rail" aria-hidden="true"><span class="rail__index">01</span></div>
-        <div class="section__body">
-          <p class="kicker section__kicker">01 <span class="dash">/</span> ABOUT</p>
-          <h2 class="h1" id="about-h">Senior applied AI engineer, model to cloud</h2>
-          <p class="section__tagline">I build the whole system and keep it running.</p>
-          <div class="prose">
-            <p class="lead">
-              I am a senior software and ML engineer, and I take systems past the notebook and into
-              production. I build them end to end: the model, the backend services that serve it, and the
-              cloud and DevOps that keep them running. I am as comfortable with the systems, backend, and
-              infrastructure work as with the machine learning on top, whether that's computer vision,
-              LLMs, or data science.
-            </p>
-            <p>
-              I also do research on trustworthy, calibrated ML, which took 1st place at MediaEval Medico
-              2026. That shows up in the LLM and agent systems I build: I write ADRs before I commit to a
-              design, put guardrails around each agent, test metrics declaratively in YAML, and keep my
-              evaluation harnesses deterministic. Most of my work, though, is getting real systems built,
-              deployed, and kept reliable in production. I like problems that are well specified and hard.
-            </p>
-          </div>
+    <!-- ============================== RESEARCH ============================== -->
+    <section class="section" id="research" aria-labelledby="res-h">
+      <div class="container">
+        <h2 class="section__h" id="res-h">Research: MediaEval 2026 papers</h2>
+        <p class="section__intro">Two 2026 papers you can read in full.</p>
 
-          <ul class="readouts" aria-label="At a glance">
-            <li><span class="readouts__k">FOCUS</span><span class="readouts__v">PRODUCTION AI, END TO END</span></li>
-            <li><span class="readouts__k">SPAN</span><span class="readouts__v">MODEL · BACKEND · CLOUD</span></li>
-            <li><span class="readouts__k">MS DATA SCIENCE</span><span class="readouts__v">IBA KARACHI · EXPECTED DEC 2026 · CGPA 3.96</span></li>
-            <li><span class="readouts__k">BE COMPUTER SYSTEMS</span><span class="readouts__v">NED UNIVERSITY · CGPA 3.882 · 8TH POSITION</span></li>
-          </ul>
+        <div class="section__body papers">
+          <article class="paper" aria-labelledby="paper-1">
+            <p class="paper__award">1st place, Task&nbsp;2</p>
+            <p class="paper__venue">MediaEval Medico 2026</p>
+            <h3 class="paper__title" id="paper-1">Calibrated Aspect-Reliable Explanations &amp; Safety for Gastrointestinal VQA</h3>
+            <p class="paper__gist">
+              A frozen-backbone system that gives calibrated, safety-aware responses to medical visual
+              questions. A training-free reliability layer makes it abstain when its answer is likely
+              wrong. It won its task.
+            </p>
+            <a class="link paper__link" href="https://2026.multimediaeval.com/paper9.pdf" target="_blank" rel="noopener">Read the MediaEval Medico 2026 paper (PDF)<span class="vh"> (opens in a new tab)</span></a>
+          </article>
+
+          <article class="paper" aria-labelledby="paper-2">
+            <p class="paper__award">Highest F1, open run</p>
+            <p class="paper__venue">MediaEval Synthetic Image 2026</p>
+            <h3 class="paper__title" id="paper-2">Multi-Backbone Frozen Features &amp; OOF-Stacked Ensembling for Synthetic Images</h3>
+            <p class="paper__gist">
+              A synthetic-image detector that stacks frozen features from multiple backbones into an
+              out-of-fold ensemble. It posted the highest F1 of any open run on the task.
+            </p>
+            <a class="link paper__link" href="https://2026.multimediaeval.com/paper10.pdf" target="_blank" rel="noopener">Read the MediaEval Synthetic Image 2026 paper (PDF)<span class="vh"> (opens in a new tab)</span></a>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ============================== EXPERIENCE ============================== -->
     <section class="section" id="experience" aria-labelledby="exp-h">
-      <div class="container section__grid">
-        <div class="rail" aria-hidden="true"><span class="rail__index">02</span></div>
-        <div class="section__body">
-          <p class="kicker section__kicker">02 <span class="dash">/</span> EXPERIENCE</p>
-          <h2 class="h1" id="exp-h">Experience: Couro and Folio3</h2>
-          <p class="section__tagline">Where I&#39;ve built.</p>
+      <div class="container">
+        <h2 class="section__h" id="exp-h">Experience: Couro and Folio3</h2>
 
-          <ol class="timeline">
-            <li class="tl">
-              <div class="tl__meta">
-                <span class="tl__date">SEP 2024 – PRESENT</span>
-                <span class="tl__node tl__node--current" aria-hidden="true"></span>
-              </div>
-              <div class="tl__content">
-                <h3 class="h3 tl__title">Founding Engineer (Senior ML &amp; Platform)</h3>
-                <p class="tl__org">Couro <span class="tl__loc">· US company · remote</span></p>
-                <p class="tl__body">
-                  I build production systems across ML, backend, and cloud DevOps for a
-                  sports AI platform: FastAPI services for video upload, processing orchestration, model
-                  inference, and result delivery. They run on AWS, with blue/green deployments and
-                  scalable workflows for pose estimation and athlete performance analysis.
-                </p>
-                <ul class="taglist" aria-label="Stack">
-                  <li class="tag">FastAPI</li><li class="tag">AWS ECS</li><li class="tag">Fargate</li>
-                  <li class="tag">SageMaker</li><li class="tag">S3</li><li class="tag">CloudFront</li>
-                  <li class="tag">Cognito</li><li class="tag">DynamoDB</li><li class="tag">Terraform</li>
-                </ul>
-              </div>
-            </li>
+        <ol class="section__body jobs">
+          <li class="job">
+            <p class="job__dates">Sep 2024 – present</p>
+            <div>
+              <h3 class="job__title">Founding Engineer (Senior ML &amp; Platform)</h3>
+              <p class="job__org">Couro, US company, remote</p>
+              <p class="job__body">
+                I build production systems across ML, backend, and cloud DevOps for a
+                sports AI platform: FastAPI services for video upload, processing orchestration, model
+                inference, and result delivery. They run on AWS, with blue/green deployments and
+                scalable workflows for pose estimation and athlete performance analysis.
+              </p>
+              <ul class="stack">
+                <li>FastAPI</li><li>AWS ECS</li><li>Fargate</li><li>SageMaker</li><li>S3</li>
+                <li>CloudFront</li><li>Cognito</li><li>DynamoDB</li><li>Terraform</li>
+              </ul>
+            </div>
+          </li>
 
-            <li class="tl">
-              <div class="tl__meta">
-                <span class="tl__date">SEP 2022 – SEP 2024</span>
-                <span class="tl__node" aria-hidden="true"></span>
-              </div>
-              <div class="tl__content">
-                <h3 class="h3 tl__title">Software Engineer</h3>
-                <p class="tl__org">Folio3</p>
-                <p class="tl__body">
-                  Owned computer-vision and MLOps work end to end on several projects. Trained and shipped
-                  detection, segmentation, tracking and classification models, and built the streaming
-                  pipelines and AWS infrastructure that ran them in production. Shipped
-                  highlights: logo detection designed for about 1,900 brands (incremental YOLOv8 on AWS), multiple concurrent live-stream
-                  models (Kafka/GStreamer), and 4-camera 60&nbsp;FPS real-time tracking.
-                </p>
-                <ul class="taglist" aria-label="Stack">
-                  <li class="tag">AWS ECS</li><li class="tag">Fargate</li><li class="tag">Lambda</li>
-                  <li class="tag">SageMaker</li><li class="tag">SQS</li><li class="tag">API Gateway</li>
-                  <li class="tag">CloudWatch</li><li class="tag">Kafka</li><li class="tag">Celery</li>
-                  <li class="tag">Redis</li><li class="tag">ClearML</li><li class="tag">Docker</li>
-                  <li class="tag">ONNX</li><li class="tag">TensorRT</li>
-                </ul>
-              </div>
-            </li>
+          <li class="job">
+            <p class="job__dates">Sep 2022 – Sep 2024</p>
+            <div>
+              <h3 class="job__title">Software Engineer</h3>
+              <p class="job__org">Folio3</p>
+              <p class="job__body">
+                Owned computer-vision and MLOps work end to end on several projects. Trained and shipped
+                detection, segmentation, tracking and classification models, and built the streaming
+                pipelines and AWS infrastructure that ran them in production. Shipped
+                highlights: logo detection designed for about 1,900 brands (incremental YOLOv8 on AWS), multiple concurrent live-stream
+                models (Kafka/GStreamer), and 4-camera 60&nbsp;FPS real-time tracking.
+              </p>
+              <ul class="stack">
+                <li>AWS ECS</li><li>Fargate</li><li>Lambda</li><li>SageMaker</li><li>SQS</li>
+                <li>API Gateway</li><li>CloudWatch</li><li>Kafka</li><li>Celery</li><li>Redis</li>
+                <li>ClearML</li><li>Docker</li><li>ONNX</li><li>TensorRT</li>
+              </ul>
+            </div>
+          </li>
 
-            <li class="tl">
-              <div class="tl__meta">
-                <span class="tl__date">MAR 2022 – AUG 2022</span>
-                <span class="tl__node" aria-hidden="true"></span>
-              </div>
-              <div class="tl__content">
-                <h3 class="h3 tl__title">Associate Software Engineer</h3>
-                <p class="tl__org">Folio3</p>
-                <p class="tl__body">
-                  Worked across several real-time computer vision systems, including license plate
-                  recognition, sports ball tracking, and foul detection. Built detection and tracking
-                  pipelines and tuned them for real-time inference.
-                </p>
-                <ul class="taglist" aria-label="Stack">
-                  <li class="tag">ONNX</li><li class="tag">TensorRT</li><li class="tag">OpenCV</li><li class="tag">Python</li>
-                </ul>
-              </div>
-            </li>
-          </ol>
+          <li class="job">
+            <p class="job__dates">Mar 2022 – Aug 2022</p>
+            <div>
+              <h3 class="job__title">Associate Software Engineer</h3>
+              <p class="job__org">Folio3</p>
+              <p class="job__body">
+                Worked across several real-time computer vision systems, including license plate
+                recognition, sports ball tracking, and foul detection. Built detection and tracking
+                pipelines and tuned them for real-time inference.
+              </p>
+              <ul class="stack">
+                <li>ONNX</li><li>TensorRT</li><li>OpenCV</li><li>Python</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== ABOUT ============================== -->
+    <section class="section" id="about" aria-labelledby="about-h">
+      <div class="container">
+        <h2 class="section__h" id="about-h">Senior applied AI engineer, model to cloud</h2>
+        <div class="section__body prose">
+          <p class="lead">
+            I am a senior software and ML engineer, and I take systems past the notebook and into
+            production. I build them end to end: the model, the backend services that serve it, and the
+            cloud and DevOps that keep them running. I am as comfortable with the systems, backend, and
+            infrastructure work as with the machine learning on top, whether that's computer vision,
+            LLMs, or data science.
+          </p>
+          <p>
+            I also do research on trustworthy, calibrated ML, which took 1st place at MediaEval Medico
+            2026. That shows up in the LLM and agent systems I build: I write ADRs before I commit to a
+            design, put guardrails around each agent, test metrics declaratively in YAML, and keep my
+            evaluation harnesses deterministic. Most of my work, though, is getting real systems built,
+            deployed, and kept reliable in production. I like problems that are well specified and hard.
+          </p>
+        </div>
+        <div class="facts">
+          <p class="label" id="edu-h">Education</p>
+          <ul class="facts__list" aria-labelledby="edu-h">
+            <li>MS Data Science, IBA Karachi, expected Dec 2026, CGPA 3.96</li>
+            <li>BE Computer Systems, NED University, CGPA 3.882, 8th position</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ============================== PROJECTS / WORK ============================== -->
-    <section class="section" id="work" aria-labelledby="work-h">
-      <div class="container section__grid">
-        <div class="rail" aria-hidden="true"><span class="rail__index">03</span></div>
-        <div class="section__body">
-          <p class="kicker section__kicker">03 <span class="dash">/</span> SELECTED WORK</p>
-          <h2 class="h1" id="work-h">Selected work: production AI systems</h2>
-          <p class="section__tagline">Public repositories, company systems and two projects of my own.</p>
-
-          <div class="worklist">
-            <!-- ============ GROUP 1 · OPEN SOURCE ============ -->
-            <div class="workgroup">
-              <p class="kicker workgroup__head">OPEN SOURCE <span class="dash">/</span> PUBLIC REPOSITORIES</p>
-              <div class="cards">
-            <!-- ===== PUBLIC: clickable tiles (whole card is a real link) ===== -->
-            <a class="card card--link" href="https://github.com/saademad200/aegis-fde" target="_blank" rel="noopener">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">P-01</span>
-                  <span class="card__cat">PLATFORM</span>
-                </span>
-                <span class="card__meta-right">
-                  <span class="status status--public">PUBLIC <span aria-hidden="true">↗</span></span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">Aegis-FDE: Grounded Multi-Tenant Triage Platform</h3>
-              <p class="card__body">
-                A multi-tenant incident-triage backend with hybrid retrieval. Its LLM step commits only
-                when every citation is grounded and confidence clears a bar; otherwise it escalates to a
-                human.
-              </p>
-              <p class="card__metric">GROUNDED-OR-ESCALATE · RLS PER TENANT</p>
-              <p class="card__stackline">FastAPI · PostgreSQL · pgvector · MCP/A2A</p>
-              <span class="card__link" aria-hidden="true">→ github.com/saademad200/aegis-fde</span>
-              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
-            </a>
-
-            <a class="card card--link" href="https://github.com/saademad200/ai-contact-center-starter-kit" target="_blank" rel="noopener">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">P-02</span>
-                  <span class="card__cat">LLM</span>
-                </span>
-                <span class="card__meta-right">
-                  <span class="status status--public">PUBLIC <span aria-hidden="true">↗</span></span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">Agentic AI Support Backend</h3>
-              <p class="card__body">
-                Production agentic RAG: OpenAI tool-calling with an extensible tool registry, retrieval,
-                observability, and human escalation, with Terraform for AWS deployment.
-              </p>
-              <p class="card__metric">TOOL-CALLING + RAG + IaC</p>
-              <p class="card__stackline">FastAPI · OpenAI · Docker</p>
-              <span class="card__link" aria-hidden="true">→ github.com/saademad200/ai-contact-center-starter-kit</span>
-              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
-            </a>
-
-            <a class="card card--link" href="https://github.com/saademad200/CARES-MedVQA" target="_blank" rel="noopener">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">P-03</span>
-                  <span class="card__cat">CV</span>
-                </span>
-                <span class="card__meta-right">
-                  <span class="status status--public">PUBLIC <span aria-hidden="true">↗</span></span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">Trustworthy Medical VQA (CARES)</h3>
-              <p class="card__body">
-                Gastrointestinal VQA with calibrated aspect-reliable explanations and safety-aware
-                abstention. 1st place, MediaEval Medico 2026 (Task 2).
-              </p>
-              <p class="card__metric">1ST PLACE · MEDIAEVAL 2026</p>
-              <p class="card__stackline">PyTorch · Computer Vision</p>
-              <span class="card__link" aria-hidden="true">→ github.com/saademad200/CARES-MedVQA</span>
-              <span class="card__paper">paper · MediaEval Medico 2026 (Task 2) · paper9.pdf</span>
-              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
-            </a>
-
-            <a class="card card--link" href="https://github.com/saademad200/RAG-Based-QA" target="_blank" rel="noopener">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">P-04</span>
-                  <span class="card__cat">LLM</span>
-                </span>
-                <span class="card__meta-right">
-                  <span class="status status--public">PUBLIC <span aria-hidden="true">↗</span></span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">Medical RAG-QA</h3>
-              <p class="card__body">
-                Retrieval-augmented medical QA built around a formal eval harness; hybrid search over
-                Qdrant with chunking strategies benchmarked. Containerized with Docker.
-              </p>
-              <p class="card__metric">RETRIEVAL QUALITY MEASURED</p>
-              <p class="card__stackline">LangChain · Qdrant · Docker</p>
-              <span class="card__link" aria-hidden="true">→ github.com/saademad200/RAG-Based-QA</span>
-              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
-            </a>
-
-            <a class="card card--link" href="https://github.com/saademad200/tesseract-caprock" target="_blank" rel="noopener">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">P-05</span>
-                  <span class="card__cat">DATA SCIENCE</span>
-                </span>
-                <span class="card__meta-right">
-                  <span class="status status--public">PUBLIC <span aria-hidden="true">↗</span></span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">Differentiable Multi-Physics Simulation</h3>
-              <p class="card__body">
-                Tesseract Hackathon 2026: composed Julia (JutulDarcy adjoint), Python/JAX autodiff, and
-                C++ finite-difference solvers into one end-to-end differentiable pipeline for CO₂-storage
-                caprock inversion from InSAR uplift.
-              </p>
-              <p class="card__metric">3 SOLVERS · 1 DIFFERENTIABLE FN</p>
-              <p class="card__stackline">Julia · JAX · C++</p>
-              <span class="card__link" aria-hidden="true">→ github.com/saademad200/tesseract-caprock</span>
-              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
-            </a>
-
-            <a class="card card--link" href="https://github.com/saademad200/arc-whitebox" target="_blank" rel="noopener">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">P-06</span>
-                  <span class="card__cat">MLOPS</span>
-                </span>
-                <span class="card__meta-right">
-                  <span class="status status--public">PUBLIC <span aria-hidden="true">↗</span></span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">arc-whitebox</h3>
-              <p class="card__body">
-                A white-box estimator of neuron activation with a spec-parity test harness: two independent
-                implementations cross-checked against a written spec.
-              </p>
-              <p class="card__metric">TWO IMPLS vs SPEC</p>
-              <p class="card__stackline">Python</p>
-              <span class="card__link" aria-hidden="true">→ github.com/saademad200/arc-whitebox</span>
-              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
-            </a>
-
-              </div>
-            </div>
-
-            <!-- ============ GROUP 2 · COMPANY WORK ============ -->
-            <div class="workgroup">
-              <p class="kicker workgroup__head">COMPANY WORK <span class="dash">/</span> PRODUCTION SYSTEMS</p>
-              <div class="cards">
-            <!-- ===== Folio3 tenure: COMPANY (owner-published), non-interactive, no link ===== -->
-            <article class="card card--static">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">P-07</span>
-                  <span class="card__cat">CV</span>
-                </span>
-                <span class="card__meta-right">
-                  <span class="status status--company">PRIVATE CODE</span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">Brand &amp; Logo Detection at Scale (AWS)</h3>
-              <p class="card__body">
-                Detects and tracks brand logos; the system was designed for about 1,900 brands. Synchronous image ops run on a warm Lambda
-                with provisioned concurrency for low latency. Video runs asynchronously on an ECS cluster on
-                g4dn EC2, orchestrated with API Gateway and SQS. An incremental YOLOv8 pipeline learns new
-                logos without full retraining, and all infrastructure is in Terraform.
-              </p>
-              <p class="card__metric">DESIGNED FOR ~1,900 BRANDS · INCREMENTAL YOLOV8</p>
-              <p class="card__stackline">YOLOv8 · AWS Lambda · ECS · Terraform</p>
-            </article>
-
-            <article class="card card--static">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">P-08</span>
-                  <span class="card__cat">CV</span>
-                </span>
-                <span class="card__meta-right">
-                  <span class="status status--company">PRIVATE CODE</span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">Real-Time Tennis Ball Tracking</h3>
-              <p class="card__body">
-                Four 1080p 60&nbsp;FPS cameras detect the ball&#39;s exact contact point against court zones
-                (service box, no-go, out). When high-speed motion outruns the cameras, the system
-                estimates the ball&#39;s position with trajectory and sub-frame interpolation and 3D
-                extrapolation.
-              </p>
-              <p class="card__metric">4 CAMERAS · 60 FPS · REAL-TIME</p>
-              <p class="card__stackline">Python · OpenCV · Computer Vision</p>
-            </article>
-
-            <article class="card card--static">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">P-09</span>
-                  <span class="card__cat">SYSTEMS</span>
-                </span>
-                <span class="card__meta-right">
-                  <span class="status status--company">PRIVATE CODE</span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">High-Volume Multi-Model Detection</h3>
-              <p class="card__body">
-                One system runs multiple ML models (PPE, smoking, fall, license-plate, phone-use,
-                fighting) over many simultaneous live camera streams. It is modular, built with the
-                Factory pattern and SOLID. GStreamer ingests the streams, Kafka carries the real-time
-                inference flow, DynamoDB stores results, and Docker Compose deploys it.
-              </p>
-              <p class="card__metric">MULTIPLE MODELS · MANY LIVE STREAMS</p>
-              <p class="card__stackline">Kafka · DynamoDB · Docker · GStreamer</p>
-            </article>
-
-            <article class="card card--static">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">P-10</span>
-                  <span class="card__cat">CLOUD</span>
-                </span>
-                <span class="card__meta-right">
-                  <span class="status status--company">PRIVATE CODE</span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">Multi-Tenant Serverless Image Pipeline</h3>
-              <p class="card__body">
-                An AWS Lambda image-processing pipeline: pull from S3, detect page contours and crop
-                margins, watermark, and emit a full-size JPEG plus thumbnails in several sizes, with Google
-                Document AI integration and a structured callback. Built multi-tenant with automated
-                per-tenant deployment and cost-configurable steps.
-              </p>
-              <p class="card__metric">MULTI-TENANT · CONFIGURABLE STEPS</p>
-              <p class="card__stackline">AWS Lambda · S3 · OpenCV · Pillow</p>
-            </article>
-              </div>
-            </div>
-
-            <!-- ============ GROUP 3 · INDEPENDENT CASE STUDIES ============ -->
-            <div class="workgroup">
-              <p class="kicker workgroup__head">OWN PROJECTS <span class="dash">/</span> RELIABILITY-FIRST AUTOMATION</p>
-              <p class="workgroup__intro">Ledger is open source; Sentinel is a private design study. They are designed as a pair, so a plan compiled by Sentinel can drive Ledger&#39;s extraction, which accepts only what it can certify.</p>
-              <div class="cards cards--pair">
-            <a class="card card--link" href="https://github.com/saademad200/ledger-document-extraction" target="_blank" rel="noopener">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">P-11</span>
-                  <span class="card__cat">LLM</span>
-                </span>
-                <span class="card__meta-right">
-                  <span class="status status--public">OPEN SOURCE (MIT) <span aria-hidden="true">↗</span></span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">Ledger: Selective-Acceptance Document Extraction</h3>
-              <p class="card__body">
-                A document-extraction architecture with certified selective acceptance. It auto-accepts
-                only the fields that clear a proven conformal error bound and routes the rest to review.
-              </p>
-              <p class="card__metric">CERTIFIED CONFORMAL ACCEPTANCE</p>
-              <p class="card__stackline">Python · LLM · vision</p>
-              <span class="card__link" aria-hidden="true">→ github.com/saademad200/ledger-document-extraction</span>
-              <span class="card__foot" aria-hidden="true"><span class="tick tl-1"></span><span class="tick tl-2"></span><span class="tick tl-3"></span><span class="tick tl-4"></span></span>
-            </a>
-
-            <article class="card card--static">
-              <div class="card__top">
-                <span class="card__idcat">
-                  <span class="card__index">P-12</span>
-                  <span class="card__cat">SYSTEMS</span>
-                </span>
-                <span class="card__meta-right">
-                  <span class="status status--private">DESIGN STUDY (PRIVATE)</span>
-                </span>
-              </div>
-              <h3 class="h3 card__title">Sentinel: Compile-Once Deterministic Browser Execution</h3>
-              <p class="card__body">
-                A spec-driven browser-automation architecture: an LLM solves a task once, then compiles
-                it to a deterministic plan that replays with zero model calls. It is designed to integrate
-                with Ledger.
-              </p>
-              <p class="card__metric">ZERO MODEL CALLS ON REPLAY</p>
-              <p class="card__stackline">Python · LLM</p>
-            </article>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== PUBLICATIONS / RESEARCH (the peak) ============================== -->
-    <section class="section section--research" id="research" aria-labelledby="res-h">
-      <div class="container section__grid">
-        <div class="rail" aria-hidden="true"><span class="rail__index">04</span></div>
-        <div class="section__body">
-          <p class="kicker section__kicker">04 <span class="dash">/</span> PUBLICATIONS · 2026</p>
-          <h2 class="h1" id="res-h">Research: MediaEval 2026 papers</h2>
-          <p class="section__tagline">Two 2026 papers you can read in full.</p>
-
-          <div class="pubs">
-            <article class="pub">
-              <div class="pub__badge">
-                <span class="award-badge award-badge--lg">
-                  <span class="award-badge__mark" aria-hidden="true"></span>
-                  1ST PLACE
-                </span>
-                <span class="award-badge__sub">TASK 2</span>
-              </div>
-              <div class="pub__main">
-                <p class="kicker pub__venue">MEDIAEVAL MEDICO 2026</p>
-                <h3 class="pub__title">Calibrated Aspect-Reliable Explanations &amp; Safety for Gastrointestinal VQA</h3>
-                <div class="conf" aria-hidden="true"><span class="conf__fill"></span></div>
-                <p class="pub__gist">
-                  A frozen-backbone system that gives calibrated, safety-aware responses to medical visual
-                  questions. A training-free reliability layer makes it abstain when its answer is likely
-                  wrong. It won its task.
-                </p>
-                <a class="link pub__link" href="https://2026.multimediaeval.com/paper9.pdf" target="_blank" rel="noopener"
-                   aria-label="Read the MediaEval Medico 2026 paper (PDF)">
-                  → read paper (PDF)
-                </a>
-              </div>
-            </article>
-
-            <article class="pub">
-              <div class="pub__badge">
-                <span class="award-badge award-badge--lg">
-                  <span class="award-badge__mark" aria-hidden="true"></span>
-                  HIGHEST F1
-                </span>
-                <span class="award-badge__sub">OPEN RUN</span>
-              </div>
-              <div class="pub__main">
-                <p class="kicker pub__venue">MEDIAEVAL SYNTHETIC IMAGE 2026</p>
-                <h3 class="pub__title">Multi-Backbone Frozen Features &amp; OOF-Stacked Ensembling for Synthetic Images</h3>
-                <div class="conf" aria-hidden="true"><span class="conf__fill"></span></div>
-                <p class="pub__gist">
-                  A synthetic-image detector that stacks frozen features from multiple backbones into an
-                  out-of-fold ensemble. It posted the highest F1 of any open run on the task.
-                </p>
-                <a class="link pub__link" href="https://2026.multimediaeval.com/paper10.pdf" target="_blank" rel="noopener"
-                   aria-label="Read the MediaEval Synthetic Image 2026 paper (PDF)">
-                  → read paper (PDF)
-                </a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== SKILLS + CREDENTIALS + ACHIEVEMENTS ============================== -->
+    <!-- ============================== SKILLS, CREDENTIALS, ACHIEVEMENTS ============================== -->
     <section class="section" id="skills" aria-labelledby="skills-h">
-      <div class="container section__grid">
-        <div class="rail" aria-hidden="true"><span class="rail__index">05</span></div>
-        <div class="section__body">
-          <p class="kicker section__kicker">05 <span class="dash">/</span> SKILLS</p>
-          <h2 class="h1" id="skills-h">Skills and credentials</h2>
-          <p class="section__tagline">Stack, credentials and awards.</p>
+      <div class="container">
+        <h2 class="section__h" id="skills-h">Skills and credentials</h2>
 
-          <div class="matrix">
-            <div class="matrix__group matrix__group--domains">
-              <p class="matrix__label">DOMAINS</p>
-              <ul class="chips chips--primary" aria-label="Domains">
-                <li class="chip chip--primary">Backend Development</li>
-                <li class="chip chip--primary">Data Science</li>
-                <li class="chip chip--primary">Systems Design</li>
-                <li class="chip chip--primary">DevOps</li>
-                <li class="chip chip--primary">MLOps</li>
-                <li class="chip chip--primary">Cloud</li>
-                <li class="chip chip--primary">Computer Vision</li>
-                <li class="chip chip--primary">LLMs</li>
-              </ul>
-              <p class="matrix__note">Computer vision spans detection · tracking · pose · segmentation.</p>
-            </div>
-            <div class="matrix__group">
-              <p class="matrix__label">ML &amp; AI</p>
-              <ul class="chips" aria-label="ML and AI">
-                <li class="chip">PyTorch</li><li class="chip">TensorFlow</li><li class="chip">JAX</li>
-                <li class="chip">Transformers</li><li class="chip">Hugging Face</li>
-                <li class="chip">LangChain</li><li class="chip">scikit-learn</li><li class="chip">ONNX</li>
-                <li class="chip">OpenCV</li><li class="chip">MCP</li><li class="chip">A2A</li>
-              </ul>
-            </div>
-            <div class="matrix__group">
-              <p class="matrix__label">CLOUD (AWS)</p>
-              <ul class="chips" aria-label="Cloud (AWS)">
-                <li class="chip">EC2</li><li class="chip">ECS</li><li class="chip">Fargate</li><li class="chip">Lambda</li>
-                <li class="chip">SageMaker</li><li class="chip">API Gateway</li><li class="chip">DynamoDB</li>
-                <li class="chip">SQS</li><li class="chip">SNS</li><li class="chip">ECR</li>
-                <li class="chip">S3</li><li class="chip">CloudFront</li><li class="chip">CloudWatch</li>
-                <li class="chip">Cognito</li><li class="chip">IAM</li>
-              </ul>
-            </div>
-            <div class="matrix__group">
-              <p class="matrix__label">BACKEND, DATA &amp; INFRA</p>
-              <ul class="chips" aria-label="Backend, data and infrastructure">
-                <li class="chip">FastAPI</li><li class="chip">Terraform</li><li class="chip">Docker</li><li class="chip">Kafka</li>
-                <li class="chip">Airflow</li><li class="chip">GitHub Actions</li><li class="chip">Celery</li>
-                <li class="chip">Redis</li><li class="chip">PostgreSQL</li><li class="chip">pgvector</li>
-                <li class="chip">Qdrant</li><li class="chip">SQLAlchemy / psycopg3</li><li class="chip">Pydantic v2</li>
-                <li class="chip">Asyncio</li><li class="chip">ClearML</li><li class="chip">GStreamer</li><li class="chip">TensorRT</li>
-              </ul>
-            </div>
-            <div class="matrix__group">
-              <p class="matrix__label">LANGUAGES</p>
-              <ul class="chips" aria-label="Languages">
-                <li class="chip">Python</li><li class="chip">SQL</li><li class="chip">Bash / Shell</li>
-              </ul>
-            </div>
-            <div class="matrix__group">
-              <p class="matrix__label">PRACTICES</p>
-              <ul class="chips" aria-label="Practices">
-                <li class="chip">CI/CD</li><li class="chip">Infrastructure as Code</li><li class="chip">MLOps</li>
-                <li class="chip">Microservices</li><li class="chip">Hybrid RAG</li>
-                <li class="chip">LLM Evals &amp; Guardrails</li><li class="chip">YAML Semantic Layers</li>
-                <li class="chip">ADRs</li><li class="chip">Conformal prediction</li>
-              </ul>
-            </div>
+        <div class="section__body skills">
+          <div class="skills__group">
+            <p class="label" id="sk-domains">Domains</p>
+            <ul class="inline-list" aria-labelledby="sk-domains">
+              <li>Backend Development</li><li>Data Science</li><li>Systems Design</li><li>DevOps</li><li>MLOps</li><li>Cloud</li><li>Computer Vision</li><li>LLMs</li>
+            </ul>
+            <p class="skills__note">Computer vision spans detection, tracking, pose and segmentation.</p>
           </div>
-
-          <!-- Credentials: each a verifiable, clickable link -->
-          <div class="credentials">
-            <p class="kicker credentials__kicker">CREDENTIALS <span class="dash">/</span> VERIFIABLE</p>
-            <ul class="cred__list">
-              <li><a class="cred" href="https://www.credly.com/badges/b58bf793-73c3-49ac-a3df-df351e534b11/" target="_blank" rel="noopener">
-                <span class="cred__name">AWS Machine Learning – Specialty (2023–2026)</span>
-                <span class="cred__src">Credly <span aria-hidden="true">↗</span></span></a></li>
-              <li><a class="cred" href="https://coursera.org/share/4a66cfd9c6143d218d8a0e964ce7f96c" target="_blank" rel="noopener">
-                <span class="cred__name">Deep Learning Specialization</span>
-                <span class="cred__src">Coursera <span aria-hidden="true">↗</span></span></a></li>
-              <li><a class="cred" href="https://coursera.org/share/758ef08c2eabd5f60d5bef72449da1d1" target="_blank" rel="noopener">
-                <span class="cred__name">Machine Learning · Stanford University</span>
-                <span class="cred__src">Coursera <span aria-hidden="true">↗</span></span></a></li>
-              <li><a class="cred" href="https://coursera.org/share/3d96743ed5b3367afd6aa6d3e63e10be" target="_blank" rel="noopener">
-                <span class="cred__name">Machine Learning in Production</span>
-                <span class="cred__src">Coursera <span aria-hidden="true">↗</span></span></a></li>
-              <li><a class="cred" href="https://confirm.udacity.com/e/efbbec18-ee8f-11ed-97e6-773b220a4aa9" target="_blank" rel="noopener">
-                <span class="cred__name">ML Fundamentals Nanodegree</span>
-                <span class="cred__src">Udacity <span aria-hidden="true">↗</span></span></a></li>
-              <li><a class="cred" href="https://graduation.udacity.com/confirm/UDPFRTDM" target="_blank" rel="noopener">
-                <span class="cred__name">AI Programming with Python Nanodegree</span>
-                <span class="cred__src">Udacity <span aria-hidden="true">↗</span></span></a></li>
-              <li><a class="cred" href="https://drive.google.com/file/d/1jGXDcS3A8ger_KXvB3EtUBOV5-XiDnty/view" target="_blank" rel="noopener">
-                <span class="cred__name">Image Processing &amp; Computer Vision</span>
-                <span class="cred__src">Certificate <span aria-hidden="true">↗</span></span></a></li>
+          <div class="skills__group">
+            <p class="label" id="sk-ml">ML and AI</p>
+            <ul class="inline-list" aria-labelledby="sk-ml">
+              <li>PyTorch</li><li>TensorFlow</li><li>JAX</li><li>Transformers</li><li>Hugging Face</li><li>LangChain</li><li>scikit-learn</li><li>ONNX</li><li>OpenCV</li><li>MCP</li><li>A2A</li>
             </ul>
           </div>
-
-          <!-- Achievements -->
-          <div class="achievements">
-            <p class="kicker achievements__kicker">ACHIEVEMENTS</p>
-            <ul class="ach__list">
-              <li><span class="ach__mark" aria-hidden="true"></span><span class="ach__place">1ST</span> Folio3 Coding Champs</li>
-              <li><span class="ach__mark" aria-hidden="true"></span><span class="ach__place">1ST</span> Folio3 AI ACES</li>
-              <li><span class="ach__mark" aria-hidden="true"></span><span class="ach__place">2ND</span> AIC Kaggle Competition</li>
+          <div class="skills__group">
+            <p class="label" id="sk-aws">Cloud (AWS)</p>
+            <ul class="inline-list" aria-labelledby="sk-aws">
+              <li>EC2</li><li>ECS</li><li>Fargate</li><li>Lambda</li><li>SageMaker</li><li>API Gateway</li><li>DynamoDB</li><li>SQS</li><li>SNS</li><li>ECR</li><li>S3</li><li>CloudFront</li><li>CloudWatch</li><li>Cognito</li><li>IAM</li>
             </ul>
           </div>
+          <div class="skills__group">
+            <p class="label" id="sk-backend">Backend, data and infrastructure</p>
+            <ul class="inline-list" aria-labelledby="sk-backend">
+              <li>FastAPI</li><li>Terraform</li><li>Docker</li><li>Kafka</li><li>Airflow</li><li>GitHub Actions</li><li>Celery</li><li>Redis</li><li>PostgreSQL</li><li>pgvector</li><li>Qdrant</li><li>SQLAlchemy / psycopg3</li><li>Pydantic v2</li><li>Asyncio</li><li>ClearML</li><li>GStreamer</li><li>TensorRT</li>
+            </ul>
+          </div>
+          <div class="skills__group">
+            <p class="label" id="sk-lang">Languages</p>
+            <ul class="inline-list" aria-labelledby="sk-lang">
+              <li>Python</li><li>SQL</li><li>Bash / Shell</li>
+            </ul>
+          </div>
+          <div class="skills__group">
+            <p class="label" id="sk-practices">Practices</p>
+            <ul class="inline-list" aria-labelledby="sk-practices">
+              <li>CI/CD</li><li>Infrastructure as Code</li><li>MLOps</li><li>Microservices</li><li>Hybrid RAG</li><li>LLM Evals &amp; Guardrails</li><li>YAML Semantic Layers</li><li>ADRs</li><li>Conformal prediction</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Credentials: each one links to where it can be checked -->
+        <div class="subsection">
+          <p class="label" id="creds-h">Credentials</p>
+          <ul class="creds" aria-labelledby="creds-h">
+            <li><a class="link" href="https://www.credly.com/badges/b58bf793-73c3-49ac-a3df-df351e534b11/" target="_blank" rel="noopener">AWS Machine Learning – Specialty (2023–2026)<span class="vh"> (opens in a new tab)</span></a> <span class="creds__src">Credly</span></li>
+            <li><a class="link" href="https://coursera.org/share/4a66cfd9c6143d218d8a0e964ce7f96c" target="_blank" rel="noopener">Deep Learning Specialization<span class="vh"> (opens in a new tab)</span></a> <span class="creds__src">Coursera</span></li>
+            <li><a class="link" href="https://coursera.org/share/758ef08c2eabd5f60d5bef72449da1d1" target="_blank" rel="noopener">Machine Learning, Stanford University<span class="vh"> (opens in a new tab)</span></a> <span class="creds__src">Coursera</span></li>
+            <li><a class="link" href="https://coursera.org/share/3d96743ed5b3367afd6aa6d3e63e10be" target="_blank" rel="noopener">Machine Learning in Production<span class="vh"> (opens in a new tab)</span></a> <span class="creds__src">Coursera</span></li>
+            <li><a class="link" href="https://confirm.udacity.com/e/efbbec18-ee8f-11ed-97e6-773b220a4aa9" target="_blank" rel="noopener">ML Fundamentals Nanodegree<span class="vh"> (opens in a new tab)</span></a> <span class="creds__src">Udacity</span></li>
+            <li><a class="link" href="https://graduation.udacity.com/confirm/UDPFRTDM" target="_blank" rel="noopener">AI Programming with Python Nanodegree<span class="vh"> (opens in a new tab)</span></a> <span class="creds__src">Udacity</span></li>
+            <li><a class="link" href="https://drive.google.com/file/d/1jGXDcS3A8ger_KXvB3EtUBOV5-XiDnty/view" target="_blank" rel="noopener">Image Processing &amp; Computer Vision<span class="vh"> (opens in a new tab)</span></a> <span class="creds__src">Certificate</span></li>
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <p class="label" id="ach-h">Achievements</p>
+          <ul class="creds" aria-labelledby="ach-h">
+            <li><span class="place">1ST</span> Folio3 Coding Champs</li>
+            <li><span class="place">1ST</span> Folio3 AI ACES</li>
+            <li><span class="place">2ND</span> AIC Kaggle Competition</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- ============================== CONTACT ============================== -->
-    <section class="section section--contact" id="contact" aria-labelledby="contact-h">
-      <div class="container section__grid">
-        <div class="rail" aria-hidden="true"><span class="rail__index">06</span></div>
-        <div class="section__body">
-          <p class="kicker section__kicker">06 <span class="dash">/</span> CONTACT</p>
-          <h2 class="h1" id="contact-h">Contact</h2>
-          <p class="section__tagline">Let&#39;s talk.</p>
-          <p class="lead prose">
-            Available for projects: RAG accuracy audits, prototype-to-production builds, document AI
-            and MCP integrations. Also open to senior remote AI roles. Email, LinkedIn, or hire me
-            through Upwork.
-          </p>
+    <section class="section" id="contact" aria-labelledby="contact-h">
+      <div class="container">
+        <h2 class="section__h" id="contact-h">Contact</h2>
+        <p class="lead contact__lead">
+          Available for projects: RAG accuracy audits, prototype-to-production builds, document AI
+          and MCP integrations. Also open to senior remote AI roles. Email, LinkedIn, or hire me
+          through Upwork.
+        </p>
 
-          <div class="contact__grid">
-            <ul class="contact__links">
-              <li><a class="contact__link" href="work-with-me/#enquiry">
-                <span class="contact__k">ENQUIRIES <span aria-hidden="true">→</span></span>
-                <span class="contact__v">Tell me about your project</span></a></li>
-              <li><a class="contact__link" href="mailto:syedsaadhasanemad2000@gmail.com">
-                <span class="contact__k">EMAIL <span aria-hidden="true">→</span></span>
-                <span class="contact__v">syedsaadhasanemad2000@gmail.com</span></a></li>
-              <li><a class="contact__link" href="https://www.linkedin.com/in/saademad/" target="_blank" rel="noopener">
-                <span class="contact__k">LINKEDIN <span aria-hidden="true">→</span></span>
-                <span class="contact__v">linkedin.com/in/saademad</span></a></li>
-              <li><a class="contact__link" href="https://www.upwork.com/freelancers/~01300ab2580cf3d533" target="_blank" rel="noopener">
-                <span class="contact__k">UPWORK <span aria-hidden="true">→</span></span>
-                <span class="contact__v">Upwork (Top Rated Plus)</span></a></li>
-              <li><a class="contact__link" href="https://github.com/saademad200" target="_blank" rel="noopener">
-                <span class="contact__k">GITHUB <span aria-hidden="true">→</span></span>
-                <span class="contact__v">github.com/saademad200</span></a></li>
-            </ul>
+        <div class="contact__grid">
+          <ul class="contact__list">
+            <li><span class="contact__k">Enquiries</span><a class="link" href="work-with-me/#enquiry">Tell me about your project</a></li>
+            <li><span class="contact__k">Email</span><a class="link" href="mailto:syedsaadhasanemad2000@gmail.com">syedsaadhasanemad2000@gmail.com</a></li>
+            <li><span class="contact__k">LinkedIn</span><a class="link" href="https://www.linkedin.com/in/saademad/" target="_blank" rel="noopener">linkedin.com/in/saademad<span class="vh"> (opens in a new tab)</span></a></li>
+            <li><span class="contact__k">Upwork</span><a class="link" href="https://www.upwork.com/freelancers/~01300ab2580cf3d533" target="_blank" rel="noopener">Upwork (Top Rated Plus)<span class="vh"> (opens in a new tab)</span></a></li>
+            <li><span class="contact__k">GitHub</span><a class="link" href="https://github.com/saademad200" target="_blank" rel="noopener">github.com/saademad200<span class="vh"> (opens in a new tab)</span></a></li>
+          </ul>
 
-            <div class="contact__cv">
-              <a class="btn btn--primary btn--block" href="assets/saadhasan_resume_ats_1page.pdf" download>
-                <span class="btn__glyph" aria-hidden="true">↓</span> Download CV (PDF)
-              </a>
-              <p class="contact__avail">
-                <span class="contact__avail-dot" aria-hidden="true"></span>
-                <span>Available for projects · open to senior remote AI roles</span>
-              </p>
-              <p class="contact__avail-meta">KARACHI, PK · UTC+5 · REMOTE</p>
-            </div>
+          <div class="contact__side">
+            <a class="btn btn--plain" href="assets/saadhasan_resume_ats_1page.pdf" download>Download CV (PDF)</a>
+            <p class="contact__where">Remote from Karachi, Pakistan (UTC+5).</p>
           </div>
         </div>
       </div>
@@ -856,10 +673,9 @@
   <footer class="footer">
     <div class="container footer__inner">
       <p class="footer__about">Syed Saad Hasan Emad. Senior applied AI engineer in Karachi. Builds production AI systems in Python and AWS: RAG and document AI, LLM agents and MCP, computer vision.</p>
-      <p class="footer__coords">KARACHI, PK · 24.86°N 67.01°E · UTC+5 · REMOTE</p>
       <div class="footer__right">
         <button class="theme-toggle theme-toggle--footer" id="themeToggleFooter" type="button"
-                aria-pressed="false" aria-label="Switch to light theme" title="Toggle theme">
+                aria-label="Switch to dark theme" title="Switch theme">
           <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
           </svg>
@@ -872,7 +688,7 @@
               <line x1="18.8" y1="5.2" x2="17" y2="7"/><line x1="7" y1="17" x2="5.2" y2="18.8"/>
             </g>
           </svg>
-          <span class="theme-toggle__label">theme</span>
+          <span class="theme-toggle__label" aria-hidden="true">Theme</span>
         </button>
         <p class="footer__copy">© <span id="year">2026</span> Syed Saad Hasan Emad</p>
       </div>
@@ -880,10 +696,9 @@
   </footer>
 
   <!--
-    Sync the theme toggles' aria-pressed/label to the resolved theme now that
-    both buttons exist in the DOM, so assistive tech never reads a stale state
-    in the window before the deferred main.js runs. (data-theme + theme-color
-    were already set in the <head> script above.)
+    Sync the theme toggles' labels to the resolved theme now that both buttons
+    exist, so assistive tech never reads a stale label before the deferred
+    main.js runs. (data-theme and theme-color were set in the head.)
   -->
   <script>
     (function () {
@@ -891,9 +706,7 @@
       var ids = ['themeToggle', 'themeToggleFooter'];
       for (var i = 0; i < ids.length; i++) {
         var b = document.getElementById(ids[i]);
-        if (!b) continue;
-        b.setAttribute('aria-pressed', isLight ? 'true' : 'false');
-        b.setAttribute('aria-label', 'Switch to ' + (isLight ? 'dark' : 'light') + ' theme');
+        if (b) b.setAttribute('aria-label', 'Switch to ' + (isLight ? 'dark' : 'light') + ' theme');
       }
     })();
   </script>

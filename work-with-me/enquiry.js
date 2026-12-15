@@ -125,7 +125,7 @@
     if (!submitBtn) return;
     submitBtn.disabled = on;
     form.setAttribute("aria-busy", on ? "true" : "false");
-    if (submitLabel) submitLabel.textContent = on ? "Sending..." : "Send enquiry";
+    if (submitLabel) submitLabel.textContent = on ? "Sending\u2026" : "Send enquiry";
   }
 
   /* --------------------------------------------------------------- hCaptcha */
@@ -174,12 +174,22 @@
     focusStatus();
   }
 
+  // The service's own error text is for debugging, not for the visitor.
   function showFailed(detail) {
-    var parts = ["Please try again in a minute, or email me at ", emailLink(), "."];
-    if (detail) parts.push(" (" + detail + ")");
-    setStatus("error", "Sorry, your message didn't send.", parts);
+    if (detail && window.console && console.warn) console.warn("Enquiry form: " + detail);
+    setStatus("error", "Sorry, your message didn't send.",
+      ["Please try again in a minute, or email me at ", emailLink(), "."]);
     focusStatus();
   }
+
+  // No connection: the message stays in the form, so say so.
+  function showOffline() {
+    setStatus("error", "You seem to be offline.",
+      ["Your message is still in the form. Send it again when you're back online, or email me at ",
+       emailLink(), "."]);
+    focusStatus();
+  }
+  function isOffline() { return navigator.onLine === false; }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -208,8 +218,10 @@
       return;
     }
 
+    if (isOffline()) { showOffline(); return; }
+
     setSending(true);
-    setStatus("", "", ["Sending your message..."]);
+    setStatus("", "", ["Sending your message\u2026"]);
 
     var controller = ("AbortController" in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : 0;
@@ -229,7 +241,7 @@
         if (r.ok && r.json.success !== false) showSent();
         else showFailed(typeof r.json.message === "string" ? r.json.message : "");
       })
-      .catch(function () { showFailed(""); })
+      .catch(function () { if (isOffline()) showOffline(); else showFailed(""); })
       .then(function () {
         if (timer) clearTimeout(timer);
         setSending(false);
