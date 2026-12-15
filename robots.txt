@@ -1,0 +1,18 @@
+# robots.txt for https://saademad200.github.io/
+#
+# Everything is open to every crawler, including search engines and the
+# search crawlers of AI assistants.
+#
+# Pending decision: AI training crawlers (GPTBot, ClaudeBot, Google-Extended).
+# The default here is to allow them. To opt out later, add a group per
+# crawler above the wildcard group, for example:
+#
+#   User-agent: GPTBot
+#   Disallow: /
+#
+# Block only the training crawlers named above, not the search crawlers.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://saademad200.github.io/sitemap.xml

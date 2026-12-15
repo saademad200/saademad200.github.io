@@ -57,6 +57,7 @@
 /* ----------------------------------------------------------------- 2. TOKENS */
 :root {
   /* ---- DARK THEME (default) ---- */
+  color-scheme: dark;              /* native controls (selects, scrollbars) match the theme */
   --bg:            #0A0C10;
   --surface:       #12151B;
   --surface-2:     #191D25;
@@ -116,6 +117,7 @@
 
 :root[data-theme="light"] {
   /* ---- LIGHT THEME (warm editorial paper) ---- */
+  color-scheme: light;
   --bg:            #FBFAF8;
   --surface:       #FFFFFF;
   --surface-2:     #F3F1EC;
@@ -248,6 +250,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .section__kicker { margin-bottom: var(--s-4); }
 .section__body > .h1 { margin-bottom: var(--s-8); }
+/* Sub-line under a descriptive h2: the section's slogan, kept as a quieter second line */
+.section__tagline {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(1.125rem, 1rem + .6vw, 1.375rem); line-height: 1.3; letter-spacing: -0.005em;
+  color: var(--text-2);
+  margin-top: calc(-1 * var(--s-6)); margin-bottom: var(--s-8);
+}
 
 /* --------------------------------------------------------------- 6. NAV */
 .nav {
@@ -275,6 +284,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .nav__link:hover { color: var(--text); }
 .nav__link[aria-current="true"] { color: var(--text); }
+/* Link to a separate page (work with me): amber so it reads as the next step */
+.nav__link--page { color: var(--accent); }
+.nav__link--page:hover { color: var(--accent-strong); }
+.nav__link[aria-current="page"] {
+  color: var(--text);
+  text-decoration: underline 2px var(--accent-graphic); text-underline-offset: 6px;
+}
 
 /* Active-section tick: 2px amber segment that slides between links */
 .nav__tick {
@@ -332,6 +348,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   height: clamp(420px, 62vh, 507px);   /* capped at native 507px — never upscaled */
   aspect-ratio: 492 / 507;
 }
+.hero__portrait picture { display: contents; }
 .hero__portrait img {
   height: 100%; width: auto; object-fit: contain; object-position: bottom center;
   /* grounding: bottom dissolve mask + credible grade + amber rim-light */
@@ -742,6 +759,8 @@ a.card__cta-tag:hover { color: var(--accent-strong); }
 .footer { border-top: 1px solid var(--line); background: var(--surface); }
 .footer__inner { display: flex; align-items: center; justify-content: space-between;
   gap: var(--s-4); flex-wrap: wrap; padding-block: var(--s-8); }
+.footer__about { flex-basis: 100%; max-width: 80ch; font-size: .875rem; line-height: 1.6;
+  color: var(--text-2); }
 .footer__coords { font-size: .75rem; letter-spacing: .1em; color: var(--text-3); }
 .footer__right { display: flex; align-items: center; gap: var(--s-6); }
 .theme-toggle--footer { width: auto; height: 44px; padding: 0 var(--s-3); min-height: 44px; gap: .5rem; }
@@ -862,4 +881,122 @@ a.card__cta-tag:hover { color: var(--accent-strong); }
 /* xl ≥1280: wider hero container */
 @media (min-width: 1280px) {
   .hero__content { padding-inline: max(var(--gutter), calc((100vw - var(--maxw-wide)) / 2 + var(--gutter))); }
+}
+
+/* --------------------------------------------------------------- 18. WORK WITH ME PAGE */
+/* Page header: the hero's measurement dot-grid, without the portrait or canvas */
+.page-head {
+  position: relative; isolation: isolate; border-bottom: 1px solid var(--line);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 34px 34px; background-position: center;
+  padding-block: clamp(56px, 10vh, 120px) clamp(48px, 8vh, 96px);
+}
+.page-head::before {                 /* keeps the text side clean, lets the grid show on the right */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, var(--scrim) 0%, var(--scrim) 50%, transparent 100%);
+}
+.page-head .display { margin-top: var(--s-4); }
+.page-head__lead { max-width: 60ch; margin-top: var(--s-6); color: var(--text); }
+.page-head__meta { margin-top: var(--s-6); }
+
+/* "What you can check" links pinned to the lower edge of each help card */
+.card__proof { margin-top: auto; padding-top: var(--s-6); display: grid; gap: var(--s-1); }
+.card__proof-k {
+  font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .12em;
+  color: var(--text-3); margin-bottom: var(--s-1);
+}
+.card__proof a {
+  font-family: var(--font-mono); font-size: .8125rem; line-height: 1.5;
+  padding-block: .25rem; justify-self: start;
+}
+.cards--help { margin-bottom: var(--s-8); }
+
+/* Plain, honest note under the help cards */
+.callout {
+  max-width: 68ch; padding: var(--s-6); color: var(--text-2);
+  background: var(--surface); border: 1px solid var(--line);
+  border-left: 2px solid var(--accent-graphic); border-radius: var(--radius);
+}
+.callout strong { color: var(--text); font-weight: 600; }
+
+/* Steps reuse the timeline; the closing line sits under it */
+.steps__after { margin-top: var(--s-8); color: var(--text-2); max-width: 68ch; }
+
+/* Visible FAQ (plain headings and paragraphs, no accordion, no FAQ markup) */
+.faq { display: grid; max-width: 76ch; border-top: 1px solid var(--line); }
+.faq__item { padding-block: var(--s-6); border-bottom: 1px solid var(--line); }
+.faq__q {
+  font-family: var(--font-display); font-weight: 500; font-size: 1.25rem;
+  line-height: 1.3; letter-spacing: -0.005em; color: var(--text);
+}
+.faq__a { margin-top: var(--s-3); color: var(--text-2); max-width: 68ch; }
+
+/* --------------------------------------------------------------- 19. ENQUIRY FORM */
+.enquiry { display: grid; gap: var(--s-6); max-width: 760px; }
+.enquiry__note { font-size: .875rem; color: var(--text-3); }
+.enquiry__row { display: grid; grid-template-columns: 1fr; gap: var(--s-6); }
+.field { display: grid; gap: var(--s-2); min-width: 0; align-content: start; }
+.field__label {
+  font-family: var(--font-mono); font-weight: 500; font-size: .75rem;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--text-2);
+}
+.field__opt { color: var(--text-3); letter-spacing: .04em; text-transform: none; font-weight: 400; }
+.field__hint { font-size: .875rem; line-height: 1.5; color: var(--text-3); }
+.field__input {
+  width: 100%; min-height: 48px; margin: 0; padding: .7rem .85rem;
+  font-family: var(--font-body); font-size: 1rem; line-height: 1.5; color: var(--text);
+  background-color: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  transition: border-color var(--ease-micro), box-shadow var(--ease-micro);
+}
+.field__input::placeholder { color: var(--text-3); opacity: 1; }
+.field__input:hover { border-color: var(--text-3); }
+.field__input:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--focus);
+}
+textarea.field__input { min-height: 176px; resize: vertical; line-height: 1.6; }
+select.field__input {
+  -webkit-appearance: none; appearance: none; padding-right: 2.75rem; cursor: pointer;
+  /* chevron drawn with two gradients, so no image request */
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-2) 50%),
+    linear-gradient(135deg, var(--text-2) 50%, transparent 50%);
+  background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%;
+  background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+}
+select.field__input option { background-color: var(--surface); color: var(--text); }
+
+/* Invalid state: red border AND a written message (never colour alone) */
+.field__input[aria-invalid="true"] { border-color: var(--danger); }
+.field__error { font-size: .875rem; line-height: 1.5; color: var(--danger); font-weight: 500; }
+.field__error:empty { display: none; }
+
+/* Honeypot: hidden from people, left for bots (Web3Forms "botcheck") */
+.enquiry__hp { display: none !important; }
+
+.enquiry__captcha:empty { display: none; }
+.enquiry__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .6; cursor: progress; transform: none; }
+
+/* Result message, announced through aria-live (role="status") */
+.enquiry__status { font-size: 1rem; line-height: 1.6; color: var(--text); max-width: 68ch; }
+.enquiry__status:empty { display: none; }
+.enquiry__status.is-success,
+.enquiry__status.is-error {
+  padding: var(--s-4) var(--s-6); border: 1px solid; border-radius: var(--radius);
+}
+.enquiry__status.is-success {
+  border-color: color-mix(in srgb, var(--ok) 55%, transparent);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+}
+.enquiry__status.is-error {
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+  background: color-mix(in srgb, var(--danger) 9%, transparent);
+}
+.enquiry__status strong { font-weight: 600; }
+.enquiry__alt, .enquiry__privacy { font-size: .875rem; line-height: 1.6; color: var(--text-2); max-width: 68ch; }
+.enquiry__privacy { color: var(--text-3); }
+
+@media (min-width: 640px) {
+  .enquiry__row { grid-template-columns: 1fr 1fr; }
 }

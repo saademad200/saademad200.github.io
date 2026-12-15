@@ -166,7 +166,7 @@
 
   /* ------------------------------------------- 4. REVEALS + CONFIDENCE BARS */
   var revealEls = document.querySelectorAll(
-    ".section__kicker, .section__body > .h1, .prose, .readouts, .timeline, " +
+    ".section__kicker, .section__body > .h1, .section__tagline, .prose, .readouts, .timeline, " +
     ".cards, .repos, .pub, .matrix, .credentials, .achievements, .contact__grid");
   Array.prototype.forEach.call(revealEls, function (el) { el.classList.add("reveal"); });
 
