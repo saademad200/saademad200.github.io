@@ -33,7 +33,7 @@ marked block in `work-with-me/index.html` ("ENQUIRY FORM SETTINGS"):
 
 - **Access key:** replace `WEB3FORMS_ACCESS_KEY_HERE` with the key from web3forms.com. The key is
   public by design (it only lets the form email one address), so it belongs in the HTML. Until it is
-  set, the form shows a "not connected yet" message and sends nothing.
+  set, the page shows an "Email me at" line instead of the form; once it is set, the form appears.
 - **Spam:** a honeypot field (`botcheck`) is always on. Web3Forms' free hCaptcha is off by default;
   to use it, set `data-hcaptcha="on"` on the form and turn hCaptcha on in the Web3Forms dashboard at
   the same time.

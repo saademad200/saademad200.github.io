@@ -337,10 +337,10 @@
               </p>
             </div>
             <div class="faq__item">
-              <h3 class="faq__q">What happens after I send the form?</h3>
+              <h3 class="faq__q">What happens after I get in touch?</h3>
               <p class="faq__a">
-                Your message comes straight to my email, and I reply from there. If the form doesn&#39;t
-                work for you, email me at
+                Your message comes straight to my email, and I reply from there. You can always email
+                me directly at
                 <a class="link" href="mailto:syedsaadhasanemad2000@gmail.com">syedsaadhasanemad2000@gmail.com</a>.
               </p>
             </div>
@@ -368,10 +368,15 @@
             2. hCaptcha: data-hcaptcha="off" on the <form>. To use Web3Forms' free hCaptcha,
                set it to "on" AND turn hCaptcha on for this form in the Web3Forms dashboard,
                both at the same time. While it is "off", no third-party script loads.
-            Until a real key is in place, the form shows a "not connected yet" message and
-            sends nothing.
+            Until a real key is in place, the page shows the "Email me at" line below instead
+            of the form, so there is no form that sends nothing.
             =================================================================================
           -->
+          <p class="lead enquiry-unset" id="enquiryUnset">
+            Email me at
+            <a class="link" href="mailto:syedsaadhasanemad2000@gmail.com?subject=Enquiry%20from%20your%20website">syedsaadhasanemad2000@gmail.com</a>.
+          </p>
+
           <form class="enquiry" id="enquiryForm"
                 action="https://api.web3forms.com/submit" method="POST"
                 accept-charset="UTF-8" data-hcaptcha="off">

@@ -971,6 +971,15 @@ select.field__input option { background-color: var(--surface); color: var(--text
 .field__error { font-size: .875rem; line-height: 1.5; color: var(--danger); font-weight: 500; }
 .field__error:empty { display: none; }
 
+/* No Web3Forms key yet: show the "Email me at" line instead of a form that sends nothing.
+   Works without JS via :has(); enquiry.js adds .is-unset for browsers without :has().
+   Matches the placeholder's suffix only, so pasting a real key needs no CSS change. */
+.enquiry-unset { display: none; }
+#enquiry:has(input[name="access_key"][value$="_KEY_HERE"]) .enquiry,
+#enquiry.is-unset .enquiry { display: none; }
+#enquiry:has(input[name="access_key"][value$="_KEY_HERE"]) .enquiry-unset,
+#enquiry.is-unset .enquiry-unset { display: block; }
+
 /* Honeypot: hidden from people, left for bots (Web3Forms "botcheck") */
 .enquiry__hp { display: none !important; }
 

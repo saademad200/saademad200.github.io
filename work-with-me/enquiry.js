@@ -10,7 +10,6 @@
   if (!form || !window.fetch || !window.FormData) return; // plain HTML post instead
 
   var ENDPOINT = "https://api.web3forms.com/submit";
-  var PLACEHOLDER_KEY = "WEB3FORMS_ACCESS_KEY_HERE";
   var EMAIL = "syedsaadhasanemad2000@gmail.com";
   // Web3Forms' shared hCaptcha sitekey for free plans (from its hCaptcha docs).
   var HCAPTCHA_SITEKEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
@@ -20,6 +19,20 @@
   var submitLabel = submitBtn ? submitBtn.querySelector(".enquiry__submit-label") : null;
   var useCaptcha = form.getAttribute("data-hcaptcha") === "on";
   var sending = false;
+
+  // The key lives only in the HTML. While it is still the placeholder (it ends in
+  // "_KEY_HERE"), the CSS shows the "Email me at" line instead of the form; the class
+  // below does the same for browsers without :has(). Nothing else runs.
+  function keyMissing() {
+    var el = form.elements.access_key;
+    var key = el ? String(el.value || "").trim() : "";
+    return !key || /_KEY_HERE$/.test(key);
+  }
+  if (keyMissing()) {
+    var section = document.getElementById("enquiry");
+    if (section) section.classList.add("is-unset");
+    return;
+  }
 
   form.noValidate = true; // our own inline messages replace the browser bubbles
 
@@ -182,8 +195,7 @@
     // Honeypot ticked: a bot. Look like success, send nothing.
     if (form.elements.botcheck && form.elements.botcheck.checked) { showSent(); return; }
 
-    var key = form.elements.access_key ? String(form.elements.access_key.value || "").trim() : "";
-    if (!key || key === PLACEHOLDER_KEY) {
+    if (keyMissing()) {
       setStatus("error", "This form isn't connected yet.",
         ["Please email me at ", emailLink(), " instead."]);
       focusStatus();
