@@ -305,7 +305,7 @@
                   Owned computer-vision and MLOps work end to end on several projects. Trained and shipped
                   detection, segmentation, tracking and classification models, and built the streaming
                   pipelines and AWS infrastructure that ran them in production. Shipped
-                  highlights: 1,900+ logo brands (incremental YOLOv8 on AWS), multiple concurrent live-stream
+                  highlights: logo detection designed for about 1,900 brands (incremental YOLOv8 on AWS), multiple concurrent live-stream
                   models (Kafka/GStreamer), and 4-camera 60&nbsp;FPS real-time tracking.
                 </p>
                 <ul class="taglist" aria-label="Stack">
@@ -508,12 +508,12 @@
               </div>
               <h3 class="h3 card__title">Brand &amp; Logo Detection at Scale (AWS)</h3>
               <p class="card__body">
-                Detects and tracks logos across ~1,900 brands. Synchronous image ops run on a warm Lambda
+                Detects and tracks brand logos; the system was designed for about 1,900 brands. Synchronous image ops run on a warm Lambda
                 with provisioned concurrency for low latency. Video runs asynchronously on an ECS cluster on
                 g4dn EC2, orchestrated with API Gateway and SQS. An incremental YOLOv8 pipeline learns new
                 logos without full retraining, and all infrastructure is in Terraform.
               </p>
-              <p class="card__metric">1,900 BRANDS · INCREMENTAL YOLOV8</p>
+              <p class="card__metric">DESIGNED FOR ~1,900 BRANDS · INCREMENTAL YOLOV8</p>
               <p class="card__stackline">YOLOv8 · AWS Lambda · ECS · Terraform</p>
             </article>
 
@@ -530,8 +530,9 @@
               <h3 class="h3 card__title">Real-Time Tennis Ball Tracking</h3>
               <p class="card__body">
                 Four 1080p 60&nbsp;FPS cameras detect the ball&#39;s exact contact point against court zones
-                (service box, no-go, out). When high-speed motion outruns the cameras, a math algorithm
-                estimates the position.
+                (service box, no-go, out). When high-speed motion outruns the cameras, the system
+                estimates the ball&#39;s position with trajectory and sub-frame interpolation and 3D
+                extrapolation.
               </p>
               <p class="card__metric">4 CAMERAS · 60 FPS · REAL-TIME</p>
               <p class="card__stackline">Python · OpenCV · Computer Vision</p>
@@ -571,7 +572,7 @@
               <h3 class="h3 card__title">Multi-Tenant Serverless Image Pipeline</h3>
               <p class="card__body">
                 An AWS Lambda image-processing pipeline: pull from S3, detect page contours and crop
-                margins, watermark, and emit a JPEG plus light, medium, and small thumbnails, with Google
+                margins, watermark, and emit a full-size JPEG plus thumbnails in several sizes, with Google
                 Document AI integration and a structured callback. Built multi-tenant with automated
                 per-tenant deployment and cost-configurable steps.
               </p>
