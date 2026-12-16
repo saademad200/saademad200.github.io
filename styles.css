@@ -340,6 +340,14 @@ body:has(.cite[href="#src-9"]:is(:hover, :focus-visible)) #src-9 { background: v
   .row { grid-template-columns: 15rem minmax(0, var(--measure)); }
 }
 
+/* Someone's words about working with me, quoted exactly, with who wrote them and where. */
+.quotes { display: grid; gap: var(--s-5); }
+.quote { margin: 0; padding-left: var(--s-4); border-left: 2px solid var(--rule); max-width: var(--measure); }
+.quote blockquote { margin: 0; }
+.quote figcaption { margin-top: var(--s-2); font-size: 1rem; line-height: 1.5; }
+.quote__src { display: block; color: var(--muted); }
+.row__main > .quote { margin-top: var(--s-4); }
+
 /* --------------------------- 9. RESEARCH, EXPERIENCE, ABOUT, SKILLS, CONTACT */
 .papers { display: grid; gap: var(--s-7); }
 @media (min-width: 1024px) { .papers { grid-template-columns: 1fr 1fr; gap: var(--s-8); } }
@@ -357,6 +365,7 @@ body:has(.cite[href="#src-9"]:is(:hover, :focus-visible)) #src-9 { background: v
 .job__org { color: var(--muted); margin-top: 2px; }
 .job__body { margin-top: var(--s-3); max-width: var(--measure); }
 .job .stack { margin-top: var(--s-3); }
+.job .quotes { margin-top: var(--s-5); }
 @media (min-width: 1024px) { .job { grid-template-columns: 15rem minmax(0, var(--measure)); } }
 
 .facts { margin-top: var(--s-6); max-width: var(--measure); }
@@ -417,6 +426,9 @@ body:has(.cite[href="#src-9"]:is(:hover, :focus-visible)) #src-9 { background: v
   margin-top: var(--s-4); padding: var(--s-4) 20px; background: var(--surface);
   border-radius: var(--r); font-size: 1rem;
 }
+.said { margin-top: var(--s-7); }
+.said__h { font-size: 1.3125rem; line-height: 1.25; }
+.said .quotes { margin-top: var(--s-4); }
 .steps { list-style: none; max-width: 52rem; }
 .step { display: grid; gap: var(--s-1) var(--s-6); padding-block: var(--s-5); }
 .step + .step { border-top: 1px solid var(--rule); }

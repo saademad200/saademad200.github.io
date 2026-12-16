@@ -17,7 +17,7 @@ accent marks links, markers and the main button. There are no decorative animati
 | File | Purpose |
 |---|---|
 | `index.html` | Home page: hero with cited claims and sources, selected work, research, experience, about, skills and credentials, contact. Semantic landmarks, one `<h1>`, ordered headings, Person/ProfilePage/WebSite JSON-LD. Works with JS off. |
-| `work-with-me/index.html` | What I can help with and what you can check, the enquiry form, how a project runs, and questions people ask first. ContactPage JSON-LD. |
+| `work-with-me/index.html` | What I can help with and what you can check, what people I've worked with say, the enquiry form, how a project runs, and questions people ask first. ContactPage JSON-LD. |
 | `work-with-me/enquiry.js` | Sends the enquiry form to Web3Forms with `fetch` (no reload), with inline validation and status messages, including an offline message. |
 | `styles.css` | Design tokens for both themes (CSS custom properties), type scale, layout grid with the sources margin, every component, form states, responsive breakpoints, reduced-motion rules. |
 | `main.js` | Vanilla, no dependencies: theme toggle, mobile menu, current-section line in the nav, footer year. |
