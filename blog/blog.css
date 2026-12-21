@@ -1,0 +1,249 @@
+/* ==========================================================================
+   blog.css: shared styles for /blog/ pages.
+   Load it after /styles.css. It uses that file's tokens and adds only:
+     - the post layout (head, short answer, contents, sections with a sources margin, foot);
+     - figure tokens (--fig-*) and figure frames;
+     - the stepper and draw-on-entry figures that blog.js drives;
+     - the blog index list.
+   A post keeps its own figure-only CSS in one <style>, scoped under its figure ids.
+
+   Contents
+     1. Figure tokens
+     2. Post head
+     3. Short answer and contents
+     4. Sections and prose
+     5. Code, tables
+     6. Figures
+     7. Stepper
+     8. Draw on entry
+     9. Reading progress
+    10. Post foot, blog index
+    11. Reduced motion, print
+   ========================================================================== */
+
+/* ------------------------------------------------------- 1. FIGURE TOKENS */
+/* One vocabulary for every post:
+     --fig-follow   the one thing the reader follows through the figures (the favicon's amber)
+     --fig-ok       accepted, passes                (always with a check glyph or a label)
+     --fig-fail     refused, fails, leaks           (always with a cross glyph or a label)
+     --fig-hold     absent, held, not yet decided   (dashed outline, "?" or a label)
+     --fig-line     a threshold, a limit, a decision line (dashed, cite blue)
+     --fig-part     a component: --fig-part fill, --fig-edge hairline
+     --fig-doc      a document: --fig-doc fill, --fig-edge hairline, folded corner
+   Colour never carries a meaning alone. */
+:root {
+  --fig-follow: #8F5400;       /* 5.6:1 on --surface; white text on it 6.0:1 */
+  --fig-on-follow: #FFFFFF;
+  --fig-follow-tint: #FBEEDB;
+  --fig-fail-tint: #FBE6E4;
+  --fig-ok-tint: #E2F2E8;
+  --fig-ok: var(--ok);
+  --fig-fail: var(--danger);
+  --fig-hold: var(--muted);
+  --fig-line: var(--accent);
+  --fig-part: var(--surface);
+  --fig-edge: var(--field);
+  --fig-doc: var(--paper);
+  --fig-grid: var(--rule);
+}
+[data-theme="dark"] {
+  --fig-follow: #FFB84D;       /* 9.8:1 on --surface; --paper text on it 10.7:1 */
+  --fig-on-follow: #111418;
+  --fig-follow-tint: #3A2B14;
+  --fig-fail-tint: #3A1E1C;
+  --fig-ok-tint: #15301F;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --fig-follow: #FFB84D;
+    --fig-on-follow: #111418;
+    --fig-follow-tint: #3A2B14;
+    --fig-fail-tint: #3A1E1C;
+    --fig-ok-tint: #15301F;
+  }
+}
+
+/* ------------------------------------------------------------ 2. POST HEAD */
+/* In the site nav, Blog reads as the current section on every post (no moving line). */
+.nav__link.is-section { color: var(--ink); }
+.post-head { padding-block: var(--s-7) var(--s-6); }
+.crumb { font-size: 1rem; color: var(--muted); }
+.crumb a { color: inherit; }
+.post-title {
+  margin-top: var(--s-4); max-width: 26ch;
+  font-size: clamp(2.05rem, 1.3rem + 2.4vw, 3.2rem); line-height: 1.08; letter-spacing: -0.018em;
+}
+.post-lead { margin-top: var(--s-5); max-width: var(--measure); }
+.byline { margin-top: var(--s-5); max-width: var(--measure); color: var(--muted); font-size: 1rem; line-height: 1.55; }
+.byline a { color: var(--ink); }
+
+/* ------------------------------------------------ 3. SHORT ANSWER, CONTENTS */
+.answer {
+  max-width: var(--measure); padding: var(--s-5); border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent); border-radius: var(--r); background: var(--surface);
+}
+.answer__h { font-size: 1rem; line-height: 1.4; }
+.answer p + p, .answer__h + p { margin-top: var(--s-2); }
+.toc { margin-top: var(--s-6); max-width: var(--measure); }
+.toc__h { font-size: 1rem; line-height: 1.4; }
+.toc ol { margin-top: var(--s-2); padding-left: 1.6em; color: var(--muted); }
+.toc li { padding-block: 3px; }
+.toc a { color: var(--ink); }
+
+/* ------------------------------------------------------- 4. SECTIONS, PROSE */
+/* A section is the site's .with-margin grid: the text, then the sources that its markers
+   point to (in the margin from 1024 px, under the text below that). */
+.post-sec { padding-top: var(--s-7); }
+.post-sec:last-of-type { padding-bottom: var(--s-7); }
+.post-body { max-width: var(--measure); min-width: 0; }
+.post-body > * + * { margin-top: var(--s-4); }
+.post-body h2 {
+  font-size: clamp(1.5rem, 1.2rem + 0.9vw, 1.875rem); line-height: 1.18; letter-spacing: -0.01em;
+}
+.post-body h3 { font-size: 1.25rem; line-height: 1.3; }
+.post-body > h3 { margin-top: var(--s-6); }
+.post-body ul, .post-body ol { padding-left: 1.4em; }
+.post-body li + li { margin-top: var(--s-2); }
+.post-body li > ul, .post-body li > ol { margin-top: var(--s-2); }
+.post-body a:not(.cite):not(.btn) {
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+  text-decoration-color: var(--field);
+}
+.post-body a:not(.cite):not(.btn):hover { color: var(--accent); text-decoration-color: currentColor; }
+/* Figures and wide blocks may use the whole text column, wider than the measure. */
+.post-body > .wide { max-width: none; }
+@media (min-width: 1024px) {
+  .post-sec .post-body { max-width: none; }
+  .post-sec .post-body > :not(.wide) { max-width: var(--measure); }
+}
+.post-sec .sources { margin-top: var(--s-2); }
+@media (min-width: 1024px) {
+  /* Line the sources up with the section's first paragraph, not its heading. */
+  .post-sec .sources { margin-top: 3.4rem; }
+}
+
+/* ---------------------------------------------------------- 5. CODE, TABLES */
+.post-body :not(pre) > code, .answer code, figcaption code {
+  font: 400 .875em/1 var(--mono); background: var(--surface); padding: .12em .35em;
+  border-radius: var(--r-sm); overflow-wrap: anywhere;
+}
+.post-body pre {
+  font: 400 .875rem/1.6 var(--mono); background: var(--surface); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: var(--r); padding: var(--s-4); overflow-x: auto;
+  tab-size: 2;
+}
+.post-body pre code { font: inherit; }
+.post-body pre .muted, .post-body pre .prompt { color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+.post-table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+.post-table caption { text-align: left; color: var(--muted); padding-bottom: var(--s-2); }
+.post-table th, .post-table td { text-align: left; vertical-align: top; padding: var(--s-2) var(--s-3) var(--s-2) 0; border-bottom: 1px solid var(--rule); }
+.post-table thead th { font-weight: 600; border-bottom-color: var(--field); }
+.post-table .num { font-family: var(--mono); font-size: .9375rem; white-space: nowrap; }
+
+/* -------------------------------------------------------------- 6. FIGURES */
+.fig { margin: var(--s-6) 0 0; }
+.fig__frame {
+  display: block; width: 100%; height: auto; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: var(--r);
+}
+.fig figcaption { margin-top: var(--s-3); color: var(--muted); font-size: 1rem; line-height: 1.5; max-width: var(--measure); }
+.fig svg text { font-family: var(--mono); fill: var(--ink); }
+.fig svg .t-serif { font-family: var(--serif); }
+.fig svg .t-muted { fill: var(--muted); }
+.fig svg .part { fill: var(--fig-part); stroke: var(--fig-edge); stroke-width: 1; }
+.fig svg .doc { fill: var(--fig-doc); stroke: var(--fig-edge); stroke-width: 1; }
+.fig svg .follow { fill: var(--fig-follow); }
+.fig svg .on-follow { fill: var(--fig-on-follow); }
+.fig svg .ok { fill: var(--fig-ok); }
+.fig svg .fail { fill: var(--fig-fail); }
+.fig svg .ok-stroke { stroke: var(--fig-ok); fill: none; }
+.fig svg .fail-stroke { stroke: var(--fig-fail); fill: none; }
+.fig svg .hold { fill: none; stroke: var(--fig-hold); stroke-dasharray: 4 3; }
+.fig svg .limit { stroke: var(--fig-line); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.fig svg .grid { stroke: var(--fig-grid); stroke-width: 1; }
+.fig svg .flow { stroke: var(--muted); stroke-width: 1.25; fill: none; }
+
+/* --------------------------------------------------------------- 7. STEPPER */
+/* <figure class="fig steps" data-step="1"> … <ol class="step-list"> one <li> per step …
+   <div class="step-controls"> Back, count, Next. blog.js changes data-step and the shown
+   step, and announces it; every position and state lives in the post's CSS under
+   [data-step="n"]. With JS off, the figure shows step 1 and the full list of steps. */
+.step-controls { display: none; align-items: center; gap: var(--s-3); margin-top: var(--s-3); }
+.blog-js .step-controls { display: flex; }
+.step-controls .btn { min-width: 5.5rem; }
+.step-controls .btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+.step-controls .btn[aria-disabled="true"]:hover { border-color: var(--field); }
+.step-count { font: 500 .875rem/1 var(--mono); color: var(--muted); min-width: 6ch; text-align: center; }
+.step-list { margin-top: var(--s-3); padding-left: 1.6em; max-width: var(--measure); }
+.step-list li + li { margin-top: var(--s-2); }
+.blog-js .step-list { padding-left: 0; list-style: none; }
+.blog-js .step-list li:not(.is-current) { display: none; }
+.blog-js .step-list li.is-current { min-height: 4.8em; }
+.step-list .step-name { font-weight: 600; }
+
+/* -------------------------------------------------------- 8. DRAW ON ENTRY */
+/* <figure class="fig fig-enter"> with <path class="draw" pathLength="1"> inside. blog.js adds
+   .in-view once, when 40% of the figure is visible, and fires a "figenter" event on it.
+   .after-draw parts appear when the line has finished. A <button class="replay"> replays. */
+.blog-js .fig-enter .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.blog-js .fig-enter.in-view .draw { transition: stroke-dashoffset .9s var(--ease-out); stroke-dashoffset: 0; }
+.blog-js .fig-enter .after-draw { opacity: 0; }
+.blog-js .fig-enter.in-view .after-draw { opacity: 1; transition: opacity .3s ease .85s; }
+.replay {
+  display: none; margin-top: var(--s-2); min-height: 44px; padding: 0; border: 0; background: none;
+  font: 400 1rem/1 var(--serif); color: var(--accent); text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer;
+}
+.blog-js .replay { display: inline-block; }
+
+/* ------------------------------------------------------ 9. READING PROGRESS */
+.progress {
+  position: fixed; inset: 0 0 auto 0; z-index: 11; height: 2px; background: var(--accent);
+  transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .progress { animation: blog-progress linear both; animation-timeline: scroll(root); }
+    @keyframes blog-progress { to { transform: scaleX(1); } }
+  }
+}
+@supports not (animation-timeline: scroll()) { .progress { display: none; } }
+
+/* ------------------------------------------------- 10. POST FOOT, BLOG INDEX */
+.post-foot { padding-block: var(--s-6) var(--s-8); border-top: 1px solid var(--rule); }
+.post-foot__inner { max-width: var(--measure); }
+.post-foot__inner > * + * { margin-top: var(--s-3); }
+.post-foot .label + * { margin-top: var(--s-2); }
+.more { list-style: none; }
+.more li + li { margin-top: var(--s-2); }
+
+.blog-head { padding-block: var(--s-7) var(--s-5); }
+.blog-head .post-lead { color: var(--muted); }
+.post-list { list-style: none; max-width: var(--measure); padding-bottom: var(--s-8); }
+.post-list li { padding-block: var(--s-5); border-top: 1px solid var(--rule); }
+.post-list li:last-child { border-bottom: 1px solid var(--rule); }
+.post-list__title { font-size: 1.5rem; line-height: 1.25; }
+.post-list__title a { text-decoration: none; }
+.post-list__title a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--field); }
+.post-list__meta { margin-top: var(--s-1); color: var(--muted); font-size: 1rem; }
+.post-list__desc { margin-top: var(--s-2); }
+
+/* ----------------------------------------------- 11. REDUCED MOTION, PRINT */
+/* Reduced motion: the same steps, switched at once; lines drawn; nothing travels. */
+@media (prefers-reduced-motion: reduce) {
+  .fig *, .fig *::before, .fig *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
+  .blog-js .fig-enter .draw { stroke-dashoffset: 0; }
+  .blog-js .fig-enter .after-draw { opacity: 1; }
+  .replay { display: none !important; }
+}
+@media print {
+  .nav, .progress, .step-controls, .replay, .toc, .footer .theme-toggle { display: none !important; }
+  .blog-js .step-list { padding-left: 1.6em; list-style: decimal; }
+  .blog-js .step-list li:not(.is-current) { display: list-item; }
+  .blog-js .step-list li.is-current { min-height: 0; }
+  .blog-js .fig-enter .draw { stroke-dashoffset: 0; }
+  .blog-js .fig-enter .after-draw { opacity: 1; }
+  .post-sec { break-inside: auto; }
+  .fig { break-inside: avoid; }
+}

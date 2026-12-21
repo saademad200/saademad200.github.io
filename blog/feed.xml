@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Syed Saad Hasan Emad: blog</title>
+  <subtitle>Notes from testing and building AI systems, each with the runs, sources or decisions behind it.</subtitle>
+  <id>https://saademad200.github.io/blog/</id>
+  <link rel="alternate" type="text/html" href="https://saademad200.github.io/blog/"/>
+  <link rel="self" type="application/atom+xml" href="https://saademad200.github.io/blog/feed.xml"/>
+  <updated>2026-12-21T00:00:00Z</updated>
+  <author>
+    <name>Syed Saad Hasan Emad</name>
+    <uri>https://saademad200.github.io/</uri>
+  </author>
+  <entry>
+    <title>You deleted the file. Does your RAG assistant still quote it?</title>
+    <id>https://saademad200.github.io/blog/rag-deletion-test/</id>
+    <link rel="alternate" type="text/html" href="https://saademad200.github.io/blog/rag-deletion-test/"/>
+    <published>2026-12-21T00:00:00Z</published>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <summary>Deleting a document from a RAG assistant can leave it answerable on one path. How to test each path by hand with an invented figure, shown on two public bugs.</summary>
+  </entry>
+</feed>

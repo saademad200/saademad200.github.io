@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Blog: Syed Saad Hasan Emad, applied AI engineer</title>
+  <meta name="description" content="Posts by Syed Saad Hasan Emad on testing and building AI systems: RAG assistants, document extraction and the open-source tools behind them, each with its evidence.">
+  <meta name="author" content="Syed Saad Hasan Emad">
+  <link rel="canonical" href="https://saademad200.github.io/blog/">
+  <link rel="alternate" type="application/atom+xml" title="Syed Saad Hasan Emad: blog" href="https://saademad200.github.io/blog/feed.xml">
+
+  <meta name="theme-color" content="#FBFCFE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A0C10'/%3E%3Crect x='9.5' y='9.5' width='13' height='13' fill='%23FFB84D' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Syed Saad Hasan Emad">
+  <meta property="og:title" content="Blog: Syed Saad Hasan Emad, applied AI engineer">
+  <meta property="og:description" content="Posts by Syed Saad Hasan Emad on testing and building AI systems: RAG assistants, document extraction and the open-source tools behind them, each with its evidence.">
+  <meta property="og:url" content="https://saademad200.github.io/blog/">
+  <meta property="og:image" content="https://saademad200.github.io/assets/social-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Syed Saad Hasan Emad, Senior Applied AI Engineer. Production AI systems in Python and AWS: RAG and document AI, LLM agents and MCP, computer vision.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": "https://saademad200.github.io/blog/#blog",
+        "url": "https://saademad200.github.io/blog/",
+        "name": "Syed Saad Hasan Emad: blog",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://saademad200.github.io/#website" },
+        "author": { "@id": "https://saademad200.github.io/#person" },
+        "blogPost": [
+          { "@id": "https://saademad200.github.io/blog/rag-deletion-test/#article" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Theme before first paint (same as the home page): a saved choice wins, otherwise the OS decides -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.remove('no-js');
+      var theme = null;
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) { /* no saved choice */ }
+      if (!theme) theme = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      d.setAttribute('data-theme', theme);
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', theme === 'light' ? '#FBFCFE' : '#111418');
+    })();
+  </script>
+
+  <link rel="preload" href="../assets/fonts/CitedSerif-Var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="blog.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="nav" id="top">
+    <div class="nav__inner container">
+      <a class="nav__brand" href="../">Syed Saad Hasan Emad</a>
+
+      <nav class="nav__links" id="navPanel" aria-label="Primary">
+        <ul class="nav__list" id="navList">
+          <li><a class="nav__link" href="../#work">Work</a></li>
+          <li><a class="nav__link" href="../#research">Research</a></li>
+          <li><a class="nav__link" href="./" aria-current="page">Blog</a></li>
+          <li><a class="nav__link" href="../#experience">Experience</a></li>
+          <li><a class="nav__link" href="../#about">About</a></li>
+          <li><a class="nav__link" href="../#contact">Contact</a></li>
+          <li class="nav__item--menu"><a class="nav__link" href="../work-with-me/">Work with me</a></li>
+          <li class="nav__item--menu"><a class="nav__link" href="../assets/saadhasan_resume_ats_1page.pdf" download>Download CV (PDF)</a></li>
+        </ul>
+        <span class="nav__tick" id="navTick" aria-hidden="true"></span>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" type="button"
+                aria-label="Switch to dark theme" title="Switch theme">
+          <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/>
+              <line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/>
+              <line x1="5.2" y1="5.2" x2="7" y2="7"/><line x1="17" y1="17" x2="18.8" y2="18.8"/>
+              <line x1="18.8" y1="5.2" x2="17" y2="7"/><line x1="7" y1="17" x2="5.2" y2="18.8"/>
+            </g>
+          </svg>
+        </button>
+        <a class="nav__cv" href="../assets/saadhasan_resume_ats_1page.pdf" download>CV</a>
+        <a class="btn btn--primary" href="../work-with-me/">Work with me</a>
+        <button class="nav__menu-btn" id="menuBtn" type="button"
+                aria-expanded="false" aria-controls="navPanel">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="blog-head container">
+      <h1 class="post-title" id="blog-h">Blog</h1>
+      <p class="lead post-lead">
+        Notes from testing and building AI systems, each with the runs, sources or decisions behind
+        it, so you can check it yourself.
+      </p>
+    </header>
+
+    <div class="container">
+      <ol class="post-list" reversed aria-labelledby="blog-h">
+        <li>
+          <h2 class="post-list__title"><a href="rag-deletion-test/">You deleted the file. Does your RAG assistant still quote it?</a></h2>
+          <p class="post-list__meta"><time datetime="2026-12-21">21 December 2026</time>. About 9 minutes to read.</p>
+          <p class="post-list__desc">Deleting a document from a RAG assistant can leave it answerable on one path. How to test each path by hand with an invented figure, shown on two public bugs.</p>
+        </li>
+      </ol>
+    </div>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__about">Syed Saad Hasan Emad. Senior applied AI engineer in Karachi. Builds production AI systems in Python and AWS: RAG and document AI, LLM agents and MCP, computer vision.</p>
+      <div class="footer__right">
+        <button class="theme-toggle theme-toggle--footer" id="themeToggleFooter" type="button"
+                aria-label="Switch to dark theme" title="Switch theme">
+          <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/>
+              <line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/>
+              <line x1="5.2" y1="5.2" x2="7" y2="7"/><line x1="17" y1="17" x2="18.8" y2="18.8"/>
+              <line x1="18.8" y1="5.2" x2="17" y2="7"/><line x1="7" y1="17" x2="5.2" y2="18.8"/>
+            </g>
+          </svg>
+          <span class="theme-toggle__label" aria-hidden="true">Theme</span>
+        </button>
+        <p class="footer__copy">© <span id="year">2026</span> Syed Saad Hasan Emad</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sync the theme toggles' labels before main.js runs (same as the home page) -->
+  <script>
+    (function () {
+      var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      var ids = ['themeToggle', 'themeToggleFooter'];
+      for (var i = 0; i < ids.length; i++) {
+        var b = document.getElementById(ids[i]);
+        if (b) b.setAttribute('aria-label', 'Switch to ' + (isLight ? 'dark' : 'light') + ' theme');
+      }
+    })();
+  </script>
+
+  <script src="../main.js" defer></script>
+</body>
+</html>
