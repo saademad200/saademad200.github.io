@@ -84,6 +84,8 @@
 }
 .answer__h { font-size: 1rem; line-height: 1.4; }
 .answer p + p, .answer__h + p { margin-top: var(--s-2); }
+.answer ul { margin-top: var(--s-3); padding-left: 1.3em; }
+.answer li + li { margin-top: var(--s-2); }
 .toc { margin-top: var(--s-6); max-width: var(--measure); }
 .toc__h { font-size: 1rem; line-height: 1.4; }
 .toc ol { margin-top: var(--s-2); padding-left: 1.6em; color: var(--muted); }
