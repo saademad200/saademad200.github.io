@@ -775,3 +775,22 @@ a.cite { transition: background-color .12s ease, color .12s ease; }
   .card2 .plate__stage { padding: 0; }
   .card2:hover > .plate, .card2:focus-within > .plate { box-shadow: none; }
 }
+
+/* ------------------------------------------------ the closing band: the same ground and rule as the masthead */
+.endband2 {
+  color: var(--ink); background-color: var(--fig-ground);
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--ink) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--ink) 4%, transparent) 1px, transparent 1px);
+  background-size: 80px 80px; background-position: -1px -1px;
+  border-top: 1px solid var(--rule);
+}
+.endband2__in { display: grid; gap: var(--s-5); padding-block: var(--s-7); align-items: center; }
+.endband2__h { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.018em; font-weight: 600; }
+.endband2__p { margin-top: var(--s-3); max-width: 36rem; color: var(--muted); font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.55; }
+.endband2__btn { justify-self: start; min-height: 48px; padding-inline: var(--s-5); font-size: 1.0625rem; }
+@media (min-width: 768px) {
+  .endband2__in { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-7); }
+  .endband2__btn { justify-self: end; }
+}
+@media print { .endband2 { display: none; } }
