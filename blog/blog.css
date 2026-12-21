@@ -671,3 +671,20 @@ a.cite { transition: background-color .12s ease, color .12s ease; }
 .scrolly__steps li[data-part="ok"] { --step-c: var(--fig-ok); }
 .is-live .scrolly__steps li.is-current { border-left-color: var(--step-c); background: color-mix(in oklab, var(--step-c) 9%, var(--surface)); border-color: color-mix(in oklab, var(--step-c) 35%, var(--rule)); border-left-color: var(--step-c); }
 .no-js .scrolly__steps li, html:not(.blog-js) .scrolly__steps li { border-left-color: var(--step-c); }
+
+/* posts whose stepped figure draws itself from data-step (its own CSS and script): the scene
+   sits in the framed ground, and plain figures get the same frame */
+.fig2__frame--scene { padding: clamp(8px, 1.5vw, 16px); }
+.fig2__frame--scene > .scene { background: transparent !important; border: 0 !important; padding: 0 !important; }
+.col2 figure.fig { max-width: none; margin-inline: 0; }
+.col2 figure.fig--framed > :first-child {
+  border: 1px solid var(--rule); border-radius: var(--r); background-color: var(--fig-ground);
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--ink) 9%, transparent) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+.col2 figure.fig figcaption { max-width: 42rem; }
+.step-controls2 { flex-wrap: wrap; }
+.is-static .step-controls2 { display: flex; }
+.is-static .scrolly__steps li:not(.is-current) { display: none; }
+.is-static .scrolly__steps li.is-current { border-left-color: var(--step-c, var(--accent)); }
+.is-live .scrolly__steps li.is-current:not([data-part]) { border-left-color: var(--accent); }

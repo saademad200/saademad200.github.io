@@ -251,36 +251,73 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <article class="post" aria-labelledby="post-h">
+    <article class="post post--mast" aria-labelledby="post-h">
 
-      <!-- ============================== POST HEAD ============================== -->
-      <header class="post-head container">
-        <p class="crumb"><a class="link" href="../">Blog</a></p>
-        <h1 class="post-title" id="post-h">Row-level security keeps RAG tenants apart, but on pgvector 0.8.x it can leave a small tenant with nothing</h1>
-        <p class="lead post-lead">
-          You can keep every customer's chunks in one Postgres table, behind one vector index, and
-          let row-level security keep them apart. Postgres then applies the tenant filter to every
-          query, including the one a new code path forgot to filter.
-        </p>
-        <p class="lead post-lead">
-          This post shows the five settings that make that hold, the empty string a connection pool
+      <!-- ============================== MASTHEAD ============================== -->
+      <header class="mast mast--bare">
+        <div class="container mast__in">
+          <nav aria-label="Breadcrumb">
+            <ol class="crumb2">
+              <li><a href="../../">Home</a></li>
+              <li><a href="../">Blog</a></li>
+              <li><span aria-current="page">Multi-tenant RAG and RLS</span></li>
+            </ol>
+          </nav>
+          <p class="eyebrow2">Tenant isolation for RAG in Postgres</p>
+          <div class="mast__head">
+          <h1 class="title2" id="post-h">Row-level security keeps RAG tenants apart, but on pgvector 0.8.x it can leave a small tenant with nothing</h1>
+          <div class="dek2">
+            <p>
+              This post shows the five settings that make that hold, the empty string a connection pool
           leaves behind, and a catch on pgvector 0.8.x. In two tests with the HNSW plan forced, test
           vectors in place of a model's, and 300 rows against 3, the small tenant's search came back
           empty until iterative scans were on. In my SQL version, left to choose its own plan on a
           table that small, Postgres chose a sequential scan and the small tenant got all 3.
-        </p>
-        <p class="byline">
-          By <a class="link" rel="author" href="../../">Syed Saad Hasan Emad</a>, who maintains
-          Aegis-FDE, the open-source starter kit the tests below come from.
-          Published <time datetime="2026-12-21">21 December 2026</time>, updated
-          <time datetime="2026-12-21">21 December 2026</time>. About 13 minutes to read.
-        </p>
+            </p>
+          </div>
+          </div>
+        </div>
+        <div class="strip2">
+          <dl class="container facts2">
+            <div class="facts2__wide"><dt>By</dt><dd><a rel="author" href="../../">Syed Saad Hasan Emad</a><small>who maintains Aegis-FDE, the open-source starter kit the tests below come from</small></dd></div>
+            <div><dt>Published</dt><dd><time datetime="2026-12-21">21 December 2026</time><small>updated <time datetime="2026-12-21">21 December 2026</time></small></dd></div>
+            <div><dt>Reading time</dt><dd>About 13 minutes</dd></div>
+          </dl>
+        </div>
       </header>
 
-      <div class="container">
-        <section class="answer" aria-labelledby="short-answer">
-          <h2 class="answer__h" id="short-answer">Short answer</h2>
-          <p>
+      <!-- ============================== BODY ============================== -->
+      <div class="container body2">
+        <nav class="rail2" aria-labelledby="rail-h">
+          <div class="rail2__in">
+            <p class="rail2__h" id="rail-h">On this page</p>
+            <ol>
+              <li><a href="#short-answer">Short answer</a></li>
+              <li><a href="#why-rls">Why put tenant isolation in the database</a></li>
+              <li><a href="#five-settings">Five settings, and the mistake each one stops</a></li>
+              <li><a href="#empty-string">The empty string a pooled connection leaves behind</a></li>
+              <li><a href="#after-the-walk">The policy filters after the HNSW walk</a></li>
+              <li><a href="#iterative-scans">Turn iterative scans on, in the tenant's transaction</a></li>
+              <li><a href="#small-tables">Small tables don't show it</a></li>
+              <li><a href="#diy">Do it yourself</a></li>
+              <li><a href="#aegis">The kit these tests come from</a></li>
+              <li><a href="#open-question">The open question</a></li>
+              <li class="rail2__mark" aria-hidden="true"></li>
+            </ol>
+          </div>
+        </nav>
+
+        <div class="col2 post-body">
+        <p class="open2">
+          You can keep every customer's chunks in one Postgres table, behind one vector index, and
+          let row-level security keep them apart. Postgres then applies the tenant filter to every
+          query, including the one a new code path forgot to filter.
+        </p>
+        
+        <section class="answer2" aria-labelledby="short-answer">
+          <h2 id="short-answer">Short answer</h2>
+          <div class="answer2__box">
+            <p>
             Postgres row-level security can keep each tenant's chunks apart, if the policy fails closed
             and your app's role can't bypass it. The catch is that Postgres applies the policy to what
             the HNSW index walk returns. On pgvector 0.8.x, a small tenant beside a big one can get no
@@ -300,27 +337,25 @@
               Postgres chose a sequential scan of my SQL version's small table and returned all 3.</li>
             <li>pgvector 1.0 turns iterative scans on by default for HNSW. I haven't run these tests on 1.0.</li>
           </ul>
+          </div>
         </section>
-
-        <nav class="toc" aria-labelledby="toc-h">
-          <h2 class="toc__h" id="toc-h">On this page</h2>
+        
+        <nav class="toc2" aria-labelledby="toc-h">
+          <p class="rail2__h" id="toc-h">On this page</p>
           <ol>
-            <li><a class="link" href="#why-rls">Why put tenant isolation in the database</a></li>
-            <li><a class="link" href="#five-settings">Five settings, and the mistake each one stops</a></li>
-            <li><a class="link" href="#empty-string">The empty string a pooled connection leaves behind</a></li>
-            <li><a class="link" href="#after-the-walk">The policy filters after the HNSW walk</a></li>
-            <li><a class="link" href="#iterative-scans">Turn iterative scans on, in the tenant's transaction</a></li>
-            <li><a class="link" href="#small-tables">Small tables don't show it</a></li>
-            <li><a class="link" href="#diy">Do it yourself</a></li>
-            <li><a class="link" href="#aegis">The kit these tests come from</a></li>
-            <li><a class="link" href="#open-question">The open question</a></li>
+              <li><a class="link" href="#why-rls">Why put tenant isolation in the database</a></li>
+              <li><a class="link" href="#five-settings">Five settings, and the mistake each one stops</a></li>
+              <li><a class="link" href="#empty-string">The empty string a pooled connection leaves behind</a></li>
+              <li><a class="link" href="#after-the-walk">The policy filters after the HNSW walk</a></li>
+              <li><a class="link" href="#iterative-scans">Turn iterative scans on, in the tenant's transaction</a></li>
+              <li><a class="link" href="#small-tables">Small tables don't show it</a></li>
+              <li><a class="link" href="#diy">Do it yourself</a></li>
+              <li><a class="link" href="#aegis">The kit these tests come from</a></li>
+              <li><a class="link" href="#open-question">The open question</a></li>
           </ol>
         </nav>
-      </div>
 
-      <!-- ============================== 1. WHY RLS ============================== -->
-      <section class="post-sec container with-margin" aria-labelledby="why-rls">
-        <div class="post-body">
+        <section aria-labelledby="why-rls">
           <h2 id="why-rls">Why put tenant isolation in the database</h2>
           <p>
             Row-level security moves the tenant filter out of your application code and into
@@ -335,26 +370,23 @@
             unrolled:&nbsp;<a class="cite" href="#src-2" aria-describedby="src-2-link"><span class="vh">Source </span>2</a>
           </p>
           <pre tabindex="0" aria-label="Aegis's tenant policy on its chunks table"><code>ALTER TABLE document_chunks ENABLE ROW LEVEL SECURITY;
-ALTER TABLE document_chunks FORCE ROW LEVEL SECURITY;
-CREATE POLICY tenant_isolation_document_chunks ON document_chunks
-  USING      (organization_id = NULLIF(current_setting('app.current_org_id', true), '')::uuid)
-  WITH CHECK (organization_id = NULLIF(current_setting('app.current_org_id', true), '')::uuid);</code></pre>
+          ALTER TABLE document_chunks FORCE ROW LEVEL SECURITY;
+          CREATE POLICY tenant_isolation_document_chunks ON document_chunks
+            USING      (organization_id = NULLIF(current_setting('app.current_org_id', true), '')::uuid)
+            WITH CHECK (organization_id = NULLIF(current_setting('app.current_org_id', true), '')::uuid);</code></pre>
           <p>
             The first migration wrote the same policy without <code>NULLIF</code> and without
             <code>WITH CHECK</code>. The next two sections show what each addition stops.
           </p>
-        </div>
-        <aside class="sources" aria-label="Sources 1 and 2">
+          <aside class="sources sources2" aria-label="Sources 1 and 2">
           <ol>
             <li id="src-1"><span class="sources__n" aria-hidden="true">1</span><span><span class="sources__kind">Docs (PostgreSQL 17)</span><a class="link" id="src-1-link" href="https://www.postgresql.org/docs/17/ddl-rowsecurity.html" target="_blank" rel="noopener">Row Security Policies<span class="vh"> (opens in a new tab)</span></a></span></li>
             <li id="src-2"><span class="sources__n" aria-hidden="true">2</span><span><span class="sources__kind">Migration (GitHub)</span><a class="link" id="src-2-link" href="https://github.com/saademad200/aegis-fde/blob/52455d361a27d445b27ef85419369b3bdc049028/migrations/002_rls_hardening.sql" target="_blank" rel="noopener">migrations/002_rls_hardening.sql<span class="vh"> (opens in a new tab)</span></a></span></li>
           </ol>
         </aside>
-      </section>
+        </section>
 
-      <!-- ============================== 2. FIVE SETTINGS ============================== -->
-      <section class="post-sec container with-margin" aria-labelledby="five-settings">
-        <div class="post-body">
+        <section aria-labelledby="five-settings">
           <h2 id="five-settings">Five settings, and the mistake each one stops</h2>
           <p>
             A policy on its own doesn't isolate anything. Aegis uses five settings, and each stops a
@@ -394,19 +426,16 @@ CREATE POLICY tenant_isolation_document_chunks ON document_chunks
             </li>
           </ol>
           <p class="layers__out" aria-hidden="true">only the tenant's own rows</p>
-        </div>
-        <aside class="sources" aria-label="Sources 3 to 5">
+          <aside class="sources sources2" aria-label="Sources 3 to 5">
           <ol>
             <li id="src-3"><span class="sources__n" aria-hidden="true">3</span><span><span class="sources__kind">Code (GitHub)</span><a class="link" id="src-3-link" href="https://github.com/saademad200/aegis-fde/blob/52455d361a27d445b27ef85419369b3bdc049028/src/aegis/adapters/postgres_store.py" target="_blank" rel="noopener">src/aegis/adapters/postgres_store.py<span class="vh"> (opens in a new tab)</span></a></span></li>
             <li id="src-4"><span class="sources__n" aria-hidden="true">4</span><span><span class="sources__kind">Docs (PostgreSQL 17)</span><a class="link" id="src-4-link" href="https://www.postgresql.org/docs/17/functions-admin.html" target="_blank" rel="noopener">System Administration Functions: set_config<span class="vh"> (opens in a new tab)</span></a></span></li>
             <li id="src-5"><span class="sources__n" aria-hidden="true">5</span><span><span class="sources__kind">Code (GitHub)</span><a class="link" id="src-5-link" href="https://github.com/saademad200/aegis-fde/blob/52455d361a27d445b27ef85419369b3bdc049028/scripts/quickstart.py" target="_blank" rel="noopener">scripts/quickstart.py<span class="vh"> (opens in a new tab)</span></a></span></li>
           </ol>
         </aside>
-      </section>
+        </section>
 
-      <!-- ============================== 3. THE EMPTY STRING ============================== -->
-      <section class="post-sec container with-margin" aria-labelledby="empty-string">
-        <div class="post-body">
+        <section aria-labelledby="empty-string">
           <h2 id="empty-string">The empty string a pooled connection leaves behind</h2>
           <p>
             After a transaction-local <code>set_config</code>, the connection still holds the setting,
@@ -431,8 +460,8 @@ CREATE POLICY tenant_isolation_document_chunks ON document_chunks
             500."&nbsp;<a class="cite" href="#src-2" aria-describedby="src-2-link"><span class="vh">Source </span>2</a> <code>NULLIF(…, '')</code> turns <code>''</code> back into NULL, and the query
             returns nothing.
           </p>
-
-          <figure class="fig wide" id="fig-guc" aria-labelledby="fig-guc-cap">
+          
+          <figure class="fig fig--framed" id="fig-guc" aria-labelledby="fig-guc-cap">
             <div class="fig__frame guc">
               <ol class="guc__steps">
                 <li>
@@ -467,7 +496,7 @@ CREATE POLICY tenant_isolation_document_chunks ON document_chunks
               on a one-row table.
             </figcaption>
           </figure>
-
+          
           <p>
             Aegis's test <code>test_guc_reset_to_empty_string_after_tx_is_fail_closed</code> checks
             that sequence directly: it sets the tenant inside a transaction, commits, then reads the
@@ -476,17 +505,14 @@ CREATE POLICY tenant_isolation_document_chunks ON document_chunks
             query with no tenant prints <code>SQL with no tenant set: 0 chunks (fails closed)</code>.
             Both passed when I ran them on 21 December 2026, on pgvector 0.8.1.
           </p>
-        </div>
-        <aside class="sources" aria-label="Source 6">
+          <aside class="sources sources2" aria-label="Source 6">
           <ol>
             <li id="src-6"><span class="sources__n" aria-hidden="true">6</span><span><span class="sources__kind">Test (GitHub)</span><a class="link" id="src-6-link" href="https://github.com/saademad200/aegis-fde/blob/52455d361a27d445b27ef85419369b3bdc049028/tests/integration/test_rls_hardening.py" target="_blank" rel="noopener">tests/integration/test_rls_hardening.py<span class="vh"> (opens in a new tab)</span></a></span></li>
           </ol>
         </aside>
-      </section>
+        </section>
 
-      <!-- ============================== 4. AFTER THE WALK ============================== -->
-      <section class="post-sec container with-margin" aria-labelledby="after-the-walk">
-        <div class="post-body">
+        <section aria-labelledby="after-the-walk">
           <h2 id="after-the-walk">The policy filters after the HNSW walk</h2>
           <p>
             pgvector applies filters after the HNSW index is scanned, and a row-level security policy
@@ -500,398 +526,409 @@ CREATE POLICY tenant_isolation_document_chunks ON document_chunks
             reproduction further down, <code>EXPLAIN</code> shows it as a filter on the index scan:
           </p>
           <pre tabindex="0" aria-label="The query plan with the HNSW plan forced"><code> Limit
-   -&gt;  Index Scan using chunks_embedding_idx on chunks
-         Order By: (embedding &lt;=&gt; '[1,0,0]'::vector)
-         Filter: (tenant_id = (NULLIF(current_setting('app.tenant_id'::text, true), ''::text))::uuid)</code></pre>
+             -&gt;  Index Scan using chunks_embedding_idx on chunks
+                   Order By: (embedding &lt;=&gt; '[1,0,0]'::vector)
+                   Filter: (tenant_id = (NULLIF(current_setting('app.tenant_id'::text, true), ''::text))::uuid)</code></pre>
           <p>
             For a tenant that owns most of the table, that costs a few rows. For a tenant that owns 1%
             of it, every candidate the walk returns can belong to someone else.
           </p>
-
-          <figure class="fig steps wide" id="fig-walk" data-step="1" aria-labelledby="fig-walk-cap">
+          
+          <figure class="scrolly" id="fig-walk" data-step="1" aria-labelledby="fig-walk-cap">
+            <div class="scrolly__fig">
+              <div class="fig2__frame fig2__frame--scene">
             <div class="fig__frame scene"><div class="scene__grid">
               <ul class="legend" aria-hidden="true"><li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="3.5" fill="var(--muted)" opacity=".55"/></svg>the big tenant's chunks, 300</li><li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="var(--fig-follow)"/></svg>the small tenant's chunks, 3</li><li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="none" stroke="var(--fig-follow)" stroke-width="2"/><circle cx="7" cy="7" r="1.6" fill="var(--fig-follow)"/></svg>its query</li><li><svg viewBox="0 0 14 14"><path d="M1 7h12" stroke="var(--fig-line)" stroke-width="1.6" stroke-dasharray="3 2"/></svg>the edge of the candidate list</li></ul>
               <div class="scene__pic"><svg class="walk" viewBox="90 0 420 420" role="img" aria-label="Schematic: a big tenant's 300 chunks as grey dots around the small tenant's query, and the small tenant's 3 chunks as amber dots farther out. The steps are listed below the figure." focusable="false">
-<circle class="ef" cx="300" cy="210" r="49.9"/>
-<line class="fan" pathLength="1" style="--i:1" x1="304.1" y1="225.8" x2="307.2" y2="195.0"/>
-<line class="fan" pathLength="1" style="--i:2" x1="304.1" y1="225.8" x2="320.6" y2="208.9"/>
-<line class="fan" pathLength="1" style="--i:3" x1="304.1" y1="225.8" x2="287.3" y2="226.3"/>
-<line class="fan" pathLength="1" style="--i:4" x1="304.1" y1="225.8" x2="297.2" y2="232.7"/>
-<line class="fan" pathLength="1" style="--i:5" x1="304.1" y1="225.8" x2="319.7" y2="197.5"/>
-<line class="fan" pathLength="1" style="--i:6" x1="304.1" y1="225.8" x2="315.6" y2="227.9"/>
-<line class="fan" pathLength="1" style="--i:7" x1="304.1" y1="225.8" x2="284.0" y2="191.5"/>
-<line class="fan" pathLength="1" style="--i:8" x1="304.1" y1="225.8" x2="275.3" y2="207.6"/>
-<line class="fan" pathLength="1" style="--i:9" x1="304.1" y1="225.8" x2="273.5" y2="216.1"/>
-<line class="fan" pathLength="1" style="--i:10" x1="304.1" y1="225.8" x2="328.9" y2="203.1"/>
-<line class="fan" pathLength="1" style="--i:11" x1="304.1" y1="225.8" x2="327.7" y2="221.1"/>
-<line class="fan" pathLength="1" style="--i:12" x1="304.1" y1="225.8" x2="287.9" y2="238.2"/>
-<line class="fan" pathLength="1" style="--i:13" x1="304.1" y1="225.8" x2="311.0" y2="240.8"/>
-<line class="fan" pathLength="1" style="--i:14" x1="304.1" y1="225.8" x2="288.8" y2="178.9"/>
-<line class="fan" pathLength="1" style="--i:15" x1="304.1" y1="225.8" x2="266.3" y2="210.9"/>
-<line class="fan" pathLength="1" style="--i:16" x1="304.1" y1="225.8" x2="270.2" y2="228.8"/>
-<line class="fan" pathLength="1" style="--i:17" x1="304.1" y1="225.8" x2="305.0" y2="246.6"/>
-<line class="fan" pathLength="1" style="--i:18" x1="304.1" y1="225.8" x2="274.0" y2="182.5"/>
-<line class="fan" pathLength="1" style="--i:19" x1="304.1" y1="225.8" x2="331.5" y2="188.8"/>
-<line class="fan" pathLength="1" style="--i:20" x1="304.1" y1="225.8" x2="327.8" y2="236.1"/>
-<line class="fan" pathLength="1" style="--i:21" x1="304.1" y1="225.8" x2="337.5" y2="217.5"/>
-<line class="fan" pathLength="1" style="--i:22" x1="304.1" y1="225.8" x2="263.3" y2="199.1"/>
-<line class="fan" pathLength="1" style="--i:23" x1="304.1" y1="225.8" x2="295.0" y2="249.5"/>
-<line class="fan" pathLength="1" style="--i:24" x1="304.1" y1="225.8" x2="262.8" y2="224.5"/>
-<line class="fan" pathLength="1" style="--i:25" x1="304.1" y1="225.8" x2="300.1" y2="169.9"/>
-<line class="fan" pathLength="1" style="--i:26" x1="304.1" y1="225.8" x2="281.8" y2="173.7"/>
-<line class="fan" pathLength="1" style="--i:27" x1="304.1" y1="225.8" x2="264.1" y2="189.5"/>
-<line class="fan" pathLength="1" style="--i:28" x1="304.1" y1="225.8" x2="315.2" y2="171.4"/>
-<line class="fan" pathLength="1" style="--i:29" x1="304.1" y1="225.8" x2="286.1" y2="249.8"/>
-<line class="fan" pathLength="1" style="--i:30" x1="304.1" y1="225.8" x2="343.2" y2="207.1"/>
-<line class="fan" pathLength="1" style="--i:31" x1="304.1" y1="225.8" x2="340.4" y2="226.0"/>
-<line class="fan" pathLength="1" style="--i:32" x1="304.1" y1="225.8" x2="268.1" y2="240.9"/>
-<line class="fan" pathLength="1" style="--i:33" x1="304.1" y1="225.8" x2="335.7" y2="181.4"/>
-<line class="fan" pathLength="1" style="--i:34" x1="304.1" y1="225.8" x2="259.4" y2="232.1"/>
-<line class="fan" pathLength="1" style="--i:35" x1="304.1" y1="225.8" x2="301.1" y2="256.5"/>
-<line class="fan" pathLength="1" style="--i:36" x1="304.1" y1="225.8" x2="253.9" y2="198.9"/>
-<line class="fan" pathLength="1" style="--i:37" x1="304.1" y1="225.8" x2="253.6" y2="224.0"/>
-<line class="fan" pathLength="1" style="--i:38" x1="304.1" y1="225.8" x2="269.9" y2="171.8"/>
-<line class="fan" pathLength="1" style="--i:39" x1="304.1" y1="225.8" x2="250.5" y2="211.1"/>
-<line class="hop" pathLength="1" style="--h:0;stroke-width:2.4" x1="198.7" y1="286.2" x2="238.0" y2="262.9"/>
-<line class="hop" pathLength="1" style="--h:1;stroke-width:2.0" x1="238.0" y1="262.9" x2="259.4" y2="232.1"/>
-<line class="hop" pathLength="1" style="--h:2;stroke-width:1.7" x1="259.4" y1="232.1" x2="287.3" y2="226.3"/>
-<line class="hop" pathLength="1" style="--h:3;stroke-width:1.4" x1="287.3" y1="226.3" x2="304.1" y2="225.8"/>
-<circle class="pt c" style="--i:0;--w:0" cx="304.1" cy="225.8" r="3.4"/>
-<circle class="pt c" style="--i:1;--w:0" cx="307.2" cy="195.0" r="3.4"/>
-<circle class="pt c" style="--i:2;--w:0" cx="320.6" cy="208.9" r="3.4"/>
-<circle class="pt c" style="--i:3;--w:0" cx="287.3" cy="226.3" r="3.4"/>
-<circle class="pt c" style="--i:4;--w:0" cx="297.2" cy="232.7" r="3.4"/>
-<circle class="pt c" style="--i:5;--w:0" cx="319.7" cy="197.5" r="3.4"/>
-<circle class="pt c" style="--i:6;--w:0" cx="315.6" cy="227.9" r="3.4"/>
-<circle class="pt c" style="--i:7;--w:0" cx="284.0" cy="191.5" r="3.4"/>
-<circle class="pt c" style="--i:8;--w:0" cx="275.3" cy="207.6" r="3.4"/>
-<circle class="pt c" style="--i:9;--w:0" cx="273.5" cy="216.1" r="3.4"/>
-<circle class="pt c" style="--i:10;--w:0" cx="328.9" cy="203.1" r="3.4"/>
-<circle class="pt c" style="--i:11;--w:0" cx="327.7" cy="221.1" r="3.4"/>
-<circle class="pt c" style="--i:12;--w:0" cx="287.9" cy="238.2" r="3.4"/>
-<circle class="pt c" style="--i:13;--w:0" cx="311.0" cy="240.8" r="3.4"/>
-<circle class="pt c" style="--i:14;--w:0" cx="288.8" cy="178.9" r="3.4"/>
-<circle class="pt c" style="--i:15;--w:0" cx="266.3" cy="210.9" r="3.4"/>
-<circle class="pt c" style="--i:16;--w:0" cx="270.2" cy="228.8" r="3.4"/>
-<circle class="pt c" style="--i:17;--w:0" cx="305.0" cy="246.6" r="3.4"/>
-<circle class="pt c" style="--i:18;--w:0" cx="274.0" cy="182.5" r="3.4"/>
-<circle class="pt c" style="--i:19;--w:0" cx="331.5" cy="188.8" r="3.4"/>
-<circle class="pt c" style="--i:20;--w:0" cx="327.8" cy="236.1" r="3.4"/>
-<circle class="pt c" style="--i:21;--w:0" cx="337.5" cy="217.5" r="3.4"/>
-<circle class="pt c" style="--i:22;--w:0" cx="263.3" cy="199.1" r="3.4"/>
-<circle class="pt c" style="--i:23;--w:0" cx="295.0" cy="249.5" r="3.4"/>
-<circle class="pt c" style="--i:24;--w:0" cx="262.8" cy="224.5" r="3.4"/>
-<circle class="pt c" style="--i:25;--w:0" cx="300.1" cy="169.9" r="3.4"/>
-<circle class="pt c" style="--i:26;--w:0" cx="281.8" cy="173.7" r="3.4"/>
-<circle class="pt c" style="--i:27;--w:0" cx="264.1" cy="189.5" r="3.4"/>
-<circle class="pt c" style="--i:28;--w:0" cx="315.2" cy="171.4" r="3.4"/>
-<circle class="pt c" style="--i:29;--w:0" cx="286.1" cy="249.8" r="3.4"/>
-<circle class="pt c" style="--i:30;--w:0" cx="343.2" cy="207.1" r="3.4"/>
-<circle class="pt c" style="--i:31;--w:0" cx="340.4" cy="226.0" r="3.4"/>
-<circle class="pt c" style="--i:32;--w:0" cx="268.1" cy="240.9" r="3.4"/>
-<circle class="pt c" style="--i:33;--w:0" cx="335.7" cy="181.4" r="3.4"/>
-<circle class="pt c" style="--i:34;--w:0" cx="259.4" cy="232.1" r="3.4"/>
-<circle class="pt c" style="--i:35;--w:0" cx="301.1" cy="256.5" r="3.4"/>
-<circle class="pt c" style="--i:36;--w:0" cx="253.9" cy="198.9" r="3.4"/>
-<circle class="pt c" style="--i:37;--w:0" cx="253.6" cy="224.0" r="3.4"/>
-<circle class="pt c" style="--i:38;--w:0" cx="269.9" cy="171.8" r="3.4"/>
-<circle class="pt c" style="--i:39;--w:0" cx="250.5" cy="211.1" r="3.4"/>
-<circle class="pt" style="--w:0.003" cx="341.7" cy="238.1" r="3.4"/>
-<circle class="pt" style="--w:0.004" cx="288.5" cy="160.9" r="3.4"/>
-<circle class="pt" style="--w:0.010" cx="280.9" cy="257.4" r="3.4"/>
-<circle class="pt" style="--w:0.016" cx="255.0" cy="184.3" r="3.4"/>
-<circle class="pt" style="--w:0.024" cx="301.5" cy="157.3" r="3.4"/>
-<circle class="pt" style="--w:0.024" cx="337.6" cy="247.1" r="3.4"/>
-<circle class="pt" style="--w:0.025" cx="352.6" cy="215.0" r="3.4"/>
-<circle class="pt" style="--w:0.025" cx="326.1" cy="164.0" r="3.4"/>
-<circle class="pt" style="--w:0.048" cx="262.2" cy="250.9" r="3.4"/>
-<circle class="pt" style="--w:0.056" cx="332.1" cy="256.6" r="3.4"/>
-<circle class="pt" style="--w:0.058" cx="316.2" cy="264.5" r="3.4"/>
-<circle class="pt" style="--w:0.058" cx="243.3" cy="205.7" r="3.4"/>
-<circle class="pt" style="--w:0.063" cx="351.9" cy="234.7" r="3.4"/>
-<circle class="pt" style="--w:0.065" cx="302.9" cy="267.6" r="3.4"/>
-<circle class="pt" style="--w:0.065" cx="293.4" cy="152.7" r="3.4"/>
-<circle class="pt" style="--w:0.066" cx="257.3" cy="171.0" r="3.4"/>
-<circle class="pt" style="--w:0.070" cx="246.3" cy="187.2" r="3.4"/>
-<circle class="pt" style="--w:0.072" cx="355.7" cy="192.0" r="3.4"/>
-<circle class="pt" style="--w:0.074" cx="246.7" cy="234.7" r="3.4"/>
-<circle class="pt" style="--w:0.075" cx="242.2" cy="221.8" r="3.4"/>
-<circle class="pt" style="--w:0.085" cx="335.6" cy="161.5" r="3.4"/>
-<circle class="pt" style="--w:0.088" cx="252.4" cy="247.3" r="3.4"/>
-<circle class="pt" style="--w:0.090" cx="292.5" cy="270.3" r="3.4"/>
-<circle class="pt" style="--w:0.091" cx="268.1" cy="158.2" r="3.4"/>
-<circle class="pt" style="--w:0.091" cx="349.2" cy="174.3" r="3.4"/>
-<circle class="pt" style="--w:0.099" cx="305.9" cy="148.6" r="3.4"/>
-<circle class="pt" style="--w:0.118" cx="282.0" cy="148.6" r="3.4"/>
-<circle class="pt" style="--w:0.123" cx="248.0" cy="171.6" r="3.4"/>
-<circle class="pt" style="--w:0.124" cx="280.3" cy="271.7" r="3.4"/>
-<circle class="pt" style="--w:0.125" cx="362.5" cy="227.2" r="3.4"/>
-<circle class="pt" style="--w:0.129" cx="364.8" cy="201.7" r="3.4"/>
-<circle class="pt" style="--w:0.129" cx="324.2" cy="270.8" r="3.4"/>
-<circle class="pt" style="--w:0.131" cx="321.5" cy="148.0" r="3.4"/>
-<circle class="pt" style="--w:0.136" cx="366.0" cy="214.7" r="3.4"/>
-<circle class="pt" style="--w:0.137" cx="329.6" cy="150.7" r="3.4"/>
-<circle class="pt" style="--w:0.139" cx="354.6" cy="248.2" r="3.4"/>
-<circle class="pt" style="--w:0.146" cx="234.1" cy="195.5" r="3.4"/>
-<circle class="pt" style="--w:0.149" cx="233.2" cy="221.4" r="3.4"/>
-<circle class="pt" style="--w:0.151" cx="239.4" cy="240.8" r="3.4"/>
-<circle class="pt" style="--w:0.152" cx="261.4" cy="266.2" r="3.4"/>
-<circle class="pt" style="--w:0.157" cx="333.4" cy="270.0" r="3.4"/>
-<circle class="pt" style="--w:0.157" cx="256.2" cy="157.1" r="3.4"/>
-<circle class="pt" style="--w:0.163" cx="343.3" cy="264.3" r="3.4"/>
-<circle class="pt" style="--w:0.168" cx="363.4" cy="239.9" r="3.4"/>
-<circle class="pt" style="--w:0.170" cx="290.7" cy="140.4" r="3.4"/>
-<circle class="pt" style="--w:0.183" cx="353.8" cy="162.4" r="3.4"/>
-<circle class="pt" style="--w:0.187" cx="318.7" cy="140.1" r="3.4"/>
-<circle class="pt" style="--w:0.189" cx="272.9" cy="277.4" r="3.4"/>
-<circle class="pt" style="--w:0.190" cx="246.6" cy="259.3" r="3.4"/>
-<circle class="pt" style="--w:0.193" cx="309.3" cy="282.5" r="3.4"/>
-<circle class="pt" style="--w:0.193" cx="338.8" cy="148.1" r="3.4"/>
-<circle class="pt" style="--w:0.195" cx="240.8" cy="253.3" r="3.4"/>
-<circle class="pt" style="--w:0.196" cx="373.5" cy="209.7" r="3.4"/>
-<circle class="pt" style="--w:0.198" cx="362.2" cy="170.5" r="3.4"/>
-<circle class="pt" style="--w:0.199" cx="295.6" cy="283.7" r="3.4"/>
-<circle class="pt" style="--w:0.202" cx="309.6" cy="136.5" r="3.4"/>
-<circle class="pt" style="--w:0.202" cx="229.2" cy="187.7" r="3.4"/>
-<circle class="pt" style="--w:0.204" cx="262.5" cy="145.8" r="3.4"/>
-<circle class="pt" style="--w:0.206" cx="367.3" cy="177.8" r="3.4"/>
-<circle class="pt" style="--w:0.217" cx="225.5" cy="224.8" r="3.4"/>
-<circle class="pt" style="--w:0.226" cx="269.5" cy="139.3" r="3.4"/>
-<circle class="pt" style="--w:0.226" cx="222.9" cy="209.8" r="3.4"/>
-<circle class="pt" style="--w:0.229" cx="243.5" cy="157.1" r="3.4"/>
-<circle class="pt" style="--w:0.237" cx="316.4" cy="286.6" r="3.4"/>
-<circle class="pt" style="--w:0.238" cx="282.5" cy="286.5" r="3.4"/>
-<circle class="pt" style="--w:0.238" cx="358.1" cy="262.8" r="3.4"/>
-<circle class="pt" style="--w:0.243" cx="224.3" cy="232.9" r="3.4"/>
-<circle class="pt" style="--w:0.246" cx="339.3" cy="279.1" r="3.4"/>
-<circle class="pt" style="--w:0.246" cx="232.0" cy="251.1" r="3.4"/>
-<circle class="pt" style="--w:0.247" cx="227.7" cy="176.7" r="3.4"/>
-<circle class="pt" style="--w:0.251" cx="232.9" cy="166.3" r="3.4"/>
-<circle class="pt" style="--w:0.261" cx="306.0" cy="291.1" r="3.4"/>
-<circle class="pt" style="--w:0.262" cx="257.4" cy="279.3" r="3.4"/>
-<circle class="pt" style="--w:0.263" cx="238.0" cy="262.9" r="3.4"/>
-<circle class="pt" style="--w:0.267" cx="274.6" cy="132.1" r="3.4"/>
-<circle class="pt" style="--w:0.272" cx="374.1" cy="246.4" r="3.4"/>
-<circle class="pt" style="--w:0.274" cx="224.2" cy="243.4" r="3.4"/>
-<circle class="pt" style="--w:0.280" cx="321.1" cy="129.1" r="3.4"/>
-<circle class="pt" style="--w:0.283" cx="350.9" cy="276.7" r="3.4"/>
-<circle class="pt" style="--w:0.284" cx="366.7" cy="261.0" r="3.4"/>
-<circle class="pt" style="--w:0.289" cx="242.4" cy="271.9" r="3.4"/>
-<circle class="pt" style="--w:0.290" cx="216.1" cy="221.9" r="3.4"/>
-<circle class="pt" style="--w:0.299" cx="347.1" cy="138.3" r="3.4"/>
-<circle class="pt" style="--w:0.300" cx="366.8" cy="155.9" r="3.4"/>
-<circle class="pt" style="--w:0.308" cx="219.2" cy="178.1" r="3.4"/>
-<circle class="pt" style="--w:0.310" cx="386.1" cy="223.5" r="3.4"/>
-<circle class="pt" style="--w:0.310" cx="297.2" cy="122.9" r="3.4"/>
-<circle class="pt" style="--w:0.311" cx="293.4" cy="296.9" r="3.4"/>
-<circle class="pt" style="--w:0.312" cx="284.6" cy="296.0" r="3.4"/>
-<circle class="pt" style="--w:0.315" cx="385.9" cy="191.9" r="3.4"/>
-<circle class="pt" style="--w:0.316" cx="308.1" cy="122.6" r="3.4"/>
-<circle class="pt" style="--w:0.324" cx="324.0" cy="295.5" r="3.4"/>
-<circle class="pt" style="--w:0.325" cx="338.6" cy="290.2" r="3.4"/>
-<circle class="pt" style="--w:0.327" cx="263.5" cy="291.3" r="3.4"/>
-<circle class="pt" style="--w:0.330" cx="311.1" cy="298.8" r="3.4"/>
-<circle class="pt" style="--w:0.331" cx="289.0" cy="121.0" r="3.4"/>
-<circle class="pt" style="--w:0.333" cx="389.9" cy="207.0" r="3.4"/>
-<circle class="pt" style="--w:0.339" cx="211.8" cy="188.9" r="3.4"/>
-<circle class="pt" style="--w:0.344" cx="252.3" cy="132.3" r="3.4"/>
-<circle class="pt" style="--w:0.346" cx="264.0" cy="125.9" r="3.4"/>
-<circle class="pt" style="--w:0.350" cx="221.6" cy="162.0" r="3.4"/>
-<circle class="pt" style="--w:0.351" cx="322.1" cy="120.6" r="3.4"/>
-<circle class="pt" style="--w:0.355" cx="216.2" cy="249.4" r="3.4"/>
-<circle class="pt" style="--w:0.358" cx="240.9" cy="138.3" r="3.4"/>
-<circle class="pt" style="--w:0.361" cx="386.1" cy="174.2" r="3.4"/>
-<circle class="pt" style="--w:0.361" cx="276.8" cy="119.6" r="3.4"/>
-<circle class="pt" style="--w:0.365" cx="387.2" cy="244.2" r="3.4"/>
-<circle class="pt" style="--w:0.365" cx="350.4" cy="289.1" r="3.4"/>
-<circle class="pt" style="--w:0.368" cx="227.7" cy="270.2" r="3.4"/>
-<circle class="pt" style="--w:0.370" cx="205.7" cy="208.1" r="3.4"/>
-<circle class="pt" style="--w:0.372" cx="219.0" cy="258.8" r="3.4"/>
-<circle class="pt" style="--w:0.375" cx="206.3" cy="194.7" r="3.4"/>
-<circle class="pt" style="--w:0.376" cx="213.4" cy="170.9" r="3.4"/>
-<circle class="pt" style="--w:0.378" cx="391.9" cy="184.6" r="3.4"/>
-<circle class="pt" style="--w:0.378" cx="384.6" cy="254.0" r="3.4"/>
-<circle class="pt" style="--w:0.380" cx="310.9" cy="115.1" r="3.4"/>
-<circle class="pt" style="--w:0.381" cx="305.0" cy="305.6" r="3.4"/>
-<circle class="pt" style="--w:0.386" cx="208.9" cy="241.2" r="3.4"/>
-<circle class="pt" style="--w:0.387" cx="357.8" cy="132.9" r="3.4"/>
-<circle class="pt" style="--w:0.387" cx="291.3" cy="306.0" r="3.4"/>
-<circle class="pt" style="--w:0.390" cx="203.7" cy="219.2" r="3.4"/>
-<circle class="pt" style="--w:0.391" cx="335.0" cy="119.7" r="3.4"/>
-<circle class="pt" style="--w:0.391" cx="380.2" cy="155.7" r="3.4"/>
-<circle class="pt" style="--w:0.393" cx="252.1" cy="294.4" r="3.4"/>
-<circle class="pt" style="--w:0.393" cx="358.8" cy="287.3" r="3.4"/>
-<circle class="pt" style="--w:0.394" cx="344.8" cy="296.2" r="3.4"/>
-<circle class="pt" style="--w:0.395" cx="366.0" cy="281.6" r="3.4"/>
-<circle class="pt" style="--w:0.396" cx="329.6" cy="302.9" r="3.4"/>
-<circle class="pt" style="--w:0.397" cx="365.2" cy="137.4" r="3.4"/>
-<circle class="pt" style="--w:0.398" cx="268.1" cy="117.6" r="3.4"/>
-<circle class="pt" style="--w:0.403" cx="260.1" cy="299.8" r="3.4"/>
-<circle class="pt" style="--w:0.405" cx="394.4" cy="238.0" r="3.4"/>
-<circle class="pt" style="--w:0.405" cx="203.4" cy="229.1" r="3.4"/>
-<circle class="pt" style="--w:0.411" cx="316.2" cy="307.9" r="3.4"/>
-<circle class="pt" style="--w:0.412" cx="273.2" cy="305.7" r="3.4"/>
-<circle class="pt" style="--w:0.415" cx="399.4" cy="218.3" r="3.4"/>
-<circle class="pt" style="--w:0.417" cx="374.9" cy="276.1" r="3.4"/>
-<circle class="pt" style="--w:0.418" cx="398.6" cy="227.4" r="3.4"/>
-<circle class="pt" style="--w:0.424" cx="281.0" cy="309.0" r="3.4"/>
-<circle class="pt" style="--w:0.424" cx="303.9" cy="109.3" r="3.4"/>
-<circle class="pt" style="--w:0.424" cx="388.5" cy="161.7" r="3.4"/>
-<circle class="pt" style="--w:0.425" cx="292.9" cy="109.3" r="3.4"/>
-<circle class="pt" style="--w:0.430" cx="381.2" cy="270.9" r="3.4"/>
-<circle class="pt" style="--w:0.431" cx="224.9" cy="278.5" r="3.4"/>
-<circle class="pt" style="--w:0.434" cx="215.8" cy="267.6" r="3.4"/>
-<circle class="pt" style="--w:0.434" cx="327.2" cy="111.6" r="3.4"/>
-<circle class="pt" style="--w:0.434" cx="242.7" cy="125.6" r="3.4"/>
-<circle class="pt" style="--w:0.436" cx="386.4" cy="264.7" r="3.4"/>
-<circle class="pt" style="--w:0.442" cx="279.2" cy="109.1" r="3.4"/>
-<circle class="pt" style="--w:0.447" cx="303.0" cy="313.5" r="3.4"/>
-<circle class="pt" style="--w:0.450" cx="403.7" cy="202.9" r="3.4"/>
-<circle class="pt" style="--w:0.450" cx="222.3" cy="141.0" r="3.4"/>
-<circle class="pt" style="--w:0.453" cx="263.0" cy="307.5" r="3.4"/>
-<circle class="pt" style="--w:0.458" cx="245.0" cy="299.3" r="3.4"/>
-<circle class="pt" style="--w:0.461" cx="364.6" cy="293.1" r="3.4"/>
-<circle class="pt" style="--w:0.469" cx="333.3" cy="310.9" r="3.4"/>
-<circle class="pt" style="--w:0.474" cx="397.7" cy="253.0" r="3.4"/>
-<circle class="pt" style="--w:0.474" cx="207.9" cy="156.0" r="3.4"/>
-<circle class="pt" style="--w:0.474" cx="230.5" cy="291.1" r="3.4"/>
-<circle class="pt" style="--w:0.475" cx="403.3" cy="237.8" r="3.4"/>
-<circle class="pt" style="--w:0.476" cx="311.6" cy="103.6" r="3.4"/>
-<circle class="pt" style="--w:0.478" cx="193.6" cy="196.3" r="3.4"/>
-<circle class="pt" style="--w:0.478" cx="192.7" cy="211.9" r="3.4"/>
-<circle class="pt" style="--w:0.480" cx="404.6" cy="185.1" r="3.4"/>
-<circle class="pt" style="--w:0.480" cx="360.0" cy="120.8" r="3.4"/>
-<circle class="pt" style="--w:0.480" cx="198.4" cy="174.7" r="3.4"/>
-<circle class="pt" style="--w:0.482" cx="369.1" cy="127.3" r="3.4"/>
-<circle class="pt" style="--w:0.483" cx="293.0" cy="317.7" r="3.4"/>
-<circle class="pt" style="--w:0.485" cx="202.4" cy="163.6" r="3.4"/>
-<circle class="pt" style="--w:0.492" cx="271.7" cy="104.7" r="3.4"/>
-<circle class="pt" style="--w:0.493" cx="345.4" cy="110.8" r="3.4"/>
-<circle class="pt" style="--w:0.493" cx="193.0" cy="231.6" r="3.4"/>
-<circle class="pt" style="--w:0.495" cx="262.3" cy="107.4" r="3.4"/>
-<circle class="pt" style="--w:0.497" cx="216.3" cy="280.7" r="3.4"/>
-<circle class="pt" style="--w:0.499" cx="210.2" cy="146.8" r="3.4"/>
-<circle class="pt" style="--w:0.502" cx="389.2" cy="145.3" r="3.4"/>
-<circle class="pt" style="--w:0.504" cx="402.7" cy="169.6" r="3.4"/>
-<circle class="pt" style="--w:0.507" cx="319.4" cy="101.0" r="3.4"/>
-<circle class="pt" style="--w:0.512" cx="341.1" cy="313.5" r="3.4"/>
-<circle class="pt" style="--w:0.513" cx="302.9" cy="321.5" r="3.4"/>
-<circle class="pt" style="--w:0.515" cx="301.2" cy="98.3" r="3.4"/>
-<circle class="pt" style="--w:0.518" cx="288.8" cy="98.5" r="3.4"/>
-<circle class="pt" style="--w:0.520" cx="209.0" cy="275.8" r="3.4"/>
-<circle class="pt" style="--w:0.521" cx="325.8" cy="319.5" r="3.4"/>
-<circle class="pt" style="--w:0.524" cx="246.3" cy="309.2" r="3.4"/>
-<circle class="pt" style="--w:0.527" cx="189.0" cy="188.3" r="3.4"/>
-<circle class="pt" style="--w:0.527" cx="286.0" cy="322.3" r="3.4"/>
-<circle class="pt" style="--w:0.527" cx="412.1" cy="226.2" r="3.4"/>
-<circle class="pt" style="--w:0.528" cx="357.6" cy="307.6" r="3.4"/>
-<circle class="pt" style="--w:0.530" cx="219.7" cy="129.7" r="3.4"/>
-<circle class="pt" style="--w:0.532" cx="329.1" cy="100.0" r="3.4"/>
-<circle class="pt" style="--w:0.534" cx="380.1" cy="291.1" r="3.4"/>
-<circle class="pt" style="--w:0.536" cx="398.3" cy="151.9" r="3.4"/>
-<circle class="pt" style="--w:0.538" cx="350.3" cy="312.9" r="3.4"/>
-<circle class="pt" style="--w:0.541" cx="261.2" cy="318.2" r="3.4"/>
-<circle class="pt" style="--w:0.544" cx="411.3" cy="180.3" r="3.4"/>
-<circle class="pt" style="--w:0.545" cx="406.1" cy="255.2" r="3.4"/>
-<circle class="pt" style="--w:0.545" cx="402.4" cy="263.2" r="3.4"/>
-<circle class="pt" style="--w:0.545" cx="221.6" cy="294.6" r="3.4"/>
-<circle class="pt" style="--w:0.550" cx="185.1" cy="224.9" r="3.4"/>
-<circle class="pt" style="--w:0.555" cx="241.8" cy="109.0" r="3.4"/>
-<circle class="pt" style="--w:0.557" cx="309.2" cy="326.4" r="3.4"/>
-<circle class="pt" style="--w:0.557" cx="233.7" cy="113.9" r="3.4"/>
-<circle class="pt" style="--w:0.558" cx="196.9" cy="265.3" r="3.4"/>
-<circle class="pt" style="--w:0.559" cx="389.6" cy="134.6" r="3.4"/>
-<circle class="pt" style="--w:0.561" cx="202.1" cy="145.5" r="3.4"/>
-<circle class="pt" style="--w:0.561" cx="368.2" cy="114.6" r="3.4"/>
-<circle class="pt" style="--w:0.563" cx="256.3" cy="100.9" r="3.4"/>
-<circle class="pt" style="--w:0.563" cx="417.3" cy="202.8" r="3.4"/>
-<circle class="pt" style="--w:0.563" cx="269.2" cy="96.6" r="3.4"/>
-<circle class="pt" style="--w:0.565" cx="190.5" cy="166.7" r="3.4"/>
-<circle class="pt" style="--w:0.567" cx="210.8" cy="287.1" r="3.4"/>
-<circle class="pt" style="--w:0.571" cx="225.5" cy="117.9" r="3.4"/>
-<circle class="pt" style="--w:0.572" cx="231.2" cy="306.6" r="3.4"/>
-<circle class="pt" style="--w:0.576" cx="193.2" cy="157.4" r="3.4"/>
-<circle class="pt" style="--w:0.578" cx="317.9" cy="327.9" r="3.4"/>
-<circle class="pt" style="--w:0.579" cx="181.1" cy="197.9" r="3.4"/>
-<circle class="pt" style="--w:0.581" cx="415.7" cy="240.9" r="3.4"/>
-<circle class="pt" style="--w:0.586" cx="276.4" cy="327.9" r="3.4"/>
-<circle class="pt" style="--w:0.587" cx="204.2" cy="137.1" r="3.4"/>
-<circle class="pt" style="--w:0.597" cx="383.8" cy="121.9" r="3.4"/>
-<circle class="pt" style="--w:0.598" cx="251.0" cy="321.4" r="3.4"/>
-<circle class="pt" style="--w:0.598" cx="183.8" cy="173.7" r="3.4"/>
-<circle class="pt" style="--w:0.600" cx="404.1" cy="273.5" r="3.4"/>
-<circle class="pt" style="--w:0.601" cx="350.5" cy="98.8" r="3.4"/>
-<circle class="pt" style="--w:0.604" cx="186.8" cy="256.5" r="3.4"/>
-<circle class="pt" style="--w:0.605" cx="196.3" cy="275.3" r="3.4"/>
-<circle class="pt" style="--w:0.606" cx="335.0" cy="327.6" r="3.4"/>
-<circle class="pt" style="--w:0.610" cx="179.7" cy="236.4" r="3.4"/>
-<circle class="pt" style="--w:0.610" cx="384.6" cy="299.5" r="3.4"/>
-<circle class="pt" style="--w:0.614" cx="278.6" cy="88.2" r="3.4"/>
-<circle class="pt" style="--w:0.615" cx="397.7" cy="133.9" r="3.4"/>
-<circle class="pt" style="--w:0.617" cx="221.2" cy="305.6" r="3.4"/>
-<circle class="pt" style="--w:0.620" cx="316.7" cy="86.8" r="3.4"/>
-<circle class="pt" style="--w:0.625" cx="357.5" cy="320.9" r="3.4"/>
-<circle class="pt" style="--w:0.627" cx="192.9" cy="145.2" r="3.4"/>
-<circle class="pt" style="--w:0.627" cx="411.0" cy="152.0" r="3.4"/>
-<circle class="pt" style="--w:0.628" cx="371.9" cy="107.4" r="3.4"/>
-<circle class="pt" style="--w:0.629" cx="175.3" cy="222.8" r="3.4"/>
-<circle class="pt" style="--w:0.631" cx="306.3" cy="84.4" r="3.4"/>
-<circle class="pt" style="--w:0.634" cx="241.0" cy="98.7" r="3.4"/>
-<circle class="pt" style="--w:0.634" cx="394.3" cy="293.6" r="3.4"/>
-<circle class="pt" style="--w:0.634" cx="175.5" cy="190.9" r="3.4"/>
-<circle class="pt" style="--w:0.635" cx="341.5" cy="90.9" r="3.4"/>
-<circle class="pt" style="--w:0.636" cx="305.0" cy="336.2" r="3.4"/>
-<circle class="pt" style="--w:0.637" cx="262.4" cy="330.7" r="3.4"/>
-<circle class="pt" style="--w:0.640" cx="425.4" cy="228.1" r="3.4"/>
-<circle class="pt" style="--w:0.640" cx="198.7" cy="286.2" r="3.4"/>
-<circle class="pt" style="--w:0.640" cx="425.5" cy="192.0" r="3.4"/>
-<circle class="pt" style="--w:0.640" cx="230.0" cy="104.3" r="3.4"/>
-<circle class="pt" style="--w:0.640" cx="202.7" cy="128.6" r="3.4"/>
-<circle class="pt" style="--w:0.641" cx="331.3" cy="87.1" r="3.4"/>
-<circle class="pt" style="--w:0.641" cx="178.8" cy="247.3" r="3.4"/>
-<circle class="pt" style="--w:0.641" cx="423.8" cy="182.1" r="3.4"/>
-<circle class="pt" style="--w:0.643" cx="378.2" cy="310.2" r="3.4"/>
-<circle class="pt" style="--w:0.644" cx="424.4" cy="236.7" r="3.4"/>
-<circle class="pt" style="--w:0.644" cx="419.6" cy="166.5" r="3.4"/>
-<circle class="pt" style="--w:0.647" cx="392.9" cy="122.5" r="3.4"/>
-<circle class="pt" style="--w:0.649" cx="427.8" cy="206.5" r="3.4"/>
-<circle class="pt" style="--w:0.650" cx="219.8" cy="110.2" r="3.4"/>
-<circle class="tip" style="--h:0" cx="238.0" cy="262.9" r="4.2"/>
-<circle class="tip" style="--h:1" cx="259.4" cy="232.1" r="4.2"/>
-<circle class="tip" style="--h:2" cx="287.3" cy="226.3" r="4.2"/>
-<circle class="tip" style="--h:3" cx="304.1" cy="225.8" r="4.2"/>
-<circle class="entry" cx="198.7" cy="286.2" r="5"/>
-<text class="lbl entry-lbl halo" x="190.7" y="316.2" text-anchor="middle">entry</text>
-<circle class="sm-pulse" cx="427.7" cy="110.3" r="11"/>
-<circle class="sm-ring" cx="427.7" cy="110.3" r="12"/>
-<circle class="sm" cx="427.7" cy="110.3" r="7"/>
-<text class="lbl held-lbl t-muted halo" x="427.7" y="90.3" text-anchor="middle">?</text>
-<text class="lbl ok-lbl lbl-ok halo" x="427.7" y="90.3" text-anchor="middle">✓</text>
-<circle class="sm-pulse" cx="469.6" cy="221.9" r="11"/>
-<circle class="sm-ring" cx="469.6" cy="221.9" r="12"/>
-<circle class="sm" cx="469.6" cy="221.9" r="7"/>
-<text class="lbl held-lbl t-muted halo" x="469.6" y="201.9" text-anchor="middle">?</text>
-<text class="lbl ok-lbl lbl-ok halo" x="469.6" y="201.9" text-anchor="middle">✓</text>
-<circle class="sm-pulse" cx="413.2" cy="331.4" r="11"/>
-<circle class="sm-ring" cx="413.2" cy="331.4" r="12"/>
-<circle class="sm" cx="413.2" cy="331.4" r="7"/>
-<text class="lbl held-lbl t-muted halo" x="413.2" y="311.4" text-anchor="middle">?</text>
-<text class="lbl ok-lbl lbl-ok halo" x="413.2" y="311.4" text-anchor="middle">✓</text>
-<circle class="q-ring" cx="300" cy="210" r="9"/><circle class="q-dot" cx="300" cy="210" r="3"/>
-<text class="q-lbl halo" x="316" y="196">query</text>
-<text class="lbl ef-lbl halo" x="300" y="148.1" text-anchor="middle">ef_search 40</text>
-<text class="lbl pol-lbl lbl-fail halo" x="300" y="374.0" text-anchor="middle">✗ not this tenant</text>
-<text class="lbl it-lbl halo" x="300" y="58" text-anchor="middle">iterative scan</text>
-<text class="lbl it-lbl halo" x="300" y="84" text-anchor="middle">keeps going</text>
-</svg></div>
+          <circle class="ef" cx="300" cy="210" r="49.9"/>
+          <line class="fan" pathLength="1" style="--i:1" x1="304.1" y1="225.8" x2="307.2" y2="195.0"/>
+          <line class="fan" pathLength="1" style="--i:2" x1="304.1" y1="225.8" x2="320.6" y2="208.9"/>
+          <line class="fan" pathLength="1" style="--i:3" x1="304.1" y1="225.8" x2="287.3" y2="226.3"/>
+          <line class="fan" pathLength="1" style="--i:4" x1="304.1" y1="225.8" x2="297.2" y2="232.7"/>
+          <line class="fan" pathLength="1" style="--i:5" x1="304.1" y1="225.8" x2="319.7" y2="197.5"/>
+          <line class="fan" pathLength="1" style="--i:6" x1="304.1" y1="225.8" x2="315.6" y2="227.9"/>
+          <line class="fan" pathLength="1" style="--i:7" x1="304.1" y1="225.8" x2="284.0" y2="191.5"/>
+          <line class="fan" pathLength="1" style="--i:8" x1="304.1" y1="225.8" x2="275.3" y2="207.6"/>
+          <line class="fan" pathLength="1" style="--i:9" x1="304.1" y1="225.8" x2="273.5" y2="216.1"/>
+          <line class="fan" pathLength="1" style="--i:10" x1="304.1" y1="225.8" x2="328.9" y2="203.1"/>
+          <line class="fan" pathLength="1" style="--i:11" x1="304.1" y1="225.8" x2="327.7" y2="221.1"/>
+          <line class="fan" pathLength="1" style="--i:12" x1="304.1" y1="225.8" x2="287.9" y2="238.2"/>
+          <line class="fan" pathLength="1" style="--i:13" x1="304.1" y1="225.8" x2="311.0" y2="240.8"/>
+          <line class="fan" pathLength="1" style="--i:14" x1="304.1" y1="225.8" x2="288.8" y2="178.9"/>
+          <line class="fan" pathLength="1" style="--i:15" x1="304.1" y1="225.8" x2="266.3" y2="210.9"/>
+          <line class="fan" pathLength="1" style="--i:16" x1="304.1" y1="225.8" x2="270.2" y2="228.8"/>
+          <line class="fan" pathLength="1" style="--i:17" x1="304.1" y1="225.8" x2="305.0" y2="246.6"/>
+          <line class="fan" pathLength="1" style="--i:18" x1="304.1" y1="225.8" x2="274.0" y2="182.5"/>
+          <line class="fan" pathLength="1" style="--i:19" x1="304.1" y1="225.8" x2="331.5" y2="188.8"/>
+          <line class="fan" pathLength="1" style="--i:20" x1="304.1" y1="225.8" x2="327.8" y2="236.1"/>
+          <line class="fan" pathLength="1" style="--i:21" x1="304.1" y1="225.8" x2="337.5" y2="217.5"/>
+          <line class="fan" pathLength="1" style="--i:22" x1="304.1" y1="225.8" x2="263.3" y2="199.1"/>
+          <line class="fan" pathLength="1" style="--i:23" x1="304.1" y1="225.8" x2="295.0" y2="249.5"/>
+          <line class="fan" pathLength="1" style="--i:24" x1="304.1" y1="225.8" x2="262.8" y2="224.5"/>
+          <line class="fan" pathLength="1" style="--i:25" x1="304.1" y1="225.8" x2="300.1" y2="169.9"/>
+          <line class="fan" pathLength="1" style="--i:26" x1="304.1" y1="225.8" x2="281.8" y2="173.7"/>
+          <line class="fan" pathLength="1" style="--i:27" x1="304.1" y1="225.8" x2="264.1" y2="189.5"/>
+          <line class="fan" pathLength="1" style="--i:28" x1="304.1" y1="225.8" x2="315.2" y2="171.4"/>
+          <line class="fan" pathLength="1" style="--i:29" x1="304.1" y1="225.8" x2="286.1" y2="249.8"/>
+          <line class="fan" pathLength="1" style="--i:30" x1="304.1" y1="225.8" x2="343.2" y2="207.1"/>
+          <line class="fan" pathLength="1" style="--i:31" x1="304.1" y1="225.8" x2="340.4" y2="226.0"/>
+          <line class="fan" pathLength="1" style="--i:32" x1="304.1" y1="225.8" x2="268.1" y2="240.9"/>
+          <line class="fan" pathLength="1" style="--i:33" x1="304.1" y1="225.8" x2="335.7" y2="181.4"/>
+          <line class="fan" pathLength="1" style="--i:34" x1="304.1" y1="225.8" x2="259.4" y2="232.1"/>
+          <line class="fan" pathLength="1" style="--i:35" x1="304.1" y1="225.8" x2="301.1" y2="256.5"/>
+          <line class="fan" pathLength="1" style="--i:36" x1="304.1" y1="225.8" x2="253.9" y2="198.9"/>
+          <line class="fan" pathLength="1" style="--i:37" x1="304.1" y1="225.8" x2="253.6" y2="224.0"/>
+          <line class="fan" pathLength="1" style="--i:38" x1="304.1" y1="225.8" x2="269.9" y2="171.8"/>
+          <line class="fan" pathLength="1" style="--i:39" x1="304.1" y1="225.8" x2="250.5" y2="211.1"/>
+          <line class="hop" pathLength="1" style="--h:0;stroke-width:2.4" x1="198.7" y1="286.2" x2="238.0" y2="262.9"/>
+          <line class="hop" pathLength="1" style="--h:1;stroke-width:2.0" x1="238.0" y1="262.9" x2="259.4" y2="232.1"/>
+          <line class="hop" pathLength="1" style="--h:2;stroke-width:1.7" x1="259.4" y1="232.1" x2="287.3" y2="226.3"/>
+          <line class="hop" pathLength="1" style="--h:3;stroke-width:1.4" x1="287.3" y1="226.3" x2="304.1" y2="225.8"/>
+          <circle class="pt c" style="--i:0;--w:0" cx="304.1" cy="225.8" r="3.4"/>
+          <circle class="pt c" style="--i:1;--w:0" cx="307.2" cy="195.0" r="3.4"/>
+          <circle class="pt c" style="--i:2;--w:0" cx="320.6" cy="208.9" r="3.4"/>
+          <circle class="pt c" style="--i:3;--w:0" cx="287.3" cy="226.3" r="3.4"/>
+          <circle class="pt c" style="--i:4;--w:0" cx="297.2" cy="232.7" r="3.4"/>
+          <circle class="pt c" style="--i:5;--w:0" cx="319.7" cy="197.5" r="3.4"/>
+          <circle class="pt c" style="--i:6;--w:0" cx="315.6" cy="227.9" r="3.4"/>
+          <circle class="pt c" style="--i:7;--w:0" cx="284.0" cy="191.5" r="3.4"/>
+          <circle class="pt c" style="--i:8;--w:0" cx="275.3" cy="207.6" r="3.4"/>
+          <circle class="pt c" style="--i:9;--w:0" cx="273.5" cy="216.1" r="3.4"/>
+          <circle class="pt c" style="--i:10;--w:0" cx="328.9" cy="203.1" r="3.4"/>
+          <circle class="pt c" style="--i:11;--w:0" cx="327.7" cy="221.1" r="3.4"/>
+          <circle class="pt c" style="--i:12;--w:0" cx="287.9" cy="238.2" r="3.4"/>
+          <circle class="pt c" style="--i:13;--w:0" cx="311.0" cy="240.8" r="3.4"/>
+          <circle class="pt c" style="--i:14;--w:0" cx="288.8" cy="178.9" r="3.4"/>
+          <circle class="pt c" style="--i:15;--w:0" cx="266.3" cy="210.9" r="3.4"/>
+          <circle class="pt c" style="--i:16;--w:0" cx="270.2" cy="228.8" r="3.4"/>
+          <circle class="pt c" style="--i:17;--w:0" cx="305.0" cy="246.6" r="3.4"/>
+          <circle class="pt c" style="--i:18;--w:0" cx="274.0" cy="182.5" r="3.4"/>
+          <circle class="pt c" style="--i:19;--w:0" cx="331.5" cy="188.8" r="3.4"/>
+          <circle class="pt c" style="--i:20;--w:0" cx="327.8" cy="236.1" r="3.4"/>
+          <circle class="pt c" style="--i:21;--w:0" cx="337.5" cy="217.5" r="3.4"/>
+          <circle class="pt c" style="--i:22;--w:0" cx="263.3" cy="199.1" r="3.4"/>
+          <circle class="pt c" style="--i:23;--w:0" cx="295.0" cy="249.5" r="3.4"/>
+          <circle class="pt c" style="--i:24;--w:0" cx="262.8" cy="224.5" r="3.4"/>
+          <circle class="pt c" style="--i:25;--w:0" cx="300.1" cy="169.9" r="3.4"/>
+          <circle class="pt c" style="--i:26;--w:0" cx="281.8" cy="173.7" r="3.4"/>
+          <circle class="pt c" style="--i:27;--w:0" cx="264.1" cy="189.5" r="3.4"/>
+          <circle class="pt c" style="--i:28;--w:0" cx="315.2" cy="171.4" r="3.4"/>
+          <circle class="pt c" style="--i:29;--w:0" cx="286.1" cy="249.8" r="3.4"/>
+          <circle class="pt c" style="--i:30;--w:0" cx="343.2" cy="207.1" r="3.4"/>
+          <circle class="pt c" style="--i:31;--w:0" cx="340.4" cy="226.0" r="3.4"/>
+          <circle class="pt c" style="--i:32;--w:0" cx="268.1" cy="240.9" r="3.4"/>
+          <circle class="pt c" style="--i:33;--w:0" cx="335.7" cy="181.4" r="3.4"/>
+          <circle class="pt c" style="--i:34;--w:0" cx="259.4" cy="232.1" r="3.4"/>
+          <circle class="pt c" style="--i:35;--w:0" cx="301.1" cy="256.5" r="3.4"/>
+          <circle class="pt c" style="--i:36;--w:0" cx="253.9" cy="198.9" r="3.4"/>
+          <circle class="pt c" style="--i:37;--w:0" cx="253.6" cy="224.0" r="3.4"/>
+          <circle class="pt c" style="--i:38;--w:0" cx="269.9" cy="171.8" r="3.4"/>
+          <circle class="pt c" style="--i:39;--w:0" cx="250.5" cy="211.1" r="3.4"/>
+          <circle class="pt" style="--w:0.003" cx="341.7" cy="238.1" r="3.4"/>
+          <circle class="pt" style="--w:0.004" cx="288.5" cy="160.9" r="3.4"/>
+          <circle class="pt" style="--w:0.010" cx="280.9" cy="257.4" r="3.4"/>
+          <circle class="pt" style="--w:0.016" cx="255.0" cy="184.3" r="3.4"/>
+          <circle class="pt" style="--w:0.024" cx="301.5" cy="157.3" r="3.4"/>
+          <circle class="pt" style="--w:0.024" cx="337.6" cy="247.1" r="3.4"/>
+          <circle class="pt" style="--w:0.025" cx="352.6" cy="215.0" r="3.4"/>
+          <circle class="pt" style="--w:0.025" cx="326.1" cy="164.0" r="3.4"/>
+          <circle class="pt" style="--w:0.048" cx="262.2" cy="250.9" r="3.4"/>
+          <circle class="pt" style="--w:0.056" cx="332.1" cy="256.6" r="3.4"/>
+          <circle class="pt" style="--w:0.058" cx="316.2" cy="264.5" r="3.4"/>
+          <circle class="pt" style="--w:0.058" cx="243.3" cy="205.7" r="3.4"/>
+          <circle class="pt" style="--w:0.063" cx="351.9" cy="234.7" r="3.4"/>
+          <circle class="pt" style="--w:0.065" cx="302.9" cy="267.6" r="3.4"/>
+          <circle class="pt" style="--w:0.065" cx="293.4" cy="152.7" r="3.4"/>
+          <circle class="pt" style="--w:0.066" cx="257.3" cy="171.0" r="3.4"/>
+          <circle class="pt" style="--w:0.070" cx="246.3" cy="187.2" r="3.4"/>
+          <circle class="pt" style="--w:0.072" cx="355.7" cy="192.0" r="3.4"/>
+          <circle class="pt" style="--w:0.074" cx="246.7" cy="234.7" r="3.4"/>
+          <circle class="pt" style="--w:0.075" cx="242.2" cy="221.8" r="3.4"/>
+          <circle class="pt" style="--w:0.085" cx="335.6" cy="161.5" r="3.4"/>
+          <circle class="pt" style="--w:0.088" cx="252.4" cy="247.3" r="3.4"/>
+          <circle class="pt" style="--w:0.090" cx="292.5" cy="270.3" r="3.4"/>
+          <circle class="pt" style="--w:0.091" cx="268.1" cy="158.2" r="3.4"/>
+          <circle class="pt" style="--w:0.091" cx="349.2" cy="174.3" r="3.4"/>
+          <circle class="pt" style="--w:0.099" cx="305.9" cy="148.6" r="3.4"/>
+          <circle class="pt" style="--w:0.118" cx="282.0" cy="148.6" r="3.4"/>
+          <circle class="pt" style="--w:0.123" cx="248.0" cy="171.6" r="3.4"/>
+          <circle class="pt" style="--w:0.124" cx="280.3" cy="271.7" r="3.4"/>
+          <circle class="pt" style="--w:0.125" cx="362.5" cy="227.2" r="3.4"/>
+          <circle class="pt" style="--w:0.129" cx="364.8" cy="201.7" r="3.4"/>
+          <circle class="pt" style="--w:0.129" cx="324.2" cy="270.8" r="3.4"/>
+          <circle class="pt" style="--w:0.131" cx="321.5" cy="148.0" r="3.4"/>
+          <circle class="pt" style="--w:0.136" cx="366.0" cy="214.7" r="3.4"/>
+          <circle class="pt" style="--w:0.137" cx="329.6" cy="150.7" r="3.4"/>
+          <circle class="pt" style="--w:0.139" cx="354.6" cy="248.2" r="3.4"/>
+          <circle class="pt" style="--w:0.146" cx="234.1" cy="195.5" r="3.4"/>
+          <circle class="pt" style="--w:0.149" cx="233.2" cy="221.4" r="3.4"/>
+          <circle class="pt" style="--w:0.151" cx="239.4" cy="240.8" r="3.4"/>
+          <circle class="pt" style="--w:0.152" cx="261.4" cy="266.2" r="3.4"/>
+          <circle class="pt" style="--w:0.157" cx="333.4" cy="270.0" r="3.4"/>
+          <circle class="pt" style="--w:0.157" cx="256.2" cy="157.1" r="3.4"/>
+          <circle class="pt" style="--w:0.163" cx="343.3" cy="264.3" r="3.4"/>
+          <circle class="pt" style="--w:0.168" cx="363.4" cy="239.9" r="3.4"/>
+          <circle class="pt" style="--w:0.170" cx="290.7" cy="140.4" r="3.4"/>
+          <circle class="pt" style="--w:0.183" cx="353.8" cy="162.4" r="3.4"/>
+          <circle class="pt" style="--w:0.187" cx="318.7" cy="140.1" r="3.4"/>
+          <circle class="pt" style="--w:0.189" cx="272.9" cy="277.4" r="3.4"/>
+          <circle class="pt" style="--w:0.190" cx="246.6" cy="259.3" r="3.4"/>
+          <circle class="pt" style="--w:0.193" cx="309.3" cy="282.5" r="3.4"/>
+          <circle class="pt" style="--w:0.193" cx="338.8" cy="148.1" r="3.4"/>
+          <circle class="pt" style="--w:0.195" cx="240.8" cy="253.3" r="3.4"/>
+          <circle class="pt" style="--w:0.196" cx="373.5" cy="209.7" r="3.4"/>
+          <circle class="pt" style="--w:0.198" cx="362.2" cy="170.5" r="3.4"/>
+          <circle class="pt" style="--w:0.199" cx="295.6" cy="283.7" r="3.4"/>
+          <circle class="pt" style="--w:0.202" cx="309.6" cy="136.5" r="3.4"/>
+          <circle class="pt" style="--w:0.202" cx="229.2" cy="187.7" r="3.4"/>
+          <circle class="pt" style="--w:0.204" cx="262.5" cy="145.8" r="3.4"/>
+          <circle class="pt" style="--w:0.206" cx="367.3" cy="177.8" r="3.4"/>
+          <circle class="pt" style="--w:0.217" cx="225.5" cy="224.8" r="3.4"/>
+          <circle class="pt" style="--w:0.226" cx="269.5" cy="139.3" r="3.4"/>
+          <circle class="pt" style="--w:0.226" cx="222.9" cy="209.8" r="3.4"/>
+          <circle class="pt" style="--w:0.229" cx="243.5" cy="157.1" r="3.4"/>
+          <circle class="pt" style="--w:0.237" cx="316.4" cy="286.6" r="3.4"/>
+          <circle class="pt" style="--w:0.238" cx="282.5" cy="286.5" r="3.4"/>
+          <circle class="pt" style="--w:0.238" cx="358.1" cy="262.8" r="3.4"/>
+          <circle class="pt" style="--w:0.243" cx="224.3" cy="232.9" r="3.4"/>
+          <circle class="pt" style="--w:0.246" cx="339.3" cy="279.1" r="3.4"/>
+          <circle class="pt" style="--w:0.246" cx="232.0" cy="251.1" r="3.4"/>
+          <circle class="pt" style="--w:0.247" cx="227.7" cy="176.7" r="3.4"/>
+          <circle class="pt" style="--w:0.251" cx="232.9" cy="166.3" r="3.4"/>
+          <circle class="pt" style="--w:0.261" cx="306.0" cy="291.1" r="3.4"/>
+          <circle class="pt" style="--w:0.262" cx="257.4" cy="279.3" r="3.4"/>
+          <circle class="pt" style="--w:0.263" cx="238.0" cy="262.9" r="3.4"/>
+          <circle class="pt" style="--w:0.267" cx="274.6" cy="132.1" r="3.4"/>
+          <circle class="pt" style="--w:0.272" cx="374.1" cy="246.4" r="3.4"/>
+          <circle class="pt" style="--w:0.274" cx="224.2" cy="243.4" r="3.4"/>
+          <circle class="pt" style="--w:0.280" cx="321.1" cy="129.1" r="3.4"/>
+          <circle class="pt" style="--w:0.283" cx="350.9" cy="276.7" r="3.4"/>
+          <circle class="pt" style="--w:0.284" cx="366.7" cy="261.0" r="3.4"/>
+          <circle class="pt" style="--w:0.289" cx="242.4" cy="271.9" r="3.4"/>
+          <circle class="pt" style="--w:0.290" cx="216.1" cy="221.9" r="3.4"/>
+          <circle class="pt" style="--w:0.299" cx="347.1" cy="138.3" r="3.4"/>
+          <circle class="pt" style="--w:0.300" cx="366.8" cy="155.9" r="3.4"/>
+          <circle class="pt" style="--w:0.308" cx="219.2" cy="178.1" r="3.4"/>
+          <circle class="pt" style="--w:0.310" cx="386.1" cy="223.5" r="3.4"/>
+          <circle class="pt" style="--w:0.310" cx="297.2" cy="122.9" r="3.4"/>
+          <circle class="pt" style="--w:0.311" cx="293.4" cy="296.9" r="3.4"/>
+          <circle class="pt" style="--w:0.312" cx="284.6" cy="296.0" r="3.4"/>
+          <circle class="pt" style="--w:0.315" cx="385.9" cy="191.9" r="3.4"/>
+          <circle class="pt" style="--w:0.316" cx="308.1" cy="122.6" r="3.4"/>
+          <circle class="pt" style="--w:0.324" cx="324.0" cy="295.5" r="3.4"/>
+          <circle class="pt" style="--w:0.325" cx="338.6" cy="290.2" r="3.4"/>
+          <circle class="pt" style="--w:0.327" cx="263.5" cy="291.3" r="3.4"/>
+          <circle class="pt" style="--w:0.330" cx="311.1" cy="298.8" r="3.4"/>
+          <circle class="pt" style="--w:0.331" cx="289.0" cy="121.0" r="3.4"/>
+          <circle class="pt" style="--w:0.333" cx="389.9" cy="207.0" r="3.4"/>
+          <circle class="pt" style="--w:0.339" cx="211.8" cy="188.9" r="3.4"/>
+          <circle class="pt" style="--w:0.344" cx="252.3" cy="132.3" r="3.4"/>
+          <circle class="pt" style="--w:0.346" cx="264.0" cy="125.9" r="3.4"/>
+          <circle class="pt" style="--w:0.350" cx="221.6" cy="162.0" r="3.4"/>
+          <circle class="pt" style="--w:0.351" cx="322.1" cy="120.6" r="3.4"/>
+          <circle class="pt" style="--w:0.355" cx="216.2" cy="249.4" r="3.4"/>
+          <circle class="pt" style="--w:0.358" cx="240.9" cy="138.3" r="3.4"/>
+          <circle class="pt" style="--w:0.361" cx="386.1" cy="174.2" r="3.4"/>
+          <circle class="pt" style="--w:0.361" cx="276.8" cy="119.6" r="3.4"/>
+          <circle class="pt" style="--w:0.365" cx="387.2" cy="244.2" r="3.4"/>
+          <circle class="pt" style="--w:0.365" cx="350.4" cy="289.1" r="3.4"/>
+          <circle class="pt" style="--w:0.368" cx="227.7" cy="270.2" r="3.4"/>
+          <circle class="pt" style="--w:0.370" cx="205.7" cy="208.1" r="3.4"/>
+          <circle class="pt" style="--w:0.372" cx="219.0" cy="258.8" r="3.4"/>
+          <circle class="pt" style="--w:0.375" cx="206.3" cy="194.7" r="3.4"/>
+          <circle class="pt" style="--w:0.376" cx="213.4" cy="170.9" r="3.4"/>
+          <circle class="pt" style="--w:0.378" cx="391.9" cy="184.6" r="3.4"/>
+          <circle class="pt" style="--w:0.378" cx="384.6" cy="254.0" r="3.4"/>
+          <circle class="pt" style="--w:0.380" cx="310.9" cy="115.1" r="3.4"/>
+          <circle class="pt" style="--w:0.381" cx="305.0" cy="305.6" r="3.4"/>
+          <circle class="pt" style="--w:0.386" cx="208.9" cy="241.2" r="3.4"/>
+          <circle class="pt" style="--w:0.387" cx="357.8" cy="132.9" r="3.4"/>
+          <circle class="pt" style="--w:0.387" cx="291.3" cy="306.0" r="3.4"/>
+          <circle class="pt" style="--w:0.390" cx="203.7" cy="219.2" r="3.4"/>
+          <circle class="pt" style="--w:0.391" cx="335.0" cy="119.7" r="3.4"/>
+          <circle class="pt" style="--w:0.391" cx="380.2" cy="155.7" r="3.4"/>
+          <circle class="pt" style="--w:0.393" cx="252.1" cy="294.4" r="3.4"/>
+          <circle class="pt" style="--w:0.393" cx="358.8" cy="287.3" r="3.4"/>
+          <circle class="pt" style="--w:0.394" cx="344.8" cy="296.2" r="3.4"/>
+          <circle class="pt" style="--w:0.395" cx="366.0" cy="281.6" r="3.4"/>
+          <circle class="pt" style="--w:0.396" cx="329.6" cy="302.9" r="3.4"/>
+          <circle class="pt" style="--w:0.397" cx="365.2" cy="137.4" r="3.4"/>
+          <circle class="pt" style="--w:0.398" cx="268.1" cy="117.6" r="3.4"/>
+          <circle class="pt" style="--w:0.403" cx="260.1" cy="299.8" r="3.4"/>
+          <circle class="pt" style="--w:0.405" cx="394.4" cy="238.0" r="3.4"/>
+          <circle class="pt" style="--w:0.405" cx="203.4" cy="229.1" r="3.4"/>
+          <circle class="pt" style="--w:0.411" cx="316.2" cy="307.9" r="3.4"/>
+          <circle class="pt" style="--w:0.412" cx="273.2" cy="305.7" r="3.4"/>
+          <circle class="pt" style="--w:0.415" cx="399.4" cy="218.3" r="3.4"/>
+          <circle class="pt" style="--w:0.417" cx="374.9" cy="276.1" r="3.4"/>
+          <circle class="pt" style="--w:0.418" cx="398.6" cy="227.4" r="3.4"/>
+          <circle class="pt" style="--w:0.424" cx="281.0" cy="309.0" r="3.4"/>
+          <circle class="pt" style="--w:0.424" cx="303.9" cy="109.3" r="3.4"/>
+          <circle class="pt" style="--w:0.424" cx="388.5" cy="161.7" r="3.4"/>
+          <circle class="pt" style="--w:0.425" cx="292.9" cy="109.3" r="3.4"/>
+          <circle class="pt" style="--w:0.430" cx="381.2" cy="270.9" r="3.4"/>
+          <circle class="pt" style="--w:0.431" cx="224.9" cy="278.5" r="3.4"/>
+          <circle class="pt" style="--w:0.434" cx="215.8" cy="267.6" r="3.4"/>
+          <circle class="pt" style="--w:0.434" cx="327.2" cy="111.6" r="3.4"/>
+          <circle class="pt" style="--w:0.434" cx="242.7" cy="125.6" r="3.4"/>
+          <circle class="pt" style="--w:0.436" cx="386.4" cy="264.7" r="3.4"/>
+          <circle class="pt" style="--w:0.442" cx="279.2" cy="109.1" r="3.4"/>
+          <circle class="pt" style="--w:0.447" cx="303.0" cy="313.5" r="3.4"/>
+          <circle class="pt" style="--w:0.450" cx="403.7" cy="202.9" r="3.4"/>
+          <circle class="pt" style="--w:0.450" cx="222.3" cy="141.0" r="3.4"/>
+          <circle class="pt" style="--w:0.453" cx="263.0" cy="307.5" r="3.4"/>
+          <circle class="pt" style="--w:0.458" cx="245.0" cy="299.3" r="3.4"/>
+          <circle class="pt" style="--w:0.461" cx="364.6" cy="293.1" r="3.4"/>
+          <circle class="pt" style="--w:0.469" cx="333.3" cy="310.9" r="3.4"/>
+          <circle class="pt" style="--w:0.474" cx="397.7" cy="253.0" r="3.4"/>
+          <circle class="pt" style="--w:0.474" cx="207.9" cy="156.0" r="3.4"/>
+          <circle class="pt" style="--w:0.474" cx="230.5" cy="291.1" r="3.4"/>
+          <circle class="pt" style="--w:0.475" cx="403.3" cy="237.8" r="3.4"/>
+          <circle class="pt" style="--w:0.476" cx="311.6" cy="103.6" r="3.4"/>
+          <circle class="pt" style="--w:0.478" cx="193.6" cy="196.3" r="3.4"/>
+          <circle class="pt" style="--w:0.478" cx="192.7" cy="211.9" r="3.4"/>
+          <circle class="pt" style="--w:0.480" cx="404.6" cy="185.1" r="3.4"/>
+          <circle class="pt" style="--w:0.480" cx="360.0" cy="120.8" r="3.4"/>
+          <circle class="pt" style="--w:0.480" cx="198.4" cy="174.7" r="3.4"/>
+          <circle class="pt" style="--w:0.482" cx="369.1" cy="127.3" r="3.4"/>
+          <circle class="pt" style="--w:0.483" cx="293.0" cy="317.7" r="3.4"/>
+          <circle class="pt" style="--w:0.485" cx="202.4" cy="163.6" r="3.4"/>
+          <circle class="pt" style="--w:0.492" cx="271.7" cy="104.7" r="3.4"/>
+          <circle class="pt" style="--w:0.493" cx="345.4" cy="110.8" r="3.4"/>
+          <circle class="pt" style="--w:0.493" cx="193.0" cy="231.6" r="3.4"/>
+          <circle class="pt" style="--w:0.495" cx="262.3" cy="107.4" r="3.4"/>
+          <circle class="pt" style="--w:0.497" cx="216.3" cy="280.7" r="3.4"/>
+          <circle class="pt" style="--w:0.499" cx="210.2" cy="146.8" r="3.4"/>
+          <circle class="pt" style="--w:0.502" cx="389.2" cy="145.3" r="3.4"/>
+          <circle class="pt" style="--w:0.504" cx="402.7" cy="169.6" r="3.4"/>
+          <circle class="pt" style="--w:0.507" cx="319.4" cy="101.0" r="3.4"/>
+          <circle class="pt" style="--w:0.512" cx="341.1" cy="313.5" r="3.4"/>
+          <circle class="pt" style="--w:0.513" cx="302.9" cy="321.5" r="3.4"/>
+          <circle class="pt" style="--w:0.515" cx="301.2" cy="98.3" r="3.4"/>
+          <circle class="pt" style="--w:0.518" cx="288.8" cy="98.5" r="3.4"/>
+          <circle class="pt" style="--w:0.520" cx="209.0" cy="275.8" r="3.4"/>
+          <circle class="pt" style="--w:0.521" cx="325.8" cy="319.5" r="3.4"/>
+          <circle class="pt" style="--w:0.524" cx="246.3" cy="309.2" r="3.4"/>
+          <circle class="pt" style="--w:0.527" cx="189.0" cy="188.3" r="3.4"/>
+          <circle class="pt" style="--w:0.527" cx="286.0" cy="322.3" r="3.4"/>
+          <circle class="pt" style="--w:0.527" cx="412.1" cy="226.2" r="3.4"/>
+          <circle class="pt" style="--w:0.528" cx="357.6" cy="307.6" r="3.4"/>
+          <circle class="pt" style="--w:0.530" cx="219.7" cy="129.7" r="3.4"/>
+          <circle class="pt" style="--w:0.532" cx="329.1" cy="100.0" r="3.4"/>
+          <circle class="pt" style="--w:0.534" cx="380.1" cy="291.1" r="3.4"/>
+          <circle class="pt" style="--w:0.536" cx="398.3" cy="151.9" r="3.4"/>
+          <circle class="pt" style="--w:0.538" cx="350.3" cy="312.9" r="3.4"/>
+          <circle class="pt" style="--w:0.541" cx="261.2" cy="318.2" r="3.4"/>
+          <circle class="pt" style="--w:0.544" cx="411.3" cy="180.3" r="3.4"/>
+          <circle class="pt" style="--w:0.545" cx="406.1" cy="255.2" r="3.4"/>
+          <circle class="pt" style="--w:0.545" cx="402.4" cy="263.2" r="3.4"/>
+          <circle class="pt" style="--w:0.545" cx="221.6" cy="294.6" r="3.4"/>
+          <circle class="pt" style="--w:0.550" cx="185.1" cy="224.9" r="3.4"/>
+          <circle class="pt" style="--w:0.555" cx="241.8" cy="109.0" r="3.4"/>
+          <circle class="pt" style="--w:0.557" cx="309.2" cy="326.4" r="3.4"/>
+          <circle class="pt" style="--w:0.557" cx="233.7" cy="113.9" r="3.4"/>
+          <circle class="pt" style="--w:0.558" cx="196.9" cy="265.3" r="3.4"/>
+          <circle class="pt" style="--w:0.559" cx="389.6" cy="134.6" r="3.4"/>
+          <circle class="pt" style="--w:0.561" cx="202.1" cy="145.5" r="3.4"/>
+          <circle class="pt" style="--w:0.561" cx="368.2" cy="114.6" r="3.4"/>
+          <circle class="pt" style="--w:0.563" cx="256.3" cy="100.9" r="3.4"/>
+          <circle class="pt" style="--w:0.563" cx="417.3" cy="202.8" r="3.4"/>
+          <circle class="pt" style="--w:0.563" cx="269.2" cy="96.6" r="3.4"/>
+          <circle class="pt" style="--w:0.565" cx="190.5" cy="166.7" r="3.4"/>
+          <circle class="pt" style="--w:0.567" cx="210.8" cy="287.1" r="3.4"/>
+          <circle class="pt" style="--w:0.571" cx="225.5" cy="117.9" r="3.4"/>
+          <circle class="pt" style="--w:0.572" cx="231.2" cy="306.6" r="3.4"/>
+          <circle class="pt" style="--w:0.576" cx="193.2" cy="157.4" r="3.4"/>
+          <circle class="pt" style="--w:0.578" cx="317.9" cy="327.9" r="3.4"/>
+          <circle class="pt" style="--w:0.579" cx="181.1" cy="197.9" r="3.4"/>
+          <circle class="pt" style="--w:0.581" cx="415.7" cy="240.9" r="3.4"/>
+          <circle class="pt" style="--w:0.586" cx="276.4" cy="327.9" r="3.4"/>
+          <circle class="pt" style="--w:0.587" cx="204.2" cy="137.1" r="3.4"/>
+          <circle class="pt" style="--w:0.597" cx="383.8" cy="121.9" r="3.4"/>
+          <circle class="pt" style="--w:0.598" cx="251.0" cy="321.4" r="3.4"/>
+          <circle class="pt" style="--w:0.598" cx="183.8" cy="173.7" r="3.4"/>
+          <circle class="pt" style="--w:0.600" cx="404.1" cy="273.5" r="3.4"/>
+          <circle class="pt" style="--w:0.601" cx="350.5" cy="98.8" r="3.4"/>
+          <circle class="pt" style="--w:0.604" cx="186.8" cy="256.5" r="3.4"/>
+          <circle class="pt" style="--w:0.605" cx="196.3" cy="275.3" r="3.4"/>
+          <circle class="pt" style="--w:0.606" cx="335.0" cy="327.6" r="3.4"/>
+          <circle class="pt" style="--w:0.610" cx="179.7" cy="236.4" r="3.4"/>
+          <circle class="pt" style="--w:0.610" cx="384.6" cy="299.5" r="3.4"/>
+          <circle class="pt" style="--w:0.614" cx="278.6" cy="88.2" r="3.4"/>
+          <circle class="pt" style="--w:0.615" cx="397.7" cy="133.9" r="3.4"/>
+          <circle class="pt" style="--w:0.617" cx="221.2" cy="305.6" r="3.4"/>
+          <circle class="pt" style="--w:0.620" cx="316.7" cy="86.8" r="3.4"/>
+          <circle class="pt" style="--w:0.625" cx="357.5" cy="320.9" r="3.4"/>
+          <circle class="pt" style="--w:0.627" cx="192.9" cy="145.2" r="3.4"/>
+          <circle class="pt" style="--w:0.627" cx="411.0" cy="152.0" r="3.4"/>
+          <circle class="pt" style="--w:0.628" cx="371.9" cy="107.4" r="3.4"/>
+          <circle class="pt" style="--w:0.629" cx="175.3" cy="222.8" r="3.4"/>
+          <circle class="pt" style="--w:0.631" cx="306.3" cy="84.4" r="3.4"/>
+          <circle class="pt" style="--w:0.634" cx="241.0" cy="98.7" r="3.4"/>
+          <circle class="pt" style="--w:0.634" cx="394.3" cy="293.6" r="3.4"/>
+          <circle class="pt" style="--w:0.634" cx="175.5" cy="190.9" r="3.4"/>
+          <circle class="pt" style="--w:0.635" cx="341.5" cy="90.9" r="3.4"/>
+          <circle class="pt" style="--w:0.636" cx="305.0" cy="336.2" r="3.4"/>
+          <circle class="pt" style="--w:0.637" cx="262.4" cy="330.7" r="3.4"/>
+          <circle class="pt" style="--w:0.640" cx="425.4" cy="228.1" r="3.4"/>
+          <circle class="pt" style="--w:0.640" cx="198.7" cy="286.2" r="3.4"/>
+          <circle class="pt" style="--w:0.640" cx="425.5" cy="192.0" r="3.4"/>
+          <circle class="pt" style="--w:0.640" cx="230.0" cy="104.3" r="3.4"/>
+          <circle class="pt" style="--w:0.640" cx="202.7" cy="128.6" r="3.4"/>
+          <circle class="pt" style="--w:0.641" cx="331.3" cy="87.1" r="3.4"/>
+          <circle class="pt" style="--w:0.641" cx="178.8" cy="247.3" r="3.4"/>
+          <circle class="pt" style="--w:0.641" cx="423.8" cy="182.1" r="3.4"/>
+          <circle class="pt" style="--w:0.643" cx="378.2" cy="310.2" r="3.4"/>
+          <circle class="pt" style="--w:0.644" cx="424.4" cy="236.7" r="3.4"/>
+          <circle class="pt" style="--w:0.644" cx="419.6" cy="166.5" r="3.4"/>
+          <circle class="pt" style="--w:0.647" cx="392.9" cy="122.5" r="3.4"/>
+          <circle class="pt" style="--w:0.649" cx="427.8" cy="206.5" r="3.4"/>
+          <circle class="pt" style="--w:0.650" cx="219.8" cy="110.2" r="3.4"/>
+          <circle class="tip" style="--h:0" cx="238.0" cy="262.9" r="4.2"/>
+          <circle class="tip" style="--h:1" cx="259.4" cy="232.1" r="4.2"/>
+          <circle class="tip" style="--h:2" cx="287.3" cy="226.3" r="4.2"/>
+          <circle class="tip" style="--h:3" cx="304.1" cy="225.8" r="4.2"/>
+          <circle class="entry" cx="198.7" cy="286.2" r="5"/>
+          <text class="lbl entry-lbl halo" x="190.7" y="316.2" text-anchor="middle">entry</text>
+          <circle class="sm-pulse" cx="427.7" cy="110.3" r="11"/>
+          <circle class="sm-ring" cx="427.7" cy="110.3" r="12"/>
+          <circle class="sm" cx="427.7" cy="110.3" r="7"/>
+          <text class="lbl held-lbl t-muted halo" x="427.7" y="90.3" text-anchor="middle">?</text>
+          <text class="lbl ok-lbl lbl-ok halo" x="427.7" y="90.3" text-anchor="middle">✓</text>
+          <circle class="sm-pulse" cx="469.6" cy="221.9" r="11"/>
+          <circle class="sm-ring" cx="469.6" cy="221.9" r="12"/>
+          <circle class="sm" cx="469.6" cy="221.9" r="7"/>
+          <text class="lbl held-lbl t-muted halo" x="469.6" y="201.9" text-anchor="middle">?</text>
+          <text class="lbl ok-lbl lbl-ok halo" x="469.6" y="201.9" text-anchor="middle">✓</text>
+          <circle class="sm-pulse" cx="413.2" cy="331.4" r="11"/>
+          <circle class="sm-ring" cx="413.2" cy="331.4" r="12"/>
+          <circle class="sm" cx="413.2" cy="331.4" r="7"/>
+          <text class="lbl held-lbl t-muted halo" x="413.2" y="311.4" text-anchor="middle">?</text>
+          <text class="lbl ok-lbl lbl-ok halo" x="413.2" y="311.4" text-anchor="middle">✓</text>
+          <circle class="q-ring" cx="300" cy="210" r="9"/><circle class="q-dot" cx="300" cy="210" r="3"/>
+          <text class="q-lbl halo" x="316" y="196">query</text>
+          <text class="lbl ef-lbl halo" x="300" y="148.1" text-anchor="middle">ef_search 40</text>
+          <text class="lbl pol-lbl lbl-fail halo" x="300" y="374.0" text-anchor="middle">✗ not this tenant</text>
+          <text class="lbl it-lbl halo" x="300" y="58" text-anchor="middle">iterative scan</text>
+          <text class="lbl it-lbl halo" x="300" y="84" text-anchor="middle">keeps going</text>
+          </svg></div>
               <dl class="ro" aria-hidden="true"><div><dt>From the index walk</dt><dd><span class="v s1">–</span><span class="v s2 s3 s4">up to 40 candidates</span><span class="v s5 s6">more, until 3 pass the policy</span></dd></div><div><dt>Removed by the tenant policy</dt><dd><span class="v s1 s2">–</span><span class="v s3 s4"><span class="is-fail">all of them ✗</span></span><span class="v s5 s6"><span class="is-fail">every big-tenant chunk it reaches ✗</span></span></dd></div><div><dt>Returned to the small tenant</dt><dd><span class="v s1 s2 s3">–</span><span class="v s4">0 of 3</span><span class="v s5 s6"><span class="is-ok">3 of 3 ✓</span></span></dd></div><div class="budget"><dt>Scan budget</dt><dd>303 rows here, against about 20,000 tuples by default<span class="meter"><span></span></span></dd></div></dl>
             </div></div>
-            <ol class="step-list" id="fig-walk-steps"><li class="is-current"><span class="step-name">One table, one index.</span> The big tenant has 300 chunks and the small tenant has 3, all in one table under one HNSW index. The small tenant asks for its 3 nearest chunks, and every one of the big tenant's chunks is nearer to the query than the small tenant's are.</li><li><span class="step-name">The walk fills its candidate list.</span> HNSW starts at an entry point and follows links toward the query, keeping up to <code>hnsw.ef_search</code> of the nearest chunks it finds, 40 by default. The index knows nothing about tenants, so every candidate is the big tenant's.</li><li><span class="step-name">The policy runs after the walk.</span> Postgres applies the tenant policy to those candidates, as a filter on the index scan, and removes every one of them.</li><li><span class="step-name">The small tenant gets nothing.</span> With the HNSW plan forced, a hashing fake embedder and 300 chunks against 3, Aegis's test got an empty list, and the full-text half matched nothing either. The SQL version in Do it yourself, with hand-placed vectors, returned 0 of 3. With no plan forced, Postgres read that small table in full and returned all 3.</li><li><span class="step-name">Iterative scans keep walking.</span> With <code>hnsw.iterative_scan = relaxed_order</code>, pgvector scans more of the index until the query's <code>LIMIT</code> is met, and all 3 come back. Aegis's run also raises <code>ef_search</code> to 100. In the SQL version, <code>ef_search</code> stayed at 40, and iterative scans alone returned 3.</li><li><span class="step-name">The scan has a budget.</span> Iterative scans stop at about <code>hnsw.max_scan_tuples</code>, 20,000 tuples by default. These tables hold 303 rows, so neither test comes near it.</li></ol>
-            <div class="step-controls">
-              <button class="btn btn--plain" type="button" data-dir="-1">Back</button>
+              </div>
+              <div class="step-controls step-controls2">
+              <button class="btn btn--plain" type="button" data-dir="-1" aria-disabled="true">Back</button>
               <span class="step-count" aria-hidden="true">1 of 6</span>
               <button class="btn btn--plain" type="button" data-dir="1">Next</button>
             </div>
+            </div>
+            <ol class="scrolly__steps" id="fig-walk-steps">
+              <li class="is-current"><span class="step-n">Step 1 of 6</span><span class="step-name">One table, one index.</span> The big tenant has 300 chunks and the small tenant has 3, all in one table under one HNSW index. The small tenant asks for its 3 nearest chunks, and every one of the big tenant's chunks is nearer to the query than the small tenant's are.</li>
+              <li><span class="step-n">Step 2 of 6</span><span class="step-name">The walk fills its candidate list.</span> HNSW starts at an entry point and follows links toward the query, keeping up to <code>hnsw.ef_search</code> of the nearest chunks it finds, 40 by default. The index knows nothing about tenants, so every candidate is the big tenant's.</li>
+              <li><span class="step-n">Step 3 of 6</span><span class="step-name">The policy runs after the walk.</span> Postgres applies the tenant policy to those candidates, as a filter on the index scan, and removes every one of them.</li>
+              <li><span class="step-n">Step 4 of 6</span><span class="step-name">The small tenant gets nothing.</span> With the HNSW plan forced, a hashing fake embedder and 300 chunks against 3, Aegis's test got an empty list, and the full-text half matched nothing either. The SQL version in Do it yourself, with hand-placed vectors, returned 0 of 3. With no plan forced, Postgres read that small table in full and returned all 3.</li>
+              <li><span class="step-n">Step 5 of 6</span><span class="step-name">Iterative scans keep walking.</span> With <code>hnsw.iterative_scan = relaxed_order</code>, pgvector scans more of the index until the query's <code>LIMIT</code> is met, and all 3 come back. Aegis's run also raises <code>ef_search</code> to 100. In the SQL version, <code>ef_search</code> stayed at 40, and iterative scans alone returned 3.</li>
+              <li><span class="step-n">Step 6 of 6</span><span class="step-name">The scan has a budget.</span> Iterative scans stop at about <code>hnsw.max_scan_tuples</code>, 20,000 tuples by default. These tables hold 303 rows, so neither test comes near it.</li>
+            </ol>
             <figcaption id="fig-walk-cap">
               Schematic: the dots are placed for clarity, not computed from embeddings. The counts (300
               and 3), the settings (<code>ef_search</code> 40 by default and 100 in Aegis's run with
@@ -912,7 +949,7 @@ CREATE POLICY tenant_isolation_document_chunks ON document_chunks
               });
             })();
           </script>
-
+          
           <p>
             Aegis's integration test builds that case.&nbsp;<a class="cite" href="#src-8" aria-describedby="src-8-link"><span class="vh">Source </span>8</a> A big tenant has 300 chunks, and a small
             one has 3 that sit farther from the query than all 300. A hashing fake embedder stands in
@@ -929,18 +966,15 @@ CREATE POLICY tenant_isolation_document_chunks ON document_chunks
             relaxed_order</code> and <code>hnsw.ef_search = 100</code>. The SQL further down changes one
             at a time.
           </p>
-        </div>
-        <aside class="sources" aria-label="Sources 7 and 8">
+          <aside class="sources sources2" aria-label="Sources 7 and 8">
           <ol>
             <li id="src-7"><span class="sources__n" aria-hidden="true">7</span><span><span class="sources__kind">README (pgvector 0.8.7)</span><a class="link" id="src-7-link" href="https://github.com/pgvector/pgvector/blob/v0.8.7/README.md#iterative-index-scans" target="_blank" rel="noopener">pgvector README: iterative index scans<span class="vh"> (opens in a new tab)</span></a></span></li>
             <li id="src-8"><span class="sources__n" aria-hidden="true">8</span><span><span class="sources__kind">Test (GitHub)</span><a class="link" id="src-8-link" href="https://github.com/saademad200/aegis-fde/blob/52455d361a27d445b27ef85419369b3bdc049028/tests/integration/test_postgres_pool_and_retriever.py" target="_blank" rel="noopener">tests/integration/test_postgres_pool_and_retriever.py<span class="vh"> (opens in a new tab)</span></a></span></li>
           </ol>
         </aside>
-      </section>
+        </section>
 
-      <!-- ============================== 5. ITERATIVE SCANS ============================== -->
-      <section class="post-sec container with-margin" aria-labelledby="iterative-scans">
-        <div class="post-body">
+        <section aria-labelledby="iterative-scans">
           <h2 id="iterative-scans">Turn iterative scans on, in the tenant's transaction</h2>
           <p>
             On pgvector 0.8.x, turn iterative scans on in the same transaction that sets the tenant.
@@ -953,7 +987,7 @@ CREATE POLICY tenant_isolation_document_chunks ON document_chunks
           </p>
           <p>Aegis's retriever makes both settings transaction-local, like the tenant:&nbsp;<a class="cite" href="#src-3" aria-describedby="src-3-link"><span class="vh">Source </span>3</a></p>
           <pre tabindex="0" aria-label="Aegis's retriever turns iterative scans on for one transaction"><code>SELECT set_config('hnsw.iterative_scan', 'relaxed_order', true),
-       set_config('hnsw.ef_search', '100', true);</code></pre>
+                 set_config('hnsw.ef_search', '100', true);</code></pre>
           <p>
             It then takes 40 candidates in a <code>MATERIALIZED</code> CTE, re-ranks them by distance,
             and fuses them with full-text results by reciprocal rank fusion (k = 60).
@@ -964,18 +998,15 @@ CREATE POLICY tenant_isolation_document_chunks ON document_chunks
             filter, and show how to turn the default off for a database.&nbsp;<a class="cite" href="#src-10" aria-describedby="src-10-link"><span class="vh">Source </span>10</a> Aegis was tested on
             0.8.1, with the setting made explicitly. I haven't run its tests, or the SQL below, on 1.0.
           </p>
-        </div>
-        <aside class="sources" aria-label="Sources 9 and 10">
+          <aside class="sources sources2" aria-label="Sources 9 and 10">
           <ol>
             <li id="src-9"><span class="sources__n" aria-hidden="true">9</span><span><span class="sources__kind">Changelog (pgvector 1.0.0)</span><a class="link" id="src-9-link" href="https://github.com/pgvector/pgvector/blob/v1.0.0/CHANGELOG.md" target="_blank" rel="noopener">pgvector CHANGELOG<span class="vh"> (opens in a new tab)</span></a></span></li>
             <li id="src-10"><span class="sources__n" aria-hidden="true">10</span><span><span class="sources__kind">README (pgvector 1.0.0)</span><a class="link" id="src-10-link" href="https://github.com/pgvector/pgvector/blob/v1.0.0/README.md#upgrade-notes" target="_blank" rel="noopener">pgvector README: upgrade notes<span class="vh"> (opens in a new tab)</span></a></span></li>
           </ol>
         </aside>
-      </section>
+        </section>
 
-      <!-- ============================== 6. SMALL TABLES ============================== -->
-      <section class="post-sec container with-margin" aria-labelledby="small-tables">
-        <div class="post-body">
+        <section aria-labelledby="small-tables">
           <h2 id="small-tables">Small tables don't show it</h2>
           <p>
             On a small table, Postgres may not use the HNSW index at all, so the empty result may never
@@ -990,37 +1021,34 @@ CREATE POLICY tenant_isolation_document_chunks ON document_chunks
             plan forced (<code>SET enable_seqscan = off; SET enable_sort = off;</code>), and run
             <code>EXPLAIN</code> on a copy of your production data.
           </p>
-        </div>
-        <aside class="sources" aria-label="Source 11">
+          <aside class="sources sources2" aria-label="Source 11">
           <ol>
             <li id="src-11"><span class="sources__n" aria-hidden="true">11</span><span><span class="sources__kind">Design notes (GitHub)</span><a class="link" id="src-11-link" href="https://github.com/saademad200/aegis-fde/blob/52455d361a27d445b27ef85419369b3bdc049028/docs/SYSTEM_DESIGN.md" target="_blank" rel="noopener">docs/SYSTEM_DESIGN.md: the planner note<span class="vh"> (opens in a new tab)</span></a></span></li>
           </ol>
         </aside>
-      </section>
+        </section>
 
-      <!-- ============================== 7. DIY ============================== -->
-      <section class="post-sec container with-margin" aria-labelledby="diy">
-        <div class="post-body">
+        <section aria-labelledby="diy">
           <h2 id="diy">Do it yourself</h2>
           <p>
             Five queries check your own setup, and a 70-line script reproduces the empty
             result without Aegis. Run the checks as the role your application connects as:
           </p>
           <pre tabindex="0" aria-label="Four checks to run as your application's role"><code>-- 1. The role must not bypass row security: both columns should be false.
-SELECT rolname, rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user;
-
--- 2. Every tenant table should have row security on and forced.
-SELECT relname, relrowsecurity, relforcerowsecurity
-FROM pg_class WHERE relname IN ('documents', 'document_chunks');  -- your tenant tables
-
--- 3. Your pgvector version.
-SELECT extversion FROM pg_extension WHERE extname = 'vector';
-
--- 4. pgvector's settings exist only once its library has loaded in this session,
---    so run any vector expression first.
-SELECT '[1,2]'::vector &lt;=&gt; '[2,1]'::vector AS loads_pgvector;
-SELECT current_setting('hnsw.iterative_scan') AS iterative_scan,
-       current_setting('hnsw.ef_search') AS ef_search;</code></pre>
+          SELECT rolname, rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user;
+          
+          -- 2. Every tenant table should have row security on and forced.
+          SELECT relname, relrowsecurity, relforcerowsecurity
+          FROM pg_class WHERE relname IN ('documents', 'document_chunks');  -- your tenant tables
+          
+          -- 3. Your pgvector version.
+          SELECT extversion FROM pg_extension WHERE extname = 'vector';
+          
+          -- 4. pgvector's settings exist only once its library has loaded in this session,
+          --    so run any vector expression first.
+          SELECT '[1,2]'::vector &lt;=&gt; '[2,1]'::vector AS loads_pgvector;
+          SELECT current_setting('hnsw.iterative_scan') AS iterative_scan,
+                 current_setting('hnsw.ef_search') AS ef_search;</code></pre>
           <p>
             For the fifth, <code>EXPLAIN</code> your retrieval query with a real embedding, inside a
             tenant transaction. If the plan shows <code>Index Scan using</code> your HNSW index with the
@@ -1033,75 +1061,75 @@ SELECT current_setting('hnsw.iterative_scan') AS iterative_scan,
             superuser, in a scratch database with pgvector installed:
           </p>
           <pre tabindex="0" aria-label="The reproduction script"><code>-- A small tenant's vector search under row-level security, on one HNSW index.
--- Run with psql, as a superuser, in a scratch database with pgvector installed.
-CREATE EXTENSION IF NOT EXISTS vector;
-
--- One table for every tenant, one HNSW index over all of it.
-CREATE TABLE chunks (
-  id        bigserial PRIMARY KEY,
-  tenant_id uuid NOT NULL,
-  embedding vector(3) NOT NULL
-);
-CREATE INDEX ON chunks USING hnsw (embedding vector_cosine_ops);
-ALTER TABLE chunks ENABLE ROW LEVEL SECURITY;
-ALTER TABLE chunks FORCE ROW LEVEL SECURITY;
-CREATE POLICY tenant_isolation ON chunks
-  USING      (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)
-  WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
-DO $$ BEGIN CREATE ROLE app NOLOGIN NOSUPERUSER NOBYPASSRLS;
-EXCEPTION WHEN duplicate_object THEN NULL; END $$;
-GRANT SELECT ON chunks TO app;
-
--- The big tenant: 300 chunks close to the query, [1,0,0].
-INSERT INTO chunks (tenant_id, embedding)
-SELECT 'aaaaaaaa-0000-0000-0000-000000000000',
-       format('[1,%s,%s]', 0.05 + (n % 20) * 0.01, (n / 20) * 0.013)::vector
-FROM generate_series(0, 299) AS n;
--- The small tenant: 3 chunks, each farther from the query than all 300.
-INSERT INTO chunks (tenant_id, embedding) VALUES
-  ('bbbbbbbb-0000-0000-0000-000000000000', '[1,0.6,0.1]'),
-  ('bbbbbbbb-0000-0000-0000-000000000000', '[1,0.7,0.2]'),
-  ('bbbbbbbb-0000-0000-0000-000000000000', '[1,0.8,0.1]');
-ANALYZE chunks;
-
--- From here on, act as the application, for the small tenant.
-SET ROLE app;
--- Force the plan a large table gets: walk the HNSW index, then apply the policy.
-SET enable_seqscan = off;
-SET enable_sort = off;
-
-BEGIN;
-SELECT set_config('app.tenant_id', 'bbbbbbbb-0000-0000-0000-000000000000', true);
-SELECT count(*) AS visible_rows FROM chunks;
-EXPLAIN (COSTS OFF)
-  SELECT id FROM chunks ORDER BY embedding &lt;=&gt; '[1,0,0]' LIMIT 3;
-
--- 1. pgvector's defaults: iterative scans off, ef_search 40.
-SELECT count(*) AS defaults FROM
-  (SELECT id FROM chunks ORDER BY embedding &lt;=&gt; '[1,0,0]' LIMIT 3) t;
-
--- 2. Iterative scans on, ef_search still 40.
-SET LOCAL hnsw.iterative_scan = relaxed_order;
-SELECT count(*) AS iterative_scan_on FROM
-  (SELECT id FROM chunks ORDER BY embedding &lt;=&gt; '[1,0,0]' LIMIT 3) t;
-
--- 3. Iterative scans off again, ef_search raised to 100.
-SET LOCAL hnsw.iterative_scan = off;
-SET LOCAL hnsw.ef_search = 100;
-SELECT count(*) AS ef_search_100 FROM
-  (SELECT id FROM chunks ORDER BY embedding &lt;=&gt; '[1,0,0]' LIMIT 3) t;
-COMMIT;
-
--- 4. No forced plan: let Postgres choose.
-RESET enable_seqscan;
-RESET enable_sort;
-BEGIN;
-SELECT set_config('app.tenant_id', 'bbbbbbbb-0000-0000-0000-000000000000', true);
-EXPLAIN (COSTS OFF)
-  SELECT id FROM chunks ORDER BY embedding &lt;=&gt; '[1,0,0]' LIMIT 3;
-SELECT count(*) AS planner_chooses FROM
-  (SELECT id FROM chunks ORDER BY embedding &lt;=&gt; '[1,0,0]' LIMIT 3) t;
-COMMIT;</code></pre>
+          -- Run with psql, as a superuser, in a scratch database with pgvector installed.
+          CREATE EXTENSION IF NOT EXISTS vector;
+          
+          -- One table for every tenant, one HNSW index over all of it.
+          CREATE TABLE chunks (
+            id        bigserial PRIMARY KEY,
+            tenant_id uuid NOT NULL,
+            embedding vector(3) NOT NULL
+          );
+          CREATE INDEX ON chunks USING hnsw (embedding vector_cosine_ops);
+          ALTER TABLE chunks ENABLE ROW LEVEL SECURITY;
+          ALTER TABLE chunks FORCE ROW LEVEL SECURITY;
+          CREATE POLICY tenant_isolation ON chunks
+            USING      (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)
+            WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
+          DO $$ BEGIN CREATE ROLE app NOLOGIN NOSUPERUSER NOBYPASSRLS;
+          EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+          GRANT SELECT ON chunks TO app;
+          
+          -- The big tenant: 300 chunks close to the query, [1,0,0].
+          INSERT INTO chunks (tenant_id, embedding)
+          SELECT 'aaaaaaaa-0000-0000-0000-000000000000',
+                 format('[1,%s,%s]', 0.05 + (n % 20) * 0.01, (n / 20) * 0.013)::vector
+          FROM generate_series(0, 299) AS n;
+          -- The small tenant: 3 chunks, each farther from the query than all 300.
+          INSERT INTO chunks (tenant_id, embedding) VALUES
+            ('bbbbbbbb-0000-0000-0000-000000000000', '[1,0.6,0.1]'),
+            ('bbbbbbbb-0000-0000-0000-000000000000', '[1,0.7,0.2]'),
+            ('bbbbbbbb-0000-0000-0000-000000000000', '[1,0.8,0.1]');
+          ANALYZE chunks;
+          
+          -- From here on, act as the application, for the small tenant.
+          SET ROLE app;
+          -- Force the plan a large table gets: walk the HNSW index, then apply the policy.
+          SET enable_seqscan = off;
+          SET enable_sort = off;
+          
+          BEGIN;
+          SELECT set_config('app.tenant_id', 'bbbbbbbb-0000-0000-0000-000000000000', true);
+          SELECT count(*) AS visible_rows FROM chunks;
+          EXPLAIN (COSTS OFF)
+            SELECT id FROM chunks ORDER BY embedding &lt;=&gt; '[1,0,0]' LIMIT 3;
+          
+          -- 1. pgvector's defaults: iterative scans off, ef_search 40.
+          SELECT count(*) AS defaults FROM
+            (SELECT id FROM chunks ORDER BY embedding &lt;=&gt; '[1,0,0]' LIMIT 3) t;
+          
+          -- 2. Iterative scans on, ef_search still 40.
+          SET LOCAL hnsw.iterative_scan = relaxed_order;
+          SELECT count(*) AS iterative_scan_on FROM
+            (SELECT id FROM chunks ORDER BY embedding &lt;=&gt; '[1,0,0]' LIMIT 3) t;
+          
+          -- 3. Iterative scans off again, ef_search raised to 100.
+          SET LOCAL hnsw.iterative_scan = off;
+          SET LOCAL hnsw.ef_search = 100;
+          SELECT count(*) AS ef_search_100 FROM
+            (SELECT id FROM chunks ORDER BY embedding &lt;=&gt; '[1,0,0]' LIMIT 3) t;
+          COMMIT;
+          
+          -- 4. No forced plan: let Postgres choose.
+          RESET enable_seqscan;
+          RESET enable_sort;
+          BEGIN;
+          SELECT set_config('app.tenant_id', 'bbbbbbbb-0000-0000-0000-000000000000', true);
+          EXPLAIN (COSTS OFF)
+            SELECT id FROM chunks ORDER BY embedding &lt;=&gt; '[1,0,0]' LIMIT 3;
+          SELECT count(*) AS planner_chooses FROM
+            (SELECT id FROM chunks ORDER BY embedding &lt;=&gt; '[1,0,0]' LIMIT 3) t;
+          COMMIT;</code></pre>
           <p>
             I ran it on 21 December 2026 on pgvector 0.8.1 and Postgres 17.8, in five fresh databases,
             and all five printed the same counts. The small tenant can see its 3 rows. With the HNSW
@@ -1111,12 +1139,10 @@ COMMIT;</code></pre>
             other data. Left to choose its own plan, Postgres read every row of this small table,
             sorted, and returned all 3. I haven't run it on pgvector 1.0.
           </p>
-        </div>
-      </section>
+          
+        </section>
 
-      <!-- ============================== 8. AEGIS ============================== -->
-      <section class="post-sec container with-margin" aria-labelledby="aegis">
-        <div class="post-body">
+        <section aria-labelledby="aegis">
           <h2 id="aegis">The kit these tests come from</h2>
           <p>
             Aegis-FDE, which I maintain, is where the tests and the policy above come from. It's a
@@ -1133,17 +1159,14 @@ COMMIT;</code></pre>
             documents, sign-in and hosting, I take on that work.
           </p>
           <p><a class="btn btn--primary" href="../../work-with-me/">Work with me</a></p>
-        </div>
-        <aside class="sources" aria-label="Source 12">
+          <aside class="sources sources2" aria-label="Source 12">
           <ol>
             <li id="src-12"><span class="sources__n" aria-hidden="true">12</span><span><span class="sources__kind">README (GitHub)</span><a class="link" id="src-12-link" href="https://github.com/saademad200/aegis-fde/blob/52455d361a27d445b27ef85419369b3bdc049028/README.md" target="_blank" rel="noopener">Aegis-FDE README<span class="vh"> (opens in a new tab)</span></a></span></li>
           </ol>
         </aside>
-      </section>
+        </section>
 
-      <!-- ============================== 9. OPEN QUESTION ============================== -->
-      <section class="post-sec container with-margin" aria-labelledby="open-question">
-        <div class="post-body">
+        <section aria-labelledby="open-question">
           <h2 id="open-question">The open question</h2>
           <p>
             Iterative scans don't scan forever. pgvector stops them at
@@ -1152,8 +1175,11 @@ COMMIT;</code></pre>
             up short of a small tenant's rows? Aegis's test and the SQL above use 300 rows, far below
             that, so neither answers it.
           </p>
+          
+        </section>
+
         </div>
-      </section>
+      </div>
 
       <footer class="post-foot container">
         <div class="post-foot__inner">

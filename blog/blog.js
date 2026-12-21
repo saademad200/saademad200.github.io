@@ -244,13 +244,18 @@
   each(document.querySelectorAll("figure.scrolly"), function (fig) {
     var items = fig.querySelectorAll(".scrolly__steps > li"), total = items.length;
     var T = [0].concat((fig.getAttribute("data-steps") || "").split(",").map(Number));
-    if (!total || T.length !== total + 1) return;
-    var tl = new Timeline(fig), cur = 0;
+    if (!total) return;
+    /* With data-steps the figure is a timeline; without, its own CSS and script draw each step
+       from the data-step attribute and the stepchange event. */
+    var tl = T.length === total + 1 ? new Timeline(fig) : null, cur = 0;
     var count = fig.querySelector(".step-count"), back = fig.querySelector('[data-dir="-1"]'), next = fig.querySelector('[data-dir="1"]');
     var live = document.createElement("p");
     live.className = "vh"; live.setAttribute("aria-live", "polite"); fig.appendChild(live);
-    fig.classList.add("tl-on", "is-live");
-    tl.seek(T[1]);
+    /* A figure that draws itself is too tall to pin on a narrow screen: there it shows one
+       step at a time with Back and Next, and does not follow the scroll. */
+    var pinned = !!tl || !window.matchMedia || window.matchMedia("(min-width: 900px)").matches;
+    fig.classList.add("tl-on", pinned ? "is-live" : "is-static");
+    if (tl) tl.seek(T[1]);
     function show(n, said) {
       if (n === cur || n < 1 || n > total) return;
       var prev = cur; cur = n;
@@ -259,13 +264,14 @@
       if (back) back.setAttribute("aria-disabled", n === 1 ? "true" : "false");
       if (next) next.setAttribute("aria-disabled", n === total ? "true" : "false");
       fig.setAttribute("data-step", String(n));
-      if (n === prev + 1 && !reduce.matches) tl.play(T[n - 1], T[n]); else tl.seek(T[n]);
+      if (tl) { if (n === prev + 1 && !reduce.matches) tl.play(T[n - 1], T[n]); else tl.seek(T[n]); }
+      fig.dispatchEvent(new CustomEvent("stepchange", { detail: { step: n, total: total } }));
       if (said) live.textContent = "Step " + n + " of " + total + ". " + items[n - 1].textContent.replace(/\s+/g, " ").trim();
     }
     function go(d) {
       var n = (cur || 1) + d;
       if (n < 1 || n > total) return;
-      if (canWatch) {
+      if (canWatch && pinned) {
         var r = items[n - 1].getBoundingClientRect();
         window.scrollTo({ top: window.pageYOffset + r.top - window.innerHeight * 0.76, behavior: reduce.matches ? "auto" : "smooth" });
       }
@@ -274,7 +280,7 @@
     each([back, next], function (b) {
       if (b) b.addEventListener("click", function () { if (b.getAttribute("aria-disabled") !== "true") go(+b.getAttribute("data-dir")); });
     });
-    if (!canWatch) { show(1); return; }
+    if (!canWatch || !pinned) { show(1); return; }
     /* A step is current while its text is in the band below the pinned figure. */
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
