@@ -300,7 +300,7 @@
           <h1 class="title2 title2--long" id="post-h">Row-level security keeps RAG tenants apart, but on pgvector 0.8.x it can leave a small tenant with nothing</h1>
           <div class="dek2">
             <p>
-              Five settings make that hold. A connection pool leaves an empty string behind, and on pgvector 0.8.x, with the HNSW plan forced, a small tenant&#39;s search came back empty until iterative scans were on.
+              Five settings make that hold. A connection pool leaves an empty string behind, and pgvector 0.8.x has a catch.
             </p>
           </div>
           </div>
@@ -692,8 +692,8 @@
               </ol>
             <ul class="legend" aria-hidden="true">
                 <li><span class="lg-k lg-k--store"></span>one pooled connection, over time</li>
-                <li><span class="lg-k lg-k--follow"></span>the tenant setting, set</li>
-                <li><span class="lg-k lg-k--hold"></span>not set</li>
+                <li><span class="lg-k lg-k--follow"></span>a tenant set</li>
+                <li><span class="lg-k lg-k--hold"></span>no tenant: NULL or &#39;&#39;</li>
               </ul>
             </div>
             <figcaption id="fig-guc-cap">
