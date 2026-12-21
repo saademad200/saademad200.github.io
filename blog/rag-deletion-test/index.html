@@ -164,10 +164,6 @@
               Open WebUI 0.11.3 kept answering with a deleted document&#39;s figure, in 9 of 9 answers,
               and cited the deleted file. Version 0.11.4 fixed it.
             </p>
-            <p>
-              A file list can&#39;t tell you whether an assistant has stopped answering from a document.
-              This check can, and you can run it by hand with a test space and a clock.
-            </p>
           </div>
           </div>
         </div>
@@ -473,16 +469,6 @@
             not; 0.11.4 fixed that.
             </p>
           </div>
-        </section>
-
-        <section class="takeaways2" aria-labelledby="takeaways-h">
-          <p class="takeaways2__h" id="takeaways-h">Key points</p>
-          <ul>
-            <li>In Open WebUI 0.11.3, deleting a file worked and deleting a folder did not; 0.11.4 fixed that.</li>
-            <li>Each way an assistant lets you remove or change a document needs its own test.</li>
-            <li>The figure in any answer or source more than 10 seconds after the deletion is a fail, even if it disappears before the two minutes are up.</li>
-            <li>A pass covers these planted figures, on the paths tested, at the time of the test.</li>
-          </ul>
         </section>
 
         <nav class="toc2" aria-labelledby="toc-h">
@@ -1376,7 +1362,7 @@
             post, open an issue on its
             <a class="link" href="https://github.com/saademad200/leak-dye/issues" target="_blank" rel="noopener">repository<span class="vh"> (opens in a new tab)</span></a>.
           </p>
-          <p>Also on this blog: <a class="link" href="../when-to-trust-an-extracted-field/">When can you accept an extracted field without a person checking it?</a> and <a class="link" href="../multi-tenant-rag-row-level-security/">Row-level security keeps RAG tenants apart, but on pgvector 0.8.x it can leave a small tenant with nothing</a></p>
+          <p>Also on this blog:<br><a class="link" href="../when-to-trust-an-extracted-field/">A wrong field scored higher than 13 correct ones. How to set an auto-accept threshold you can defend</a><br><a class="link" href="../multi-tenant-rag-row-level-security/">Row-level security keeps RAG tenants apart, but on pgvector 0.8.x it can leave a small tenant with nothing</a></p>
           <p><a class="link" href="../">All posts</a> &middot; <a class="link" href="../../#work">The tools on the home page</a></p>
         </div>
       </footer>

@@ -688,3 +688,5 @@ a.cite { transition: background-color .12s ease, color .12s ease; }
 .is-static .scrolly__steps li:not(.is-current) { display: none; }
 .is-static .scrolly__steps li.is-current { border-left-color: var(--step-c, var(--accent)); }
 .is-live .scrolly__steps li.is-current:not([data-part]) { border-left-color: var(--accent); }
+/* a long headline steps down a size so the hero plate still starts above the fold */
+.title2--long { max-width: 30ch; font-size: clamp(1.9rem, 1.1rem + 2.1vw, 2.9rem); line-height: 1.1; }

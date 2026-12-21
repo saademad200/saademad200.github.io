@@ -19,7 +19,7 @@
     <summary>Postgres row-level security can keep RAG tenants apart, but on pgvector 0.8.x a small tenant can get no vector results. Why, how to test it, and the fix.</summary>
   </entry>
   <entry>
-    <title>When can you accept an extracted field without a person checking it?</title>
+    <title>A wrong field scored higher than 13 correct ones. How to set an auto-accept threshold you can defend</title>
     <id>https://saademad200.github.io/blog/when-to-trust-an-extracted-field/</id>
     <link rel="alternate" type="text/html" href="https://saademad200.github.io/blog/when-to-trust-an-extracted-field/"/>
     <published>2026-12-21T00:00:00Z</published>
