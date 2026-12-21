@@ -293,7 +293,9 @@ body:has(.cite[href="#src-5"]:is(:hover, :focus-visible)) #src-5,
 body:has(.cite[href="#src-6"]:is(:hover, :focus-visible)) #src-6,
 body:has(.cite[href="#src-7"]:is(:hover, :focus-visible)) #src-7,
 body:has(.cite[href="#src-8"]:is(:hover, :focus-visible)) #src-8,
-body:has(.cite[href="#src-9"]:is(:hover, :focus-visible)) #src-9 { background: var(--accent-tint); }
+body:has(.cite[href="#src-9"]:is(:hover, :focus-visible)) #src-9,
+body:has(.cite[href="#src-10"]:is(:hover, :focus-visible)) #src-10,
+body:has(.cite[href="#src-11"]:is(:hover, :focus-visible)) #src-11 { background: var(--accent-tint); }
 @media (max-width: 1023px) {
   .sources { border-top: 1px solid var(--rule); padding-top: 18px; }
   .feature.with-margin { gap: var(--s-3); }
@@ -311,6 +313,8 @@ body:has(.cite[href="#src-9"]:is(:hover, :focus-visible)) #src-9 { background: v
   padding-bottom: 10px; border-bottom: 1px solid var(--rule);
 }
 .group__intro { margin-top: var(--s-4); max-width: var(--measure); color: var(--muted); }
+/* A hyphenated name such as leak-dye stays on one line. */
+.nowrap { white-space: nowrap; }
 .status { font-size: .8125rem; line-height: 1.5; letter-spacing: .02em; color: var(--muted); }
 /* The key figure of a project, as written by the owner (kept in capitals). */
 .fact { font: 500 .8125rem/1.5 var(--mono); letter-spacing: .02em; color: var(--ink); }

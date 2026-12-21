@@ -63,7 +63,7 @@
         "url": "https://saademad200.github.io/",
         "name": "Syed Saad Hasan Emad: Senior Applied AI Engineer (RAG, Python, AWS)",
         "isPartOf": { "@id": "https://saademad200.github.io/#website" },
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-21",
         "mainEntity": { "@id": "https://saademad200.github.io/#person" }
       },
       {
@@ -225,49 +225,160 @@
     <section class="section" id="work" aria-labelledby="work-h">
       <div class="container">
         <h2 class="section__h" id="work-h">Selected work: AI systems I&#39;ve built</h2>
-        <p class="section__intro">Public repositories, company systems and two projects of my own.</p>
+        <p class="section__intro">Three tools of my own, then client and company systems, then more open-source repositories.</p>
 
         <div class="section__body">
-          <!-- ============ Open source ============ -->
+          <!-- ============ My own tools ============ -->
           <div class="group">
-            <p class="group__label">Open source</p>
+            <p class="group__label">My own tools</p>
+            <p class="group__intro">Both <span class="nowrap">leak-dye</span> and Ledger check whether AI output can be trusted: <span class="nowrap">leak-dye</span> for whether a RAG system has really forgotten deleted data, and Ledger for fields extracted from documents. Aegis is a starter kit for multi-tenant RAG backends.</p>
+
+            <article class="feature with-margin" aria-labelledby="p-leakdye">
+              <div>
+                <p class="status">OPEN SOURCE (MIT)</p>
+                <h3 class="feature__title" id="p-leakdye">leak-dye: Deletion Tests for RAG Assistants</h3>
+                <p class="feature__body">
+                  It adds test documents with invented figures, deletes or replaces them, then checks whether
+                  an AI assistant&#39;s answers still contain those figures.&nbsp;<a class="cite" href="#src-6" aria-describedby="src-6-link"><span class="vh">Source </span>6</a>
+                </p>
+                <p class="feature__body">
+                  I checked it against two public bugs and the releases that fixed them. It fails Open WebUI
+                  0.11.3 on deleting a folder and passes 0.11.4,&nbsp;<a class="cite" href="#src-7" aria-describedby="src-7-link"><span class="vh">Source </span>7</a> and it fails AnythingLLM 1.20.0 on removing a
+                  document added twice and passes 1.21.0.&nbsp;<a class="cite" href="#src-8" aria-describedby="src-8-link"><span class="vh">Source </span>8</a>
+                </p>
+                <p class="feature__body">
+                  Version 0.5.0 came out on 21 December 2026.&nbsp;<a class="cite" href="#src-9" aria-describedby="src-9-link"><span class="vh">Source </span>9</a> It has a built-in adapter for Open
+                  WebUI and tests other assistants with an HTTP API through a config file, with examples for
+                  LightRAG 1.5 and PrivateGPT 1.0. A by-hand mode works with any assistant.
+                </p>
+                <p class="fact">NO JUDGE MODEL, NO API KEY</p>
+                <ul class="stack"><li>Python</li><li>RAG</li><li>CI (JSON, JUnit)</li></ul>
+              </div>
+              <aside class="sources" aria-label="Sources for leak-dye">
+                <ol>
+                  <li id="src-6"><span class="sources__n" aria-hidden="true">6</span><span><span class="sources__kind">GitHub</span><a class="link" id="src-6-link" href="https://github.com/saademad200/leak-dye" target="_blank" rel="noopener">saademad200/<wbr>leak-dye<span class="vh"> (opens in a new tab)</span></a></span></li>
+                  <li id="src-7"><span class="sources__n" aria-hidden="true">7</span><span><span class="sources__kind">Evidence (GitHub)</span><a class="link" id="src-7-link" href="https://github.com/saademad200/leak-dye/blob/v0.5.0/evidence/README.md#open-webui-deleting-a-folder" target="_blank" rel="noopener">Open WebUI 0.11.3 and 0.11.4<span class="vh"> (opens in a new tab)</span></a></span></li>
+                  <li id="src-8"><span class="sources__n" aria-hidden="true">8</span><span><span class="sources__kind">Evidence (GitHub)</span><a class="link" id="src-8-link" href="https://github.com/saademad200/leak-dye/blob/v0.5.0/evidence/README.md#anythingllm-a-document-added-twice" target="_blank" rel="noopener">AnythingLLM 1.20.0 and 1.21.0<span class="vh"> (opens in a new tab)</span></a></span></li>
+                  <li id="src-9"><span class="sources__n" aria-hidden="true">9</span><span><span class="sources__kind">Release (GitHub)</span><a class="link" id="src-9-link" href="https://github.com/saademad200/leak-dye/releases/tag/v0.5.0" target="_blank" rel="noopener">leak-dye 0.5.0<span class="vh"> (opens in a new tab)</span></a></span></li>
+                </ol>
+              </aside>
+            </article>
+
+            <article class="feature with-margin" aria-labelledby="p-ledger">
+              <div>
+                <p class="status">OPEN SOURCE (MIT)</p>
+                <h3 class="feature__title" id="p-ledger">Ledger: Selective-Acceptance Document Extraction</h3>
+                <p class="feature__body">
+                  Document extraction that auto-accepts a field only under a certified error bound and
+                  queues the rest for review. Its certificates are now Tier 1, an expected-error bound.
+                  Held-out tests under them have not run yet.&nbsp;<a class="cite" href="#src-10" aria-describedby="src-10-link"><span class="vh">Source </span>10</a>
+                </p>
+                <p class="fact">RECALIBRATED 16 DEC 2026</p>
+                <ul class="stack"><li>Python</li><li>LLM</li><li>vision</li></ul>
+              </div>
+              <aside class="sources" aria-label="Source for Ledger">
+                <ol>
+                  <li id="src-10"><span class="sources__n" aria-hidden="true">10</span><span><span class="sources__kind">GitHub</span><a class="link" id="src-10-link" href="https://github.com/saademad200/ledger-document-extraction" target="_blank" rel="noopener">saademad200/<wbr>ledger-document-extraction<span class="vh"> (opens in a new tab)</span></a></span></li>
+                </ol>
+              </aside>
+            </article>
 
             <article class="feature with-margin" aria-labelledby="p-aegis">
               <div>
+                <p class="status">OPEN SOURCE (MIT)</p>
                 <h3 class="feature__title" id="p-aegis">Aegis-FDE: Multi-Tenant RAG Starter Kit</h3>
                 <p class="feature__body">
                   A free, working starter kit for multi-tenant RAG backends, with ticket triage as the
-                  worked example. It runs offline with no API key.&nbsp;<a class="cite" href="#src-6" aria-describedby="src-6-link"><span class="vh">Source </span>6</a>
+                  worked example. It runs offline with no API key.&nbsp;<a class="cite" href="#src-11" aria-describedby="src-11-link"><span class="vh">Source </span>11</a>
                 </p>
                 <p class="fact">CITE OR ESCALATE · RLS PER TENANT</p>
                 <ul class="stack"><li>FastAPI</li><li>PostgreSQL</li><li>pgvector</li><li>HNSW + tsvector (RRF)</li><li>MCP/A2A</li></ul>
               </div>
               <aside class="sources" aria-label="Source for Aegis-FDE">
                 <ol>
-                  <li id="src-6"><span class="sources__n" aria-hidden="true">6</span><span><span class="sources__kind">GitHub</span><a class="link" id="src-6-link" href="https://github.com/saademad200/aegis-fde" target="_blank" rel="noopener">saademad200/<wbr>aegis-fde<span class="vh"> (opens in a new tab)</span></a></span></li>
+                  <li id="src-11"><span class="sources__n" aria-hidden="true">11</span><span><span class="sources__kind">GitHub</span><a class="link" id="src-11-link" href="https://github.com/saademad200/aegis-fde" target="_blank" rel="noopener">saademad200/<wbr>aegis-fde<span class="vh"> (opens in a new tab)</span></a></span></li>
                 </ol>
               </aside>
             </article>
+          </div>
 
-            <article class="feature with-margin" aria-labelledby="p-cares">
-              <div>
-                <h3 class="feature__title" id="p-cares">Trustworthy Medical VQA (CARES)</h3>
-                <p class="feature__body">
-                  Gastrointestinal VQA with calibrated aspect-reliable explanations and safety-aware
-                  abstention.&nbsp;<a class="cite" href="#src-7" aria-describedby="src-7-link"><span class="vh">Source </span>7</a>
-                  1st place, MediaEval Medico 2026 (Task&nbsp;2).&nbsp;<a class="cite" href="#src-8" aria-describedby="src-8-link"><span class="vh">Source </span>8</a>
-                </p>
-                <p class="fact">1ST PLACE · MEDIAEVAL 2026</p>
-                <ul class="stack"><li>PyTorch</li><li>Computer Vision</li></ul>
-              </div>
-              <aside class="sources" aria-label="Sources for CARES">
-                <ol>
-                  <li id="src-7"><span class="sources__n" aria-hidden="true">7</span><span><span class="sources__kind">GitHub</span><a class="link" id="src-7-link" href="https://github.com/saademad200/CARES-MedVQA" target="_blank" rel="noopener">saademad200/<wbr>CARES-MedVQA<span class="vh"> (opens in a new tab)</span></a></span></li>
-                  <li id="src-8"><span class="sources__n" aria-hidden="true">8</span><span><span class="sources__kind">Paper (PDF)</span><a class="link" id="src-8-link" href="https://2026.multimediaeval.com/paper9.pdf" target="_blank" rel="noopener">MediaEval Medico 2026 (Task&nbsp;2)<span class="vh"> (opens in a new tab)</span></a></span></li>
-                </ol>
-              </aside>
-            </article>
+          <!-- ============ Client and company work (the code belongs to the clients and companies) ============ -->
+          <div class="group">
+            <p class="group__label">Client and company work</p>
+            <ul class="rows">
+              <li class="row">
+                <div class="row__head">
+                  <h3 class="row__title">Multi-Tenant Serverless Image Pipeline</h3>
+                  <p class="status">PRIVATE CODE</p>
+                </div>
+                <div class="row__main">
+                  <p>
+                    An AWS Lambda image-processing pipeline: pull from S3, detect page contours and crop
+                    margins, watermark, and emit a full-size JPEG plus thumbnails in several sizes, with Google
+                    Document AI integration and a structured callback. Built multi-tenant with automated
+                    per-tenant deployment and cost-configurable steps.
+                  </p>
+                  <p class="fact">MULTI-TENANT · CONFIGURABLE STEPS</p>
+                  <ul class="stack"><li>AWS Lambda</li><li>S3</li><li>OpenCV</li><li>Pillow</li></ul>
+                  <figure class="quote">
+                    <blockquote><p>&ldquo;Sorted our problems easily, will work with him again&rdquo;</p></blockquote>
+                    <figcaption>Client<span class="quote__src"><a class="link" href="https://www.upwork.com/freelancers/~01300ab2580cf3d533" target="_blank" rel="noopener">Upwork review<span class="vh"> (opens in a new tab)</span></a>, Oct 2024</span></figcaption>
+                  </figure>
+                </div>
+              </li>
+              <li class="row">
+                <div class="row__head">
+                  <h3 class="row__title">Brand &amp; Logo Detection at Scale (AWS)</h3>
+                  <p class="status">PRIVATE CODE</p>
+                </div>
+                <div class="row__main">
+                  <p>
+                    Detects and tracks brand logos; the system was designed for about 1,900 brands. Image
+                    requests run synchronously on a warm Lambda, and video runs asynchronously on ECS with g4dn
+                    GPU instances. An incremental YOLOv8 pipeline learns new logos without full retraining.
+                  </p>
+                  <p class="fact">DESIGNED FOR ~1,900 BRANDS · INCREMENTAL YOLOV8</p>
+                  <ul class="stack"><li>YOLOv8</li><li>AWS Lambda</li><li>ECS</li><li>API Gateway</li><li>SQS</li><li>Terraform</li></ul>
+                </div>
+              </li>
+              <li class="row">
+                <div class="row__head">
+                  <h3 class="row__title">Real-Time Tennis Ball Tracking</h3>
+                  <p class="status">PRIVATE CODE</p>
+                </div>
+                <div class="row__main">
+                  <p>
+                    Four 1080p 60&nbsp;FPS cameras detect the ball&#39;s exact contact point against court zones
+                    (service box, no-go, out). When high-speed motion outruns the cameras, the system
+                    estimates the ball&#39;s position with trajectory and sub-frame interpolation and 3D
+                    extrapolation.
+                  </p>
+                  <p class="fact">4 CAMERAS · 60 FPS · REAL-TIME</p>
+                  <ul class="stack"><li>Python</li><li>OpenCV</li><li>Computer Vision</li></ul>
+                </div>
+              </li>
+              <li class="row">
+                <div class="row__head">
+                  <h3 class="row__title">High-Volume Multi-Model Detection</h3>
+                  <p class="status">PRIVATE CODE</p>
+                </div>
+                <div class="row__main">
+                  <p>
+                    One system runs multiple ML models (PPE, smoking, fall, license-plate, phone-use,
+                    fighting) over many simultaneous live camera streams. It is modular, built with the
+                    Factory pattern and SOLID. GStreamer ingests the streams, Kafka carries the real-time
+                    inference flow, DynamoDB stores results, and Docker Compose deploys it.
+                  </p>
+                  <p class="fact">MULTIPLE MODELS · MANY LIVE STREAMS</p>
+                  <ul class="stack"><li>Kafka</li><li>DynamoDB</li><li>Docker</li><li>GStreamer</li></ul>
+                </div>
+              </li>
+            </ul>
+          </div>
 
+          <!-- ============ More open source ============ -->
+          <div class="group">
+            <p class="group__label">More open source</p>
             <ul class="rows">
               <li class="row">
                 <div class="row__head">
@@ -326,123 +437,19 @@
                   <p><a class="link path" href="https://github.com/saademad200/arc-whitebox" target="_blank" rel="noopener">github.com/saademad200/arc-whitebox<span class="vh"> (opens in a new tab)</span></a></p>
                 </div>
               </li>
-            </ul>
-          </div>
-
-          <!-- ============ Company work (the code belongs to the companies) ============ -->
-          <div class="group">
-            <p class="group__label">Company work</p>
-            <ul class="rows">
               <li class="row">
                 <div class="row__head">
-                  <h3 class="row__title">Brand &amp; Logo Detection at Scale (AWS)</h3>
-                  <p class="status">PRIVATE CODE</p>
+                  <h3 class="row__title">Trustworthy Medical VQA (CARES)</h3>
                 </div>
                 <div class="row__main">
                   <p>
-                    Detects and tracks brand logos; the system was designed for about 1,900 brands. Image
-                    requests run synchronously on a warm Lambda, and video runs asynchronously on ECS with g4dn
-                    GPU instances. An incremental YOLOv8 pipeline learns new logos without full retraining.
+                    Gastrointestinal VQA with calibrated aspect-reliable explanations and safety-aware
+                    abstention. 1st place, MediaEval Medico 2026 (Task&nbsp;2).
                   </p>
-                  <p class="fact">DESIGNED FOR ~1,900 BRANDS · INCREMENTAL YOLOV8</p>
-                  <ul class="stack"><li>YOLOv8</li><li>AWS Lambda</li><li>ECS</li><li>API Gateway</li><li>SQS</li><li>Terraform</li></ul>
-                </div>
-              </li>
-              <li class="row">
-                <div class="row__head">
-                  <h3 class="row__title">Real-Time Tennis Ball Tracking</h3>
-                  <p class="status">PRIVATE CODE</p>
-                </div>
-                <div class="row__main">
-                  <p>
-                    Four 1080p 60&nbsp;FPS cameras detect the ball&#39;s exact contact point against court zones
-                    (service box, no-go, out). When high-speed motion outruns the cameras, the system
-                    estimates the ball&#39;s position with trajectory and sub-frame interpolation and 3D
-                    extrapolation.
-                  </p>
-                  <p class="fact">4 CAMERAS · 60 FPS · REAL-TIME</p>
-                  <ul class="stack"><li>Python</li><li>OpenCV</li><li>Computer Vision</li></ul>
-                </div>
-              </li>
-              <li class="row">
-                <div class="row__head">
-                  <h3 class="row__title">High-Volume Multi-Model Detection</h3>
-                  <p class="status">PRIVATE CODE</p>
-                </div>
-                <div class="row__main">
-                  <p>
-                    One system runs multiple ML models (PPE, smoking, fall, license-plate, phone-use,
-                    fighting) over many simultaneous live camera streams. It is modular, built with the
-                    Factory pattern and SOLID. GStreamer ingests the streams, Kafka carries the real-time
-                    inference flow, DynamoDB stores results, and Docker Compose deploys it.
-                  </p>
-                  <p class="fact">MULTIPLE MODELS · MANY LIVE STREAMS</p>
-                  <ul class="stack"><li>Kafka</li><li>DynamoDB</li><li>Docker</li><li>GStreamer</li></ul>
-                </div>
-              </li>
-              <li class="row">
-                <div class="row__head">
-                  <h3 class="row__title">Multi-Tenant Serverless Image Pipeline</h3>
-                  <p class="status">PRIVATE CODE</p>
-                </div>
-                <div class="row__main">
-                  <p>
-                    An AWS Lambda image-processing pipeline: pull from S3, detect page contours and crop
-                    margins, watermark, and emit a full-size JPEG plus thumbnails in several sizes, with Google
-                    Document AI integration and a structured callback. Built multi-tenant with automated
-                    per-tenant deployment and cost-configurable steps.
-                  </p>
-                  <p class="fact">MULTI-TENANT · CONFIGURABLE STEPS</p>
-                  <ul class="stack"><li>AWS Lambda</li><li>S3</li><li>OpenCV</li><li>Pillow</li></ul>
-                  <figure class="quote">
-                    <blockquote><p>&ldquo;Sorted our problems easily, will work with him again&rdquo;</p></blockquote>
-                    <figcaption>Client<span class="quote__src"><a class="link" href="https://www.upwork.com/freelancers/~01300ab2580cf3d533" target="_blank" rel="noopener">Upwork review<span class="vh"> (opens in a new tab)</span></a>, Oct 2024</span></figcaption>
-                  </figure>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <!-- ============ Own projects ============ -->
-          <div class="group">
-            <p class="group__label">Own projects</p>
-            <p class="group__intro">Ledger and leak-dye both check whether AI output can be trusted: Ledger for fields extracted from documents, and leak-dye for whether a RAG system has really forgotten deleted data.</p>
-
-            <article class="feature with-margin" aria-labelledby="p-ledger">
-              <div>
-                <p class="status">OPEN SOURCE (MIT)</p>
-                <h3 class="feature__title" id="p-ledger">Ledger: Selective-Acceptance Document Extraction</h3>
-                <p class="feature__body">
-                  Document extraction that auto-accepts a field only under a certified error bound and
-                  queues the rest for review. Its certificates are now Tier 1, an expected-error bound.
-                  Held-out tests under them have not run yet.&nbsp;<a class="cite" href="#src-9" aria-describedby="src-9-link"><span class="vh">Source </span>9</a>
-                </p>
-                <p class="fact">RECALIBRATED 16 DEC 2026</p>
-                <ul class="stack"><li>Python</li><li>LLM</li><li>vision</li></ul>
-              </div>
-              <aside class="sources" aria-label="Source for Ledger">
-                <ol>
-                  <li id="src-9"><span class="sources__n" aria-hidden="true">9</span><span><span class="sources__kind">GitHub</span><a class="link" id="src-9-link" href="https://github.com/saademad200/ledger-document-extraction" target="_blank" rel="noopener">saademad200/<wbr>ledger-document-extraction<span class="vh"> (opens in a new tab)</span></a></span></li>
-                </ol>
-              </aside>
-            </article>
-
-            <ul class="rows">
-              <li class="row">
-                <div class="row__head">
-                  <h3 class="row__title">leak-dye: Deletion Tests for RAG Assistants</h3>
-                  <p class="status">OPEN SOURCE (MIT)</p>
-                </div>
-                <div class="row__main">
-                  <p>
-                    Adds test documents with invented figures, deletes or replaces them, then checks the answers
-                    for those figures. It catches Open WebUI 0.11.3&#39;s folder-deletion bug and passes the fixed
-                    0.11.4.
-                  </p>
-                  <p class="fact">NO JUDGE MODEL, NO API KEY</p>
-                  <ul class="stack"><li>Python</li><li>RAG</li><li>CI (JSON, JUnit)</li></ul>
-                  <p><a class="link path" href="https://github.com/saademad200/leak-dye" target="_blank" rel="noopener">github.com/saademad200/leak-dye<span class="vh"> (opens in a new tab)</span></a></p>
-                  <p><a class="link" href="https://github.com/saademad200/leak-dye/releases/tag/v0.1.0" target="_blank" rel="noopener">Release notes for v0.1.0<span class="vh"> (opens in a new tab)</span></a></p>
+                  <p class="fact">1ST PLACE · MEDIAEVAL 2026</p>
+                  <ul class="stack"><li>PyTorch</li><li>Computer Vision</li></ul>
+                  <p><a class="link path" href="https://github.com/saademad200/CARES-MedVQA" target="_blank" rel="noopener">github.com/saademad200/CARES-MedVQA<span class="vh"> (opens in a new tab)</span></a></p>
+                  <p><a class="link" href="https://2026.multimediaeval.com/paper9.pdf" target="_blank" rel="noopener">Paper (PDF): MediaEval Medico 2026 (Task&nbsp;2)<span class="vh"> (opens in a new tab)</span></a></p>
                 </div>
               </li>
             </ul>
