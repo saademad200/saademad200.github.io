@@ -1,4 +1,4 @@
-/* blog.js: shared behaviour for /blog/ pages. Vanilla, no dependencies, loaded with defer.
+/* blog.js: common behaviour for /blog/ pages. Vanilla, no dependencies, loaded with defer.
  *
  *  1. Steppers: <figure class="fig steps" data-step="1"> with an <ol class="step-list">
  *     (one <li> per step) and a .step-controls block (Back, .step-count, Next).

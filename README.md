@@ -10,7 +10,9 @@ shown in full, carry small numbered markers. Each marker points to a public sour
 column: a paper, a repository, a profile or a credential page. Pointing at a marker, or tabbing to
 it, highlights its source; this is pure CSS. Everything a visitor reads is set in one serif; a
 monospace face is used only for markers, source kinds, stack lists and repository paths. One blue
-accent marks links, markers and the main button. There are no decorative animations.
+accent marks links, markers and the main button. There are no decorative animations; a blog
+figure moves only to show a step the reader asked for or a line being drawn, and it is shown
+still under reduced motion. One amber, from the favicon, marks the one thing a post's figures follow.
 
 ## Files
 
@@ -21,6 +23,9 @@ accent marks links, markers and the main button. There are no decorative animati
 | `work-with-me/enquiry.js` | Sends the enquiry form to Web3Forms with `fetch` (no reload), with inline validation and status messages, including an offline message. |
 | `styles.css` | Design tokens for both themes (CSS custom properties), type scale, layout grid with the sources margin, every component, form states, responsive breakpoints, reduced-motion rules. |
 | `main.js` | Vanilla, no dependencies: theme toggle, mobile menu, current-section line in the nav, footer year. |
+| `blog/index.html`, `blog/feed.xml` | The list of posts, newest first, and its Atom feed. Add each new post to both, and to `sitemap.xml`. |
+| `blog/blog.css`, `blog/blog.js` | Common post styles (head, short answer, contents, sections with a sources margin, figures, stepped figures, tables, print) and behaviour (stepped figures with Back, Next and arrow keys; figures that draw once when they come into view). Both use the tokens in `styles.css`; motion stops under reduced motion and every figure works with JS off. |
+| `blog/<slug>/index.html`, `blog/<slug>/og.png` | One post and its 1200 x 630 link-preview image. BlogPosting JSON-LD; the figure styles and scripts for that post are inline. |
 | `robots.txt`, `sitemap.xml` | Crawl rules and the page list for search engines. Update `lastmod` when a page changes. |
 | `assets/fonts/` | Self-hosted fonts and their licences (see below). |
 | `assets/headshot.webp`, `assets/headshot.png` | 160 x 160 headshot in the hero; WebP with a PNG fallback. |

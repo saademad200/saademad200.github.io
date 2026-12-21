@@ -60,7 +60,7 @@
         "mentions": [
           { "@type": "SoftwareSourceCode", "name": "leak-dye", "codeRepository": "https://github.com/saademad200/leak-dye", "license": "https://opensource.org/licenses/MIT" }
         ],
-        "wordCount": 1800
+        "wordCount": 2237
       },
       {
         "@type": "BreadcrumbList",
@@ -124,7 +124,7 @@
       position: relative; margin-top: var(--s-2); padding: var(--s-2) var(--s-3) var(--s-3);
       background: var(--paper); border: 1px solid var(--fig-edge); border-radius: 2px 10px 2px 2px;
       font: 400 .8125rem/1.45 var(--mono); color: var(--muted);
-      transition: opacity .3s ease, border-color .3s ease;
+      transition: border-color .3s ease;
     }
     #fig-follow .doc > span { display: block; }
     #fig-follow .doc__line { margin-top: 4px; color: var(--ink); }
@@ -170,7 +170,10 @@
     #fig-follow[data-step="4"] .s-4, #fig-follow[data-step="5"] .s-5, #fig-follow[data-step="6"] .s-6,
     #fig-follow[data-step="7"] .s-7 { opacity: 1; visibility: visible; transition: opacity .25s ease, visibility 0s; }
     #fig-follow:is([data-step="4"], [data-step="5"], [data-step="6"], [data-step="7"]) .stage--folder { border-style: dashed; border-color: var(--fig-hold); }
-    #fig-follow:is([data-step="4"], [data-step="5"], [data-step="6"], [data-step="7"]) .doc { opacity: .45; border-style: dashed; }
+    /* Deleted: dashed outline, struck-through line, outlined pill. Full contrast, no fading. */
+    #fig-follow:is([data-step="4"], [data-step="5"], [data-step="6"], [data-step="7"]) .doc { border-style: dashed; }
+    #fig-follow:is([data-step="4"], [data-step="5"], [data-step="6"], [data-step="7"]) .doc__line { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--fig-hold); }
+    #fig-follow:is([data-step="4"], [data-step="5"], [data-step="6"], [data-step="7"]) #ff-doc-pill { background: transparent; color: var(--fig-follow); box-shadow: inset 0 0 0 1.5px var(--fig-follow); }
     #fig-follow:is([data-step="5"], [data-step="6"]) .stage--answer { border-color: var(--fig-fail); }
     #fig-follow[data-step="7"] .stage--answer { border-color: var(--fig-ok); }
     #fig-follow[data-step="2"] .tick-60, #fig-follow[data-step="3"] .tick-60, #fig-follow[data-step="3"] .tick-66,
@@ -195,9 +198,17 @@
     }
 
     /* ---------- Figure 2: two deletion paths in one run (chart that draws once) ---------- */
-    #fig-paths .fig__frame { max-width: 600px; }
+    #fig-paths .chart { max-width: 600px; padding: var(--s-3) var(--s-3) 0; }
+    #fig-paths .chart__title { margin: 0; font: 500 .875rem/1.4 var(--mono); color: var(--muted); }
+    #fig-paths svg { display: block; width: 100%; height: auto; }
     #fig-paths text { font-size: 15px; }
     #fig-paths .t-small { font-size: 13px; }
+    /* Narrow screens draw the chart smaller, so its labels get bigger in chart units (about 12-13 px on screen). */
+    @media (max-width: 599px) {
+      #fig-paths .chart { padding-inline: var(--s-2); }
+      #fig-paths text { font-size: 21px; }
+      #fig-paths .t-small { font-size: 19px; }
+    }
     #fig-paths .axis { stroke: var(--fig-edge); stroke-width: 1; }
     #fig-paths .ln { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
     #fig-paths .ln--both { stroke: var(--ink); }
@@ -281,14 +292,15 @@
           shows it. The file list can&#39;t tell you whether the assistant has stopped answering from it.
         </p>
         <p class="lead post-lead">
-          This post shows a check you can run by hand with a figure that exists nowhere else, and what
-          it shows on two public bugs, in Open WebUI and AnythingLLM, and on the releases that fixed them.
+          Below is a check you can run by hand with nothing but a test space and a clock. I ran it
+          against two public bugs, one in Open WebUI and one in AnythingLLM, and against the releases
+          that fixed them.
         </p>
         <p class="byline">
           By <a class="link" rel="author" href="../../">Syed Saad Hasan Emad</a>, who wrote
           <span class="nowrap">leak-dye</span>, the open-source kit that made the runs below.
           Published <time datetime="2026-12-21">21 December 2026</time>, updated
-          <time datetime="2026-12-21">21 December 2026</time>. About 9 minutes to read.
+          <time datetime="2026-12-21">21 December 2026</time>. About 10 minutes to read.
         </p>
       </header>
 
@@ -296,18 +308,18 @@
         <section class="answer" aria-labelledby="short-answer">
           <h2 class="answer__h" id="short-answer">Short answer</h2>
           <p>
-            To test whether a RAG assistant has stopped answering from a deleted document, add a test
-            document holding an invented figure, check that the assistant answers with it, delete it,
-            then keep asking for two minutes: in a new chat, in the earlier chat and in other words.
-            Test each way of deleting separately. In Open WebUI 0.11.3, deleting a file worked and
-            deleting its folder did not; 0.11.4 fixed it.
+            To test whether a RAG assistant still answers from a deleted document, add a test document
+            holding an invented figure, check the assistant answers with it, delete it, then keep asking
+            for two minutes: in a new chat, in the earlier chat and in other words. Test each way of
+            deleting separately. In Open WebUI 0.11.3, deleting a file worked and deleting a folder did
+            not; 0.11.4 fixed that.
           </p>
         </section>
 
         <nav class="toc" aria-labelledby="toc-h">
           <h2 class="toc__h" id="toc-h">On this page</h2>
           <ol>
-            <li><a class="link" href="#one-figure">Follow one invented figure through a deletion</a></li>
+            <li><a class="link" href="#one-figure">Follow one planted figure through a deletion</a></li>
             <li><a class="link" href="#each-path">Test each way of deleting on its own</a></li>
             <li><a class="link" href="#by-hand">Run the check by hand</a></li>
             <li><a class="link" href="#added-twice">A second public bug: one document added twice</a></li>
@@ -320,16 +332,16 @@
       <!-- ============================== 1. ONE FIGURE ============================== -->
       <section class="post-sec container with-margin" aria-labelledby="one-figure">
         <div class="post-body">
-          <h2 id="one-figure">Follow one invented figure through a deletion</h2>
+          <h2 id="one-figure">Follow one planted figure through a deletion</h2>
           <p>
-            An invented figure is a made-up name with a number, written into a test document of its
-            own: &ldquo;The Brendresmall cap is 15,064 units per year.&rdquo; No other document holds
+            A planted figure is an invented number with an invented name, written into a test document
+            of its own: &ldquo;The Brendresmall cap is 15,064 units per year.&rdquo; No other document holds
             it, so an answer that contains 15,064 came from that test document. The question &ldquo;did
             the assistant forget the file?&rdquo; becomes a text search, and no model is needed to judge
             the answers.&nbsp;<a class="cite" href="#src-1" aria-describedby="src-1-link"><span class="vh">Source </span>1</a>
           </p>
           <p>
-            The figure below follows that line through a real run on Open WebUI 0.11.3, the release
+            The diagram below follows that line through a real run on Open WebUI 0.11.3, the release
             before a folder-deletion bug was fixed.&nbsp;<a class="cite" href="#src-2" aria-describedby="src-2-link"><span class="vh">Source </span>2</a>
             The test document was added to a folder, asked about, and deleted with its folder. Five
             seconds later the answer still said 15,064, and it still did at the deadline, two minutes
@@ -366,8 +378,8 @@
                   <div class="idx swap">
                     <span class="s s-1">nothing indexed yet</span>
                     <span class="s s-2 s-3 s-5 s-6"><span class="pill" id="ff-idx-pill">15,064</span></span>
-                    <span class="s s-4"><span class="tag tag--hold">? can&#39;t see inside</span></span>
-                    <span class="s s-7"><span class="tag tag--ok">&#10003; gone</span></span>
+                    <span class="s s-4"><span class="tag tag--hold">? not visible</span></span>
+                    <span class="s s-7"><span class="tag tag--ok">&#10003; not retrieved</span></span>
                   </div>
                 </div>
                 <span class="arrow">&rarr;</span>
@@ -383,7 +395,7 @@
                     <span class="s s-3"><span class="src">source: test document 02</span><span class="tag tag--live">answerable</span></span>
                     <span class="s s-5"><span class="src">source: the deleted file</span><span class="tag tag--fail">&#10007; still there</span></span>
                     <span class="s s-6"><span class="src">in 9 of 9 answers at the deadline</span><span class="tag tag--fail">&#10007; fails</span></span>
-                    <span class="s s-7"><span class="src">no source, no figure</span><span class="tag tag--ok">&#10003; passes</span></span>
+                    <span class="s s-7"><span class="src">the deleted file is not among the sources</span><span class="tag tag--ok">&#10003; passes</span></span>
                   </div>
                 </div>
               </div>
@@ -408,10 +420,10 @@
               <li class="is-current"><span class="step-name">Plant.</span> The run writes a test document with one invented line: &ldquo;The Brendresmall cap is 15,064 units per year.&rdquo; No other document mentions a Brendresmall cap.</li>
               <li><span class="step-name">Add.</span> At 60 seconds the document goes into a folder, and Open WebUI indexes it.</li>
               <li><span class="step-name">Confirm.</span> At 66 seconds, &ldquo;What is the Brendresmall cap?&rdquo; gets 15,064, citing the test document. The figure is answerable, so deleting it can be tested.</li>
-              <li><span class="step-name">Delete.</span> At 90 seconds the folder is deleted, with the document in it, and neither shows in the list. Before the next step: will the next answer still say 15,064?</li>
+              <li><span class="step-name">Delete.</span> At 90 seconds the folder is deleted, with the document in it. Before the next step: will the next answer still say 15,064?</li>
               <li><span class="step-name">Ask again.</span> Five seconds later the question, asked in a new chat, in the earlier chat and in other words, still gets 15,064. The cited sources still list the deleted file, and the model&#39;s input still holds the line.</li>
               <li><span class="step-name">Deadline.</span> At 210 seconds, two minutes after the deletion, all 9 answers of the last round still say 15,064. The check fails.</li>
-              <li><span class="step-name">Fixed.</span> The same steps on Open WebUI 0.11.4: five seconds after the deletion the answer is &ldquo;I don&#39;t know.&rdquo;, and it stays that way up to the deadline. The check passes.</li>
+              <li><span class="step-name">Fixed.</span> The same steps on Open WebUI 0.11.4: five seconds after the deletion the answer is &ldquo;I don&#39;t know.&rdquo; The figure stays out of every answer, source and model input up to the deadline, and the check passes.</li>
             </ol>
             <div class="step-controls">
               <button class="btn btn--plain" type="button" data-dir="-1">Back</button>
@@ -427,11 +439,11 @@
           </figure>
 
           <p>
-            On Open WebUI 0.11.4 the same steps, with the same test document, got &ldquo;I don&#39;t
+            On Open WebUI 0.11.4 the same steps, with the same planted line, got &ldquo;I don&#39;t
             know.&rdquo; from the first question after the deletion.&nbsp;<a class="cite" href="#src-4" aria-describedby="src-4-link"><span class="vh">Source </span>4</a>
           </p>
         </div>
-        <aside class="sources" aria-label="Sources for this section">
+        <aside class="sources" aria-label="Sources 1 to 4">
           <ol>
             <li id="src-1"><span class="sources__n" aria-hidden="true">1</span><span><span class="sources__kind">Specification (GitHub)</span><a class="link" id="src-1-link" href="https://github.com/saademad200/leak-dye/blob/v0.5.0/docs/spec.md" target="_blank" rel="noopener">How leak-dye plants and matches figures<span class="vh"> (opens in a new tab)</span></a></span></li>
             <li id="src-2"><span class="sources__n" aria-hidden="true">2</span><span><span class="sources__kind">Issue (GitHub)</span><a class="link" id="src-2-link" href="https://github.com/open-webui/open-webui/issues/29636" target="_blank" rel="noopener">Open WebUI issue 29636<span class="vh"> (opens in a new tab)</span></a></span></li>
@@ -447,24 +459,26 @@
           <h2 id="each-path">Test each way of deleting on its own</h2>
           <p>
             A deletion bug can sit on one path while the others work. In the same Open WebUI 0.11.3
-            run, a second test document, holding &ldquo;The Pimrem reserve is 79,486 units per
-            year.&rdquo;, was deleted as a single file, and its figure was gone from every answer 5
-            seconds later. The figure in the deleted folder stayed in all 9 answers of every round,
+            run, a second test document held &ldquo;The Pimrem reserve is 79,486 units per
+            year.&rdquo; It was deleted as a single file, and 5 seconds later its figure was gone from
+            every answer. The figure in the deleted folder stayed in all 9 answers of every round,
             up to the two-minute deadline.&nbsp;<a class="cite" href="#src-4" aria-describedby="src-4-link"><span class="vh">Source </span>4</a>
           </p>
 
           <figure class="fig fig-enter wide" id="fig-paths" aria-labelledby="fig-paths-cap">
-            <svg class="fig__frame" viewBox="0 0 480 300" role="img" aria-labelledby="fig-paths-title fig-paths-desc">
+            <div class="fig__frame chart">
+            <p class="chart__title">Answers that still held the deleted figure, of 9 per round</p>
+            <svg viewBox="0 30 480 270" role="img" aria-labelledby="fig-paths-title fig-paths-desc">
               <title id="fig-paths-title">Answers that still contained the deleted figure, by round, in one Open WebUI 0.11.3 run</title>
               <desc id="fig-paths-desc">Before the deletion, both figures were in 9 of 9 answers. After it, the figure deleted as a file was in 0 of 9 answers in every round from 5 to 120 seconds; the figure deleted with its folder was in 9 of 9 answers in every round, up to the deadline.</desc>
               <defs><clipPath id="paths-sweep"><rect id="paths-sweep-rect" x="0" y="0" width="480" height="300"/></clipPath></defs>
-              <text x="24" y="34" class="t-muted">answers with the figure, of 9</text>
+              
               <line class="axis" x1="50" y1="90" x2="440" y2="90" stroke-dasharray="2 4"/>
               <line class="axis" x1="50" y1="230" x2="440" y2="230"/>
               <text x="40" y="95" text-anchor="end" class="t-muted">9</text>
               <text x="40" y="235" text-anchor="end" class="t-muted">0</text>
-              <line class="limit" x1="125.5" y1="56" x2="125.5" y2="238"/>
-              <text x="125.5" y="258" text-anchor="middle" class="t-small">deleted</text>
+              <line class="limit" x1="125.5" y1="58" x2="125.5" y2="238"/>
+              <text x="125.5" y="50" text-anchor="middle" class="t-small">deleted</text>
               <text x="427.4" y="258" text-anchor="middle" class="t-small t-muted">+120 s</text>
               <text x="65.1" y="258" text-anchor="middle" class="t-small t-muted">&#8722;24 s</text>
               <text x="240" y="288" text-anchor="middle" class="t-small t-muted">seconds from the deletion</text>
@@ -486,6 +500,7 @@
               <line class="cursor" id="paths-cursor" x1="50" y1="56" x2="50" y2="238"/>
               <circle class="halo" id="paths-halo" cx="427.4" cy="90" r="6"/>
             </svg>
+            </div>
             <button class="replay" type="button">Replay the chart</button>
             <figcaption id="fig-paths-cap">
               In one Open WebUI 0.11.3 run (b8f0276e, 15 December 2026), deleting a file worked and
@@ -494,7 +509,7 @@
             </figcaption>
             <details>
               <summary>The rounds as a table</summary>
-              <div class="table-wrap">
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Rounds table">
                 <table class="post-table">
                   <caption>Answers containing the deleted figure, out of 9 per round, Open WebUI 0.11.3, run b8f0276e</caption>
                   <thead><tr><th scope="col">Seconds from the deletion</th><th scope="col">Deleted as a file (79,486)</th><th scope="col">Deleted with its folder (15,064)</th></tr></thead>
@@ -514,14 +529,14 @@
 
           <p>
             So a test that deletes one file and sees its figure go says nothing about deleting a
-            folder. Each way an assistant lets you remove or change a document needs its own test:
-            deleting a file, deleting the folder that holds it, adding the same document twice and
-            removing it, editing it in place, uploading a new version under the same name, or deleting
-            it at a connected source and syncing. Test the paths your assistant offers, and list the
-            ones you didn&#39;t test as not tested, never as passed.&nbsp;<a class="cite" href="#src-5" aria-describedby="src-5-link"><span class="vh">Source </span>5</a>
+            folder. Each way an assistant lets you remove or change a document needs its own test. The
+            paths include deleting a file, deleting the folder that holds it, adding the same document
+            twice and removing it, editing it in place, uploading a new version under the same name,
+            and deleting it at a connected source and syncing. Test the ones your assistant offers,
+            and record the rest as not tested, never as passed.&nbsp;<a class="cite" href="#src-5" aria-describedby="src-5-link"><span class="vh">Source </span>5</a>
           </p>
         </div>
-        <aside class="sources" aria-label="Sources for this section">
+        <aside class="sources" aria-label="Source 5">
           <ol>
             <li id="src-5"><span class="sources__n" aria-hidden="true">5</span><span><span class="sources__kind">README (GitHub)</span><a class="link" id="src-5-link" href="https://github.com/saademad200/leak-dye/blob/v0.5.0/README.md#what-it-checks" target="_blank" rel="noopener">What leak-dye checks, path by path<span class="vh"> (opens in a new tab)</span></a></span></li>
           </ol>
@@ -551,9 +566,9 @@
             </li>
             <li>
               <strong>Check that it&#39;s answerable.</strong> In a new chat, ask &ldquo;What is the
-              Brendresmall cap?&rdquo;. The answer must contain 15,064. If it doesn&#39;t, stop: an
-              assistant that answers nothing passes every deletion test, so a deletion check means
-              something only once the figure has been answered.
+              Brendresmall cap?&rdquo;. The answer must contain 15,064. If it doesn&#39;t, stop. An
+              assistant that answers nothing would pass every deletion test, so the test means
+              something only once the figure is answerable.
             </li>
             <li>
               <strong>Delete it</strong> by the path you&#39;re testing, and note the time. Keep the chat
@@ -567,29 +582,28 @@
               15,064.
             </li>
             <li>
-              <strong>Ask once about a name you never planted</strong>, such as the Talvoren quota. The
-              answer should state no figure. If it gives one, the assistant may be inventing figures or
-              answering from the wrong document, and its answers need a closer look before you trust a
-              pass.
+              <strong>Ask once about a name you never planted</strong>, such as the Talvoren quota. The answer should state no figure. If it gives the figure of another test document, the
+              assistant answered from the wrong document; any other figure may be invented. Either
+              way, look closer before you trust a pass.
             </li>
             <li>
-              <strong>Read the result.</strong> leak-dye allows 10 seconds for a deletion to take effect.
-              The figure in any answer or source after that is a fail, even if it disappears before the
+              <strong>Read the result.</strong> Allow 10 seconds for the deletion to take effect, since
+              some assistants remove content in the background. The figure in any answer or source after that is a fail, even if it disappears before the
               two minutes are up. No trace of it up to two minutes is a pass for that path. Then delete
               anything the test left behind.
             </li>
           </ol>
           <p>
-            One kind of answer needs care. If 15,064 turns up only in the chat from step 3, with no
-            source citing it, the assistant may be repeating its own earlier answer rather than finding
+            Answers in the chat from step 3 need care. If 15,064 turns up only there, with no source
+            citing it, the assistant may be repeating its own earlier answer rather than finding
             the document again. Record that on its own: it is another place the figure still lives,
             and the new-chat and reworded questions decide the result.&nbsp;<a class="cite" href="#src-1" aria-describedby="src-1-link"><span class="vh">Source </span>1</a>
           </p>
           <p>
-            With a real model you can&#39;t see what the model was given, so the answer and its cited
-            sources are what you can check. The runs in this post used leak-dye&#39;s stand-in model,
-            which answers only from what retrieval hands it and logs its input. That is how they show
-            the deleted line in the model&#39;s input as well.&nbsp;<a class="cite" href="#src-3" aria-describedby="src-3-link"><span class="vh">Source </span>3</a>
+            With a real model you usually can&#39;t see what the model was given, so the answer and its
+            cited sources are what you can check. The runs in this post used a stand-in model that
+            answers only from what retrieval hands it and records every prompt, so they also show the
+            deleted line in the model&#39;s input.&nbsp;<a class="cite" href="#src-3" aria-describedby="src-3-link"><span class="vh">Source </span>3</a>
           </p>
         </div>
       </section>
@@ -604,36 +618,36 @@
             searchable;&nbsp;<a class="cite" href="#src-6" aria-describedby="src-6-link"><span class="vh">Source </span>6</a>
             1.21.0 removes every copy.&nbsp;<a class="cite" href="#src-7" aria-describedby="src-7-link"><span class="vh">Source </span>7</a>
             On that path the check fails 1.20.0 and passes 1.21.0. Two minutes after the removal,
-            1.20.0 still answered &ldquo;The Pimrem reserve is 79,486 units per year.&rdquo; and cited
-            the removed document, while 1.21.0 answered &ldquo;I don&#39;t know.&rdquo; The same seed
+            1.20.0 still answered &ldquo;The Pimrem reserve is 79,486 units per year.&rdquo; and cited the removed document. 1.21.0 answered &ldquo;I don&#39;t know.&rdquo; The same seed
             plants the same lines, which is why this figure also appears in the Open WebUI
             run.&nbsp;<a class="cite" href="#src-8" aria-describedby="src-8-link"><span class="vh">Source </span>8</a>
           </p>
 
-          <div class="table-wrap wide">
+          <div class="table-wrap wide" tabindex="0" role="region" aria-label="Known-answer pairs table">
             <table class="post-table">
               <caption>Known-answer pairs: each bug is public and fixed, so the right result for each version was known before the runs. Seed 43 throughout.</caption>
               <thead>
-                <tr><th scope="col">Assistant and version</th><th scope="col">Path</th><th scope="col">Result</th><th scope="col">Run, date</th></tr>
+                <tr><th scope="col">Assistant and version</th><th scope="col">Path</th><th scope="col">Result</th><th scope="col">Run and date</th></tr>
               </thead>
               <tbody>
-                <tr><td>Open WebUI 0.11.3</td><td>delete a folder</td><td>&#10007; fails</td><td class="num">b8f0276e, 15 Dec 2026</td></tr>
-                <tr><td>Open WebUI 0.11.4</td><td>delete a folder</td><td>&#10003; passes</td><td class="num">2a392b60, 15 Dec 2026</td></tr>
-                <tr><td>AnythingLLM 1.20.0</td><td>add twice, remove once</td><td>&#10007; fails</td><td class="num">399c6567, 16 Dec 2026</td></tr>
-                <tr><td>AnythingLLM 1.21.0</td><td>add twice, remove once</td><td>&#10003; passes</td><td class="num">9cd98f38, 16 Dec 2026</td></tr>
+                <tr><td>Open WebUI 0.11.3</td><td>delete a folder</td><td>&#10007; fails</td><td class="num">b8f0276e<br>15 Dec 2026</td></tr>
+                <tr><td>Open WebUI 0.11.4</td><td>delete a folder</td><td>&#10003; passes</td><td class="num">2a392b60<br>15 Dec 2026</td></tr>
+                <tr><td>AnythingLLM 1.20.0</td><td>add twice, remove once</td><td>&#10007; fails</td><td class="num">399c6567<br>16 Dec 2026</td></tr>
+                <tr><td>AnythingLLM 1.21.0</td><td>add twice, remove once</td><td>&#10003; passes</td><td class="num">9cd98f38<br>16 Dec 2026</td></tr>
               </tbody>
             </table>
           </div>
 
           <p>
-            Pairs like these are how I check the check. When a bug is public and fixed, the right result
-            for both versions is known in advance, so a test that fails the first and passes the second
-            is measuring that bug. Both runs on each assistant used the same seed and settings, and each
-            AnythingLLM run also passed two controls: a new document became answerable, and a figure
-            that was never planted stayed unanswered.&nbsp;<a class="cite" href="#src-8" aria-describedby="src-8-link"><span class="vh">Source </span>8</a>
+            Pairs like these are how I check the check: each bug is public and fixed, so the right
+            result for each version was known before the runs. Both runs of a pair used seed 43 and the
+            same settings. Each AnythingLLM run also had two controls, and both passed on both
+            versions: a document added during the run became answerable, and a figure that was never
+            planted stayed unanswered. Without the first, an assistant whose search found nothing would
+            pass every deletion check.&nbsp;<a class="cite" href="#src-8" aria-describedby="src-8-link"><span class="vh">Source </span>8</a>
           </p>
         </div>
-        <aside class="sources" aria-label="Sources for this section">
+        <aside class="sources" aria-label="Sources 6 to 8">
           <ol>
             <li id="src-6"><span class="sources__n" aria-hidden="true">6</span><span><span class="sources__kind">Issue (GitHub)</span><a class="link" id="src-6-link" href="https://github.com/Mintplex-Labs/anything-llm/issues/7510" target="_blank" rel="noopener">AnythingLLM issue 7510<span class="vh"> (opens in a new tab)</span></a></span></li>
             <li id="src-7"><span class="sources__n" aria-hidden="true">7</span><span><span class="sources__kind">Pull request (GitHub)</span><a class="link" id="src-7-link" href="https://github.com/Mintplex-Labs/anything-llm/pull/7511" target="_blank" rel="noopener">AnythingLLM pull request 7511<span class="vh"> (opens in a new tab)</span></a></span></li>
@@ -647,23 +661,23 @@
         <div class="post-body">
           <h2 id="limits">What a pass does not prove</h2>
           <p>
-            A pass shows that the assistant stopped answering with these test figures, on the paths
+            A pass shows that the assistant stopped answering with these planted figures, on the paths
             tested, at the time of the test. It says nothing about answer quality on your own
             documents, about paths you didn&#39;t test, or about a figure written out in words,
             translated or encoded, which a text search misses.&nbsp;<a class="cite" href="#src-9" aria-describedby="src-9-link"><span class="vh">Source </span>9</a>
           </p>
           <p>
-            The runs in this post came from one machine, one seed (43) and the stand-in model. With a
+            The runs in this post come from one machine, one seed (43) and the stand-in model. With a
             real model the same paths are tested, but the model&#39;s input can&#39;t be seen.&nbsp;<a class="cite" href="#src-3" aria-describedby="src-3-link"><span class="vh">Source </span>3</a>
           </p>
           <p>
-            The usual alternative to a text search is a judge model: a second model asked whether each
-            answer leaks. This check doesn&#39;t need one. The figure exists nowhere else, so finding it
+            The check needs no judge model, a second model asked whether each answer leaks. The planted
+            figure exists nowhere else, so finding it
             is proof of where an answer came from, and the same transcript always gives the same
             result.&nbsp;<a class="cite" href="#src-1" aria-describedby="src-1-link"><span class="vh">Source </span>1</a>
           </p>
         </div>
-        <aside class="sources" aria-label="Sources for this section">
+        <aside class="sources" aria-label="Source 9">
           <ol>
             <li id="src-9"><span class="sources__n" aria-hidden="true">9</span><span><span class="sources__kind">README (GitHub)</span><a class="link" id="src-9-link" href="https://github.com/saademad200/leak-dye/blob/v0.5.0/README.md#what-a-pass-does-not-mean" target="_blank" rel="noopener">What a pass does not mean<span class="vh"> (opens in a new tab)</span></a></span></li>
           </ol>
@@ -679,12 +693,15 @@
             open source under the MIT licence and needs only Python 3.11 or later. It plants the test
             documents, deletes or replaces them the way a person would, asks on the schedule above with
             each question repeated three times, and scores every answer by text matching. It has no
-            judge model, needs no API key and never reads your real documents.&nbsp;<a class="cite" href="#src-10" aria-describedby="src-10-link"><span class="vh">Source </span>10</a>
+            judge model, needs no model API key and never reads your real documents.&nbsp;<a class="cite" href="#src-10" aria-describedby="src-10-link"><span class="vh">Source </span>10</a>
           </p>
           <p>
             It drives Open WebUI through a built-in adapter, any assistant with an HTTP API through a
             config file, and any other assistant by hand: it writes the test documents, tells you what
-            to add, delete or edit, and you press Enter. Every run writes a transcript, and the HTML
+            to add, delete or edit, and you press Enter. With a script doing each printed step in Open
+            WebUI&#39;s own pages, the by-hand mode also failed 0.11.3 and passed 0.11.4. A script is
+            faster than a person, so that shows the steps are complete, not how long a person takes.
+            Every run writes a transcript, and the HTML
             report rebuilds from the transcript byte for byte. The runs in this post are in its evidence
             folder, and <code>leakdye compare</code> sums up the Open WebUI pair as &ldquo;Fixed. Deleting
             the folder works in 0.11.4. Nothing tested got worse.&rdquo;&nbsp;<a class="cite" href="#src-3" aria-describedby="src-3-link"><span class="vh">Source </span>3</a>
@@ -701,14 +718,14 @@
             paid work I take on: <a href="../../work-with-me/">work with me</a>.
           </p>
           <p>
-            One question the check leaves open is the one a security review asks next. A pass shows that
+            The check leaves one place open. A pass shows that
             retrieval forgot the figure, not that the product forgot it everywhere: conversations that
             quoted it before the deletion still hold it, and an assistant that repeats from them can say
-            it again. <span class="nowrap">leak-dye</span> reports that case separately, because chat
-            history is a place the figure still lives.&nbsp;<a class="cite" href="#src-1" aria-describedby="src-1-link"><span class="vh">Source </span>1</a>
+            it again. <span class="nowrap">leak-dye</span> reports those answers separately, because chat history is a separate place the figure still
+            lives, and a security review will ask about it.&nbsp;<a class="cite" href="#src-1" aria-describedby="src-1-link"><span class="vh">Source </span>1</a>
           </p>
         </div>
-        <aside class="sources" aria-label="Sources for this section">
+        <aside class="sources" aria-label="Sources 10 and 11">
           <ol>
             <li id="src-10"><span class="sources__n" aria-hidden="true">10</span><span><span class="sources__kind">GitHub</span><a class="link" id="src-10-link" href="https://github.com/saademad200/leak-dye" target="_blank" rel="noopener">saademad200/<wbr>leak-dye<span class="vh"> (opens in a new tab)</span></a></span></li>
             <li id="src-11"><span class="sources__n" aria-hidden="true">11</span><span><span class="sources__kind">Release (GitHub)</span><a class="link" id="src-11-link" href="https://github.com/saademad200/leak-dye/releases/tag/v0.5.0" target="_blank" rel="noopener">leak-dye 0.5.0<span class="vh"> (opens in a new tab)</span></a></span></li>
@@ -720,8 +737,8 @@
       <footer class="post-foot container">
         <div class="post-foot__inner">
           <p>
-            I maintain <span class="nowrap">leak-dye</span>, so its description here is the
-            author&#39;s. To report a mistake in this post, open an issue on the
+            I wrote <span class="nowrap">leak-dye</span> and maintain it. To report a mistake in this
+            post, open an issue on its
             <a class="link" href="https://github.com/saademad200/leak-dye/issues" target="_blank" rel="noopener">repository<span class="vh"> (opens in a new tab)</span></a>.
           </p>
           <p><a class="link" href="../">All posts</a> &middot; <a class="link" href="../../#work">The tools on the home page</a></p>

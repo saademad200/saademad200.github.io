@@ -1,5 +1,5 @@
 /* ==========================================================================
-   blog.css: shared styles for /blog/ pages.
+   blog.css: common styles for /blog/ pages.
    Load it after /styles.css. It uses that file's tokens and adds only:
      - the post layout (head, short answer, contents, sections with a sources margin, foot);
      - figure tokens (--fig-*) and figure frames;
@@ -125,7 +125,7 @@
 /* ---------------------------------------------------------- 5. CODE, TABLES */
 .post-body :not(pre) > code, .answer code, figcaption code {
   font: 400 .875em/1 var(--mono); background: var(--surface); padding: .12em .35em;
-  border-radius: var(--r-sm); overflow-wrap: anywhere;
+  border-radius: var(--r-sm);
 }
 .post-body pre {
   font: 400 .875rem/1.6 var(--mono); background: var(--surface); color: var(--ink);
@@ -140,6 +140,11 @@
 .post-table th, .post-table td { text-align: left; vertical-align: top; padding: var(--s-2) var(--s-3) var(--s-2) 0; border-bottom: 1px solid var(--rule); }
 .post-table thead th { font-weight: 600; border-bottom-color: var(--field); }
 .post-table .num { font-family: var(--mono); font-size: .9375rem; white-space: nowrap; }
+@media (max-width: 599px) {
+  .post-table { font-size: .9375rem; }
+  .post-table th, .post-table td { padding-right: var(--s-2); }
+  .post-table .num { font-size: .8125rem; }
+}
 
 /* -------------------------------------------------------------- 6. FIGURES */
 .fig { margin: var(--s-6) 0 0; }
@@ -239,6 +244,7 @@
 }
 @media print {
   .nav, .progress, .step-controls, .replay, .toc, .footer .theme-toggle { display: none !important; }
+  .fig, .fig * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .blog-js .step-list { padding-left: 1.6em; list-style: decimal; }
   .blog-js .step-list li:not(.is-current) { display: list-item; }
   .blog-js .step-list li.is-current { min-height: 0; }
