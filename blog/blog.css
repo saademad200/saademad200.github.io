@@ -353,26 +353,16 @@
 @media (hover: hover) and (pointer: fine) { .tl-replay:hover { border-color: var(--ink); } }
 
 
-/* ------------------------------------------------ the masthead is always dark */
+/* ------------------------------------------------ the masthead follows the theme */
 .mast {
-  color-scheme: dark;
-  --paper: #111418; --surface: #1A1D23; --rule: #2D3137; --field: #70757C;
-  --ink: #E9EBEE; --muted: #B0B4BC; --accent: #8FB2FF; --accent-tint: #1C2A49;
-  --ok: #6DC88F; --danger: #F68678;
-  --fig-follow: #FFB84D; --fig-on-follow: #111418; --fig-fail: #F68678; --fig-ok: #6DC88F;
-  --fig-fail-tint: #3A1E1C; --fig-ok-tint: #15301F; --fig-edge: #70757C; --fig-doc: #111418;
-  --fig-hold: #B0B4BC; --fig-line: #8FB2FF;
-  --fig-ground: #0A0D11; --fig-ground-2: #151A22; --fig-raise: #1C2129; --fig-raise-edge: #2F353E;
-  --fig-bar: #272D37; --fig-shadow: rgba(0, 0, 0, .5); --fig-hi: rgba(255, 255, 255, .06);
-  --fig-src: #7061DB; --fig-store: #2EA2D0; --fig-out: #B84B7C; --fig-proc: #729513;
-  --fig-tint: 13%; --fig-wash: .22; --fig-band: 11%;
   color: var(--ink);
-  background-color: #0B0E13;
+  background-color: var(--fig-ground);
   background-image:
-    linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px);
+    linear-gradient(color-mix(in oklab, var(--ink) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--ink) 4%, transparent) 1px, transparent 1px);
   background-size: 80px 80px;
   background-position: -1px -1px;
+  border-bottom: 1px solid var(--rule);
 }
 .mast a { color: inherit; }
 .mast__in { padding-block: var(--s-6) var(--s-6); }
@@ -412,15 +402,15 @@
 /* ------------------------------------------------------------ the hero plate */
 .mast__plate { padding-block: var(--s-7) var(--s-8); }
 .plate {
-  border: 1px solid rgba(255, 255, 255, .12); background-color: var(--fig-ground);
-  background-image: radial-gradient(circle, rgba(255, 255, 255, .07) 1px, transparent 1.3px);
+  border: 1px solid var(--fig-raise-edge); background-color: var(--fig-ground-2);
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--ink) 8%, transparent) 1px, transparent 1.3px);
   background-size: 22px 22px; border-radius: 4px; overflow: hidden;
 }
 .plate .hero-ground { display: none; }
 .plate__stage { padding: clamp(8px, 2vw, 24px) clamp(0px, 1.5vw, 20px) 4px; }
 .plate__legend {
   display: flex; flex-wrap: wrap; gap: 10px 26px; list-style: none; padding: 14px clamp(16px, 2vw, 24px);
-  border-top: 1px solid rgba(255, 255, 255, .1); font: 400 .8125rem/1.4 var(--mono); color: var(--muted);
+  border-top: 1px solid var(--rule); font: 400 .8125rem/1.4 var(--mono); color: var(--muted);
 }
 .plate__legend li { display: inline-flex; align-items: center; gap: 9px; }
 .plate__legend i { flex: none; width: 11px; height: 11px; border-radius: 2px; }
@@ -435,7 +425,7 @@
 .plate__legend .k-hold { background: transparent; box-shadow: inset 0 0 0 1.5px var(--fig-hold); }
 .plate__cap {
   display: flex; gap: var(--s-4); align-items: flex-start; justify-content: space-between;
-  padding: 14px clamp(16px, 2vw, 24px) 16px; border-top: 1px solid rgba(255, 255, 255, .1);
+  padding: 14px clamp(16px, 2vw, 24px) 16px; border-top: 1px solid var(--rule);
   color: var(--muted); font-size: .9375rem; line-height: 1.55;
 }
 .plate__cap > span { max-width: 52rem; }
@@ -700,4 +690,56 @@ a.cite { transition: background-color .12s ease, color .12s ease; }
   .facts2 dd small { display: inline; margin: 0 0 0 .6em; }
   .mast__plate { padding-top: var(--s-5); }
   .plate__stage { padding-top: 0; }
+}
+
+/* ------------------------------------------------ steps beside the pinned figure (wide screens)
+   The stepped figure widens over the contents rail, the figure pins on the left and the step
+   text scrolls on the right, so the text is never squeezed under the figure. */
+@media (min-width: 1200px) {
+  .scrolly.is-side {
+    position: relative; z-index: 3; width: calc(100% + 16.5rem); max-width: none; margin-left: -16.5rem;
+    display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); column-gap: var(--s-5); align-items: start;
+    padding-block: var(--s-4); background: var(--paper);
+  }
+  .is-side > * { grid-column: 1 / -1; }
+  .is-side > .scrolly__fig { grid-column: 1; grid-row: 1; position: sticky; top: 4.75rem; padding-bottom: 0; margin: 0; }
+  .is-side > .scrolly__steps { grid-column: 2; grid-row: 1; margin-top: 0; max-width: none; }
+  .is-side.is-live .scrolly__steps li { margin-bottom: 46vh; }
+  .is-side.is-live .scrolly__steps li:first-child { margin-top: 14vh; }
+  .is-side.is-live .scrolly__steps li:last-child { margin-bottom: 34vh; }
+  .is-side .scrolly__steps li { padding: var(--s-4); font-size: 1.0625rem; }
+}
+@media print { .scrolly.is-side { display: block; width: auto; margin-left: 0; } }
+
+/* ------------------------------------------------ one step at a time (Back and Next)
+   The figure scrolls; the current step's text and the controls stay docked at the bottom of the
+   screen while the figure is in view, so the text is always beside the buttons. */
+.scrolly.is-static { display: flex; flex-direction: column; }
+.is-static > .scrolly__fig { display: contents; }
+.is-static .scrolly__fig > * { order: 1; }
+.is-static > .scrolly__steps { order: 2; position: sticky; bottom: var(--ctl-h, 60px); z-index: 2; margin: var(--s-3) 0 0; max-width: none; }
+.is-static .scrolly__steps li.is-current { box-shadow: 0 -10px 24px -6px var(--paper), 0 0 0 1px var(--rule); font-size: 1rem; line-height: 1.5; padding: var(--s-3) var(--s-4); }
+.is-static .scrolly__fig > .step-controls2 { order: 3; position: sticky; bottom: 0; z-index: 2; margin: 0; padding-block: 8px; background: var(--paper); }
+.is-static > figcaption, .is-static > details { order: 4; }
+@media print { .is-static > .scrolly__steps, .is-static .scrolly__fig > .step-controls2 { position: static; } }
+
+/* ------------------------------------------------ the hero comes before the fact strip, so its number
+   is on the first screen of a short laptop and of a phone */
+.mast { display: flex; flex-direction: column; }
+.mast > .strip2 { order: 3; border-bottom: 0; }
+@media (min-width: 600px) { .mast__plate { padding-block: var(--s-4) var(--s-6); } }
+@media (max-width: 599px) {
+  .mast__in { padding-block: var(--s-3) var(--s-4); }
+  .mast .eyebrow2 { margin-top: var(--s-3); }
+  .mast .title2 { margin-top: var(--s-2); font-size: clamp(1.75rem, 1rem + 4vw, 2.1rem); line-height: 1.08; }
+  .mast .title2--long { font-size: clamp(1.55rem, .9rem + 3.4vw, 1.85rem); }
+  .mast .dek2 { margin-top: var(--s-3); font-size: 1rem; line-height: 1.5; }
+  .mast__plate { padding-block: 0 var(--s-4); }
+  .facts2 { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-block: var(--s-3); }
+  .facts2 > div { display: flex; gap: 8px; align-items: baseline; }
+  .facts2 .facts2__wide { flex-basis: 100%; display: block; }
+  .facts2 dt { font-size: .625rem; }
+  .facts2 .facts2__wide dt { display: inline; margin-right: 8px; }
+  .facts2 dd, .facts2 .facts2__wide dd { display: inline; margin: 0; font-size: .8125rem; }
+  .facts2 dd small { display: inline; margin: 0 0 0 .5em; font-size: .75rem; }
 }

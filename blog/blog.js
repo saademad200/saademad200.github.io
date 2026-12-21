@@ -251,10 +251,19 @@
     var count = fig.querySelector(".step-count"), back = fig.querySelector('[data-dir="-1"]'), next = fig.querySelector('[data-dir="1"]');
     var live = document.createElement("p");
     live.className = "vh"; live.setAttribute("aria-live", "polite"); fig.appendChild(live);
-    /* A figure that draws itself is too tall to pin on a narrow screen: there it shows one
-       step at a time with Back and Next, and does not follow the scroll. */
-    var pinned = !!tl || !window.matchMedia || window.matchMedia("(min-width: 900px)").matches;
-    fig.classList.add("tl-on", pinned ? "is-live" : "is-static");
+    /* Pinned and following the scroll only when the step text stays readable: on a wide screen
+       the steps run beside the figure; otherwise the figure pins above them if at least 220 px
+       of text is left under it. Failing both, it shows one step at a time with Back and Next. */
+    var ctl = fig.querySelector(".step-controls2");
+    var box = fig.querySelector(".scrolly__fig"), vh = window.innerHeight, pinned = false, side = false;
+    fig.classList.add("tl-on");
+    if (canWatch && window.matchMedia && window.matchMedia("(min-width: 1200px)").matches) {
+      fig.classList.add("is-side");
+      side = pinned = box.offsetHeight <= vh - 92;
+      if (!side) fig.classList.remove("is-side");
+    }
+    if (canWatch && !side) pinned = vh - 68 - box.offsetHeight >= 220;
+    fig.classList.add(pinned ? "is-live" : "is-static");
     if (tl) tl.seek(T[1]);
     function show(n, said) {
       if (n === cur || n < 1 || n > total) return;
@@ -266,6 +275,7 @@
       fig.setAttribute("data-step", String(n));
       if (tl) { if (n === prev + 1 && !reduce.matches) tl.play(T[n - 1], T[n]); else tl.seek(T[n]); }
       fig.dispatchEvent(new CustomEvent("stepchange", { detail: { step: n, total: total } }));
+      if (!pinned && ctl) fig.style.setProperty("--ctl-h", ctl.offsetHeight + "px");
       if (said) live.textContent = "Step " + n + " of " + total + ". " + items[n - 1].textContent.replace(/\s+/g, " ").trim();
     }
     function go(d) {
@@ -273,7 +283,7 @@
       if (n < 1 || n > total) return;
       if (canWatch && pinned) {
         var r = items[n - 1].getBoundingClientRect();
-        window.scrollTo({ top: window.pageYOffset + r.top - window.innerHeight * 0.76, behavior: reduce.matches ? "auto" : "smooth" });
+        window.scrollTo({ top: window.pageYOffset + r.top - window.innerHeight * (side ? 0.36 : 0.76), behavior: reduce.matches ? "auto" : "smooth" });
       }
       show(n, true);
     }
@@ -281,12 +291,12 @@
       if (b) b.addEventListener("click", function () { if (b.getAttribute("aria-disabled") !== "true") go(+b.getAttribute("data-dir")); });
     });
     if (!canWatch || !pinned) { show(1); return; }
-    /* A step is current while its text is in the band below the pinned figure. */
+    /* A step is current while its text is in the band below, or beside, the pinned figure. */
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) show(Array.prototype.indexOf.call(items, en.target) + 1);
       });
-    }, { rootMargin: "-72% 0px -8% 0px" });
+    }, { rootMargin: side ? "-30% 0px -50% 0px" : "-72% 0px -8% 0px" });
     each(items, function (li) { io.observe(li); });
     var first = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting && !cur) show(1); });
