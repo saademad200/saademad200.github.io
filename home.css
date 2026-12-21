@@ -240,3 +240,36 @@
   .tool2__lead > .tool2__tags, .tool2__lead > .how2 { order: 4; margin-top: var(--s-2); }
   .tool2__more { order: 5; }
 }
+
+/* ================================================================ pass 2: under 7,000 px at 1440 */
+#research .section__h, #experience .section__h, #about .section__h, #skills .section__h, #contact .section__h { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2rem); }
+#research .section__intro { margin-top: var(--s-1); font-size: 1rem; }
+.paper { padding: var(--s-4); }
+.paper__title { margin-top: var(--s-2); }
+.paper__gist { margin-top: var(--s-2); }
+.paper__link { margin-top: var(--s-3); font-size: .9375rem; }
+.job__body { margin-top: var(--s-2); }
+.footer { padding-block: var(--s-4); }
+.contact__list li { padding: 7px 0; }
+@media (min-width: 1024px) {
+  .job { grid-template-columns: 11rem minmax(0, 1fr); }
+  .job__body { max-width: 58rem; }
+  .job__head2, .job > div { display: block; }
+  #work .group__label + .group__intro { margin-top: var(--s-2); }
+  #work .section__body { margin-top: var(--s-4); }
+  .tool2 { padding-block: var(--s-4); }
+  /* skills: the six groups in one band, credentials and achievements in four columns */
+  .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--s-2); }
+  #skills .subsection { margin-top: var(--s-3); }
+  #skills .creds { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s-5); }
+  #skills .creds li { padding: 5px 0; }
+  #contact .contact__grid { grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: var(--s-6); }
+  #contact .contact__side { grid-column: 1; display: flex; align-items: center; gap: var(--s-4); }
+  #contact .contact__where { margin-top: 0; }
+  #about .facts { margin-top: var(--s-3); }
+}
+#work .section__intro { display: none; }
+.band2__in { padding-block: var(--s-5); }
+#work .group + .group { margin-top: var(--s-5); }
+@media (min-width: 1024px) { .hero2 { padding-bottom: var(--s-5); } .job { padding-block: 10px; } #skills .skills__note { font-size: .8125rem; } }
+#about.section, #contact.section, #research.section { padding-block: var(--s-5); }
