@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>When can you trust an extracted field without review?</title>
+  <meta name="description" content="Pick an auto-accept threshold you can defend: the add-one rule, the checks that refuse one, and real numbers from 192 scored receipt fields.">
+  <meta name="author" content="Syed Saad Hasan Emad">
+  <link rel="canonical" href="https://saademad200.github.io/blog/when-to-trust-an-extracted-field/">
+  <link rel="alternate" type="application/atom+xml" title="Syed Saad Hasan Emad: blog" href="https://saademad200.github.io/blog/feed.xml">
+
+  <meta name="theme-color" content="#FBFCFE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230A0C10'/%3E%3Crect x='9.5' y='9.5' width='13' height='13' fill='%23FFB84D' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Syed Saad Hasan Emad">
+  <meta property="og:title" content="When can you accept an extracted field without a person checking it?">
+  <meta property="og:description" content="Pick an auto-accept threshold you can defend: the add-one rule, the checks that refuse one, and real numbers from 192 scored receipt fields.">
+  <meta property="og:url" content="https://saademad200.github.io/blog/when-to-trust-an-extracted-field/">
+  <meta property="og:image" content="https://saademad200.github.io/blog/when-to-trust-an-extracted-field/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="When can you accept an extracted field without a person checking it? 192 scored fields from 32 CORD receipts on a score axis. Four are wrong, and receipt 0148's subtotal, wrong, scored 0.9311.">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta property="article:modified_time" content="2026-12-21">
+  <meta property="article:author" content="https://saademad200.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="When can you accept an extracted field without a person checking it?">
+  <meta name="twitter:description" content="Pick an auto-accept threshold you can defend: the add-one rule, the checks that refuse one, and real numbers from 192 scored receipt fields.">
+  <meta name="twitter:image" content="https://saademad200.github.io/blog/when-to-trust-an-extracted-field/og.png">
+  <meta name="twitter:image:alt" content="192 scored fields from 32 CORD receipts on a score axis. Four are wrong, and receipt 0148's subtotal, wrong, scored 0.9311.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://saademad200.github.io/blog/when-to-trust-an-extracted-field/#article",
+        "headline": "When can you accept an extracted field without a person checking it?",
+        "description": "Pick an auto-accept threshold you can defend: the add-one rule, the checks that refuse one, and real numbers from 192 scored receipt fields.",
+        "image": ["https://saademad200.github.io/blog/when-to-trust-an-extracted-field/og.png"],
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://saademad200.github.io/#person",
+          "name": "Syed Saad Hasan Emad",
+          "url": "https://saademad200.github.io/",
+          "sameAs": ["https://github.com/saademad200", "https://www.linkedin.com/in/saademad/"]
+        },
+        "publisher": { "@id": "https://saademad200.github.io/#person" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://saademad200.github.io/blog/when-to-trust-an-extracted-field/" },
+        "isPartOf": { "@id": "https://saademad200.github.io/blog/#blog" },
+        "about": ["Document data extraction", "Confidence thresholds for accepting extracted fields", "Human review of extracted fields"],
+        "mentions": [
+          { "@type": "SoftwareSourceCode", "name": "Ledger", "codeRepository": "https://github.com/saademad200/ledger-document-extraction", "license": "https://opensource.org/licenses/MIT" },
+          { "@type": "Dataset", "name": "CORD: a consolidated receipt dataset", "url": "https://github.com/clovaai/cord", "license": "https://creativecommons.org/licenses/by/4.0/" }
+        ],
+        "wordCount": 3131
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Blog", "item": "https://saademad200.github.io/blog/" },
+          { "@type": "ListItem", "position": 2, "name": "When can you accept an extracted field without a person checking it?", "item": "https://saademad200.github.io/blog/when-to-trust-an-extracted-field/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Theme before first paint (same as the home page): a saved choice wins, otherwise the OS decides -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.remove('no-js');
+      var theme = null;
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) { /* no saved choice */ }
+      if (!theme) theme = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      d.setAttribute('data-theme', theme);
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', theme === 'light' ? '#FBFCFE' : '#111418');
+    })();
+  </script>
+
+  <link rel="preload" href="../../assets/fonts/CitedSerif-Var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../blog.css">
+
+  <!-- This post's figures only. Every state lives here, under [data-step="n"]; blog.js and the
+       script at the end of the page only switch states, and the slider on the last step moves the
+       threshold. The hop-and-orbit motion in figure 3 and the self-drawing line in figure 1 are
+       adapted, rewritten in CSS, from MIT-licensed animation templates,
+       Copyright (c) 2026 Artem Novitckii. -->
+  <style>
+    /* ---------- Short answer: the key points list ---------- */
+    #answer-points { margin-top: var(--s-3); padding-left: 1.3em; }
+    #answer-points li + li { margin-top: var(--s-2); }
+
+    /* ---------- Figure 1: the threshold over 192 real fields (stepper, slider on step 6) ---------- */
+    #fig-threshold .scene {
+      padding: var(--s-4); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r);
+    }
+    #fig-threshold .legend {
+      display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin: 0; padding: 0; list-style: none;
+      font: 500 .8125rem/1.4 var(--mono); color: var(--muted);
+    }
+    #fig-threshold .legend li { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+    #fig-threshold .legend svg { width: 14px; height: 14px; flex: none; }
+    #fig-threshold .js-only { display: none; }
+    .blog-js #fig-threshold .js-only { display: inline; }
+    #fig-threshold .legend .lg-later { display: none; }
+    #fig-threshold:not([data-step="1"]):not([data-step="2"]) .legend .lg-later { display: inline-flex; }
+    #fig-threshold:not([data-step="1"]):not([data-step="2"]) .legend .lg-early { display: none; }
+    /* Two layouts of the same fields: wide, and narrow below 600 px. */
+    #fig-threshold .stage { position: relative; margin-top: var(--s-3); }
+    #fig-threshold .stage--n { display: none; }
+    @media (max-width: 599px) {
+      #fig-threshold .stage--w { display: none; }
+      #fig-threshold .stage--n { display: block; }
+    }
+    #fig-threshold .dots-box, #fig-threshold .curve-box, #fig-threshold .ticks { position: relative; }
+    #fig-threshold .thr-dots, #fig-threshold .thr-curve { display: block; width: 100%; height: auto; }
+    #fig-threshold .thr-curve { overflow: hidden; }
+    #fig-threshold .ticks { height: 1.35rem; font: 400 .75rem/1.35rem var(--mono); color: var(--muted); }
+    #fig-threshold .ticks span { position: absolute; top: 0; transform: translateX(-50%); }
+    #fig-threshold .panel-name { margin: var(--s-2) 0 var(--s-1); font: 400 .75rem/1.35 var(--mono); color: var(--muted); }
+    #fig-threshold .grid, #fig-threshold .guide { stroke: var(--fig-grid); stroke-width: 1; }
+    #fig-threshold .leader { stroke: var(--fig-follow); stroke-width: 1; }
+    #fig-threshold .est {
+      fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round;
+      stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s var(--ease-out);
+    }
+    .blog-js #fig-threshold[data-step="1"] .est { stroke-dashoffset: 1; transition-duration: .2s; }
+    .blog-js #fig-threshold[data-step="1"] .off-top { opacity: 0; }
+    /* A field: grey before any threshold; accepted (filled green) or to a person (hollow) after. */
+    #fig-threshold circle.f { fill: var(--fig-edge); stroke: transparent; stroke-width: 1.2; transition: fill .3s ease, stroke .3s ease; }
+    #fig-threshold .w .ring { fill: var(--surface); stroke: var(--fig-fail); stroke-width: 1.4; }
+    #fig-threshold .w .x { fill: none; stroke: var(--fig-fail); stroke-width: 1.8; stroke-linecap: round; }
+    #fig-threshold .fw .ring { stroke: var(--fig-follow); stroke-width: 2; }
+    #fig-threshold .fw .x { stroke: var(--fig-follow); stroke-width: 2.2; }
+    #fig-threshold:is([data-step="3"], [data-step="4"], [data-step="5"], [data-step="6"]) circle.f { fill: var(--fig-ok); }
+    #fig-threshold[data-step="4"] circle.b4,
+    #fig-threshold[data-step="5"] circle.b5,
+    #fig-threshold[data-step="6"]:not(.is-play) circle.b6,
+    #fig-threshold.is-play circle.rv { fill: var(--surface); stroke: var(--fig-hold); }
+    #fig-threshold[data-step="4"] .b4 .ring,
+    #fig-threshold[data-step="5"] .b5 .ring,
+    #fig-threshold[data-step="6"]:not(.is-play) .b6 .ring,
+    #fig-threshold.is-play .rv .ring { stroke-dasharray: 2.2 1.8; }
+    /* The budget line that the current step uses is drawn as a limit. */
+    #fig-threshold[data-step="3"] .g5, #fig-threshold[data-step="4"] .g2, #fig-threshold[data-step="5"] .g1 {
+      stroke: var(--fig-line); stroke-width: 1.5; stroke-dasharray: 5 4;
+    }
+    #fig-threshold[data-step="3"] .budget.b5, #fig-threshold[data-step="4"] .budget.b2,
+    #fig-threshold[data-step="5"] .budget.b1 { color: var(--fig-line); font-weight: 600; }
+    /* Labels are HTML on top of the drawing, so they stay readable at 360 px. */
+    #fig-threshold .ov {
+      position: absolute; pointer-events: none; white-space: nowrap;
+      font: 400 .75rem/1.2 var(--mono); color: var(--muted);
+    }
+    #fig-threshold .budget { transform: translateY(-50%); }
+    #fig-threshold .off-top { transition: opacity .3s ease 1s; }
+    #fig-threshold .follow-label {
+      transform: translate(-100%, -30%); text-align: right; line-height: 1.25;
+      color: var(--fig-follow); font-weight: 500;
+    }
+    #fig-threshold .follow-label b { font-weight: 600; }
+    /* The threshold, its value and the estimate it gives: one position per layout. */
+    #fig-threshold .line, #fig-threshold .flag, #fig-threshold .marker {
+      position: absolute; pointer-events: none;
+      transition: left .55s var(--ease-out), top .55s var(--ease-out), opacity .25s ease;
+    }
+    #fig-threshold .stage--w :is(.line, .flag) { left: var(--txw, 1.85%); }
+    #fig-threshold .stage--n :is(.line, .flag) { left: var(--txn, 2.5%); }
+    #fig-threshold .stage--w .marker { left: var(--txw, 1.85%); }
+    #fig-threshold .stage--n .marker { left: var(--txn, 2.5%); }
+    #fig-threshold .line { top: 0; bottom: 4px; border-left: 1.5px dashed var(--fig-line); }
+    #fig-threshold .flag {
+      top: 0; transform: translateX(6px); padding: 1px 5px; border-radius: var(--r-sm);
+      font: 600 .75rem/1.3 var(--mono); color: var(--on-accent); background: var(--fig-line); white-space: nowrap;
+    }
+    #fig-threshold.flag-left .flag { transform: translateX(calc(-100% - 6px)); }
+    #fig-threshold .marker {
+      top: var(--ty, 57.333%); width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%;
+      background: var(--ink); box-shadow: 0 0 0 2px var(--surface);
+    }
+    #fig-threshold .halo { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--ink); opacity: 0; }
+    #fig-threshold .marker.pulse .halo { animation: thr-halo .7s ease-out both; }
+    @keyframes thr-halo { from { transform: scale(1); opacity: .5; } to { transform: scale(3.4); opacity: 0; } }
+    #fig-threshold[data-step="1"] :is(.line, .flag, .marker) { opacity: 0; }
+    #fig-threshold[data-step="2"] { --txw: 4.668%; --txn: 4.474%; --ty: 56.276%; }
+    #fig-threshold[data-step="3"] { --txw: 4.668%; --txn: 4.474%; --ty: 56.276%; }
+    #fig-threshold[data-step="4"] { --txw: 42.432%; --txn: 41.727%; --ty: 79.601%; }
+    #fig-threshold[data-step="5"] { --txw: 52.866%; --txn: 52.020%; --ty: 87.288%; }
+    #fig-threshold[data-step="6"] { --txw: 82.983%; --txn: 81.730%; --ty: 65.333%; }
+    /* The readout: what the threshold gives at this step. */
+    #fig-threshold .readout {
+      display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin-top: var(--s-3);
+      font: 400 .8125rem/1.4 var(--mono); color: var(--muted);
+    }
+    #fig-threshold .readout b { font-weight: 600; color: var(--ink); }
+    #fig-threshold .readout .tag:empty { display: none; }
+    #fig-threshold .readout .tag { color: var(--ink); font-weight: 500; }
+    /* The slider: part of the controls row, shown on the last step only. */
+    #fig-threshold .step-controls { flex-wrap: wrap; }
+    #fig-threshold .thr-play { display: none; flex: 1 1 15rem; align-items: center; gap: var(--s-3); }
+    .blog-js #fig-threshold[data-step="6"] .thr-play { display: flex; }
+    #fig-threshold .thr-play label { font: 500 .875rem/1.3 var(--mono); color: var(--ink); }
+    #fig-threshold .thr-play input { flex: 1 1 auto; min-width: 0; min-height: 44px; accent-color: var(--fig-line); }
+    @media (max-width: 599px) {
+      #fig-threshold .scene { padding: var(--s-3); }
+      #fig-threshold .ov, #fig-threshold .flag, #fig-threshold .ticks { font-size: .6875rem; }
+    }
+
+    /* ---------- Figure 2: 32 receipts, six fields each (static) ---------- */
+    #fig-receipts .scene {
+      padding: var(--s-4); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r);
+    }
+    #fig-receipts .rcs {
+      display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--s-3) var(--s-2);
+      max-width: 34rem; margin: 0; padding: 0; list-style: none;
+    }
+    #fig-receipts li, #fig-gates li { margin: 0; }
+    #fig-receipts .rc svg { display: block; width: 100%; height: auto; }
+    #fig-receipts .doc { fill: var(--fig-doc); stroke: var(--fig-edge); stroke-width: 1; }
+    #fig-receipts .fold { fill: none; stroke: var(--fig-edge); stroke-width: 1; }
+    #fig-receipts .rc--named .doc, #fig-receipts .rc--named .fold { stroke: var(--ink); stroke-width: 1.5; }
+    #fig-receipts .m { fill: var(--fig-edge); }
+    #fig-receipts .x-fail, #fig-receipts .x-follow { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+    #fig-receipts .x-fail { stroke: var(--fig-fail); }
+    #fig-receipts .x-follow { stroke: var(--fig-follow); }
+    #fig-receipts .rc__n { display: block; margin-top: 2px; text-align: center; font: 600 .75rem/1.3 var(--mono); color: var(--ink); }
+    #fig-receipts .legend {
+      display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin: var(--s-3) 0 0; padding: 0; list-style: none;
+      font: 500 .8125rem/1.4 var(--mono); color: var(--muted);
+    }
+    #fig-receipts .legend li { display: inline-flex; align-items: center; gap: 6px; }
+    #fig-receipts .legend svg { width: 14px; height: 14px; }
+    @media (max-width: 599px) { #fig-receipts .scene { padding: var(--s-3); } #fig-receipts .rcs { gap: var(--s-2) 6px; } }
+
+    /* ---------- Figure 3: the same gates, two outcomes (draws on entry) ---------- */
+    /* A list per run when the figure is narrow; a track with a hopping dot from 730 px of figure. */
+    #fig-gates { container: gates / inline-size; }
+    #fig-gates .scene {
+      padding: var(--s-4); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r);
+    }
+    #fig-gates .cols { display: none; }
+    #fig-gates .run { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+    #fig-gates .run + .run { margin-top: var(--s-4); }
+    #fig-gates .run__name { font: 600 1rem/1.3 var(--serif); }
+    #fig-gates .run__name span { display: block; font: 400 .8125rem/1.4 var(--mono); color: var(--muted); }
+    #fig-gates .run__track { position: relative; container-type: inline-size; min-width: 0; }
+    #fig-gates .run__gates { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+    #fig-gates .gate {
+      display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3);
+      min-width: 0; padding: var(--s-2); background: var(--paper); border: 1px solid var(--fig-edge);
+      border-radius: var(--r-sm); font: 500 .8125rem/1.35 var(--mono); overflow-wrap: break-word;
+    }
+    #fig-gates .gate__k { flex: none; color: var(--muted); font-weight: 400; }
+    #fig-gates .gate__v { flex: 1 1 auto; min-width: 0; text-align: right; }
+    #fig-gates .gate.is-ok { border-color: var(--fig-ok); }
+    #fig-gates .gate.is-ok .gate__v { color: var(--fig-ok); }
+    #fig-gates .gate.is-fail { border-color: var(--fig-fail); background: var(--fig-fail-tint); }
+    #fig-gates .gate.is-fail .gate__v { color: var(--fig-fail); }
+    #fig-gates .gate.is-hold { border-style: dashed; border-color: var(--fig-hold); }
+    #fig-gates .gate.is-hold .gate__v { color: var(--muted); }
+    #fig-gates .gate--end.is-ok { background: var(--fig-ok-tint); }
+    #fig-gates .gate__v b { font-weight: 700; }
+    #fig-gates .carrier { display: none; }
+    #fig-gates .replay { display: none; }
+    #fig-gates li { margin: 0; }
+    @keyframes gate-hop {
+      0.0% { transform: translate(calc(-2cqw - 50%), calc(0px + 50%)); }
+      1.9% { transform: translate(calc(-2cqw - 50%), calc(0px + 50%)); }
+      7.6% { transform: translate(calc(4.0cqw - 50%), calc(-14px + 50%)); }
+      13.3% { transform: translate(calc(10cqw - 50%), calc(0px + 50%)); }
+      16.3% { transform: translate(calc(10cqw - 50%), calc(0px + 50%)); }
+      22.8% { transform: translate(calc(20.0cqw - 50%), calc(-14px + 50%)); }
+      29.3% { transform: translate(calc(30cqw - 50%), calc(0px + 50%)); }
+      32.3% { transform: translate(calc(30cqw - 50%), calc(0px + 50%)); }
+      38.8% { transform: translate(calc(40.0cqw - 50%), calc(-14px + 50%)); }
+      45.2% { transform: translate(calc(50cqw - 50%), calc(0px + 50%)); }
+      48.3% { transform: translate(calc(50cqw - 50%), calc(0px + 50%)); }
+      54.8% { transform: translate(calc(60.0cqw - 50%), calc(-14px + 50%)); }
+      61.2% { transform: translate(calc(70cqw - 50%), calc(0px + 50%)); }
+      64.3% { transform: translate(calc(70cqw - 50%), calc(0px + 50%)); }
+      70.7% { transform: translate(calc(80.0cqw - 50%), calc(-14px + 50%)); }
+      77.2% { transform: translate(calc(90cqw - 50%), calc(0px + 50%)); }
+      100.0% { transform: translate(calc(90cqw - 50%), calc(0px + 50%)); }
+    }
+    @container gates (min-width: 730px) {
+      #fig-gates .cols, #fig-gates .run { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--s-3); }
+      #fig-gates .cols__k { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-2); font: 500 .75rem/1.3 var(--mono); color: var(--muted); }
+      #fig-gates .run, #fig-gates .run + .run { margin-top: var(--s-3); }
+      #fig-gates .run__track { padding-bottom: 22px; }
+      #fig-gates .run__track::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--fig-edge);
+      }
+      #fig-gates .run__gates { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      #fig-gates .gate { display: block; }
+      #fig-gates .gate__k { display: none; }
+      #fig-gates .gate__v { text-align: left; }
+      #fig-gates .carrier {
+        display: block; position: absolute; left: 0; bottom: 8px; width: 12px; height: 12px;
+        transform: translate(calc(90cqw - 50%), 50%);
+      }
+      #fig-gates .carrier .dot { position: absolute; inset: 0; border-radius: 50%; background: var(--ink); }
+      #fig-gates .orbit { position: absolute; left: -10px; top: -10px; width: 32px; height: 32px; overflow: visible; }
+      #fig-gates .orbit circle { fill: none; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
+      #fig-gates .run--pass .orbit circle { stroke: var(--fig-ok); }
+      #fig-gates .run--fail .orbit circle { stroke: var(--fig-fail); }
+      .blog-js #fig-gates .replay { display: inline-block; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @container gates (min-width: 730px) {
+        .blog-js #fig-gates:not(.in-view) .gate { border-style: dashed; border-color: var(--fig-hold); background: var(--paper); }
+        .blog-js #fig-gates:not(.in-view) .gate__v { opacity: 0; }
+        .blog-js #fig-gates:not(.in-view) .carrier { transform: translate(calc(-2cqw - 50%), 50%); }
+        .blog-js #fig-gates:not(.in-view) .orbit circle { stroke-dashoffset: 1; }
+        .blog-js #fig-gates.in-view .gate, .blog-js #fig-gates.in-view .gate__v {
+          transition: border-color .25s ease, background-color .25s ease, opacity .25s ease;
+          transition-delay: calc(.35s + var(--i) * .42s);
+        }
+        .blog-js #fig-gates.in-view .carrier { animation: gate-hop 2.63s ease-in-out both; }
+        .blog-js #fig-gates.in-view .orbit circle { transition: stroke-dashoffset .5s ease 2.1s; }
+      }
+    }
+
+    /* ---------- Figure 4: the certificate itself ---------- */
+    #fig-cert pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #fig-threshold .line, #fig-threshold .flag, #fig-threshold .marker, #fig-threshold circle.f, #fig-threshold .est { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="nav" id="top">
+    <div class="nav__inner container">
+      <a class="nav__brand" href="../../">Syed Saad Hasan Emad</a>
+
+      <nav class="nav__links" id="navPanel" aria-label="Primary">
+        <ul class="nav__list" id="navList">
+          <li><a class="nav__link" href="../../#work">Work</a></li>
+          <li><a class="nav__link" href="../../#research">Research</a></li>
+          <li><a class="nav__link is-section" href="../">Blog</a></li>
+          <li><a class="nav__link" href="../../#experience">Experience</a></li>
+          <li><a class="nav__link" href="../../#about">About</a></li>
+          <li><a class="nav__link" href="../../#contact">Contact</a></li>
+          <li class="nav__item--menu"><a class="nav__link" href="../../work-with-me/">Work with me</a></li>
+          <li class="nav__item--menu"><a class="nav__link" href="../../assets/saadhasan_resume_ats_1page.pdf" download>Download CV (PDF)</a></li>
+        </ul>
+        <span class="nav__tick" id="navTick" aria-hidden="true"></span>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" type="button"
+                aria-label="Switch to dark theme" title="Switch theme">
+          <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/>
+              <line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/>
+              <line x1="5.2" y1="5.2" x2="7" y2="7"/><line x1="17" y1="17" x2="18.8" y2="18.8"/>
+              <line x1="18.8" y1="5.2" x2="17" y2="7"/><line x1="7" y1="17" x2="5.2" y2="18.8"/>
+            </g>
+          </svg>
+        </button>
+        <a class="nav__cv" href="../../assets/saadhasan_resume_ats_1page.pdf" download>CV</a>
+        <a class="btn btn--primary" href="../../work-with-me/">Work with me</a>
+        <button class="nav__menu-btn" id="menuBtn" type="button"
+                aria-expanded="false" aria-controls="navPanel">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="post" aria-labelledby="post-h">
+
+      <!-- ============================== POST HEAD ============================== -->
+      <header class="post-head container">
+        <p class="crumb"><a class="link" href="../">Blog</a></p>
+        <h1 class="post-title" id="post-h">When can you accept an extracted field without a person checking it?</h1>
+        <p class="lead post-lead">
+          Finance has one question about the extraction pilot: which fields can we post without
+          anyone checking them, and how many of those will be wrong? A confidence score can't
+          answer that on its own. A score of 0.93 says the extractor is surer of this field than of
+          one at 0.90, and says nothing about how often fields at 0.93 are wrong.
+        </p>
+        <p class="lead post-lead">
+          This post shows how to choose an auto-accept threshold you can defend on your own labelled
+          documents, and when the honest answer is to refuse to choose one.
+        </p>
+        <p class="byline">
+          By <a class="link" rel="author" href="../../">Syed Saad Hasan Emad</a>, who wrote Ledger,
+          the open-source extractor the numbers below come from.
+          Published <time datetime="2026-12-21">21 December 2026</time>, updated
+          <time datetime="2026-12-21">21 December 2026</time>. About 14 minutes to read.
+        </p>
+      </header>
+
+      <div class="container">
+        <section class="answer" aria-labelledby="short-answer">
+          <h2 class="answer__h" id="short-answer">Short answer</h2>
+          <p>
+            Accept an extracted field without review only above a threshold chosen on labelled
+            documents: the lowest score at which (1 + wrong fields) ÷ (1 + accepted fields) is within
+            your error budget. Split the sample by document, and ask for at least 30 documents and 50
+            accepted fields. When the sample is too small, too clustered or too tied to support any
+            threshold, refuse.
+          </p>
+          <ul id="answer-points">
+            <li>A confidence score ranks fields. Only labelled documents turn a cutoff into an error rate.</li>
+            <li>The add-one rule counts the next, unseen field as wrong. So even a sample with no errors
+              needs 1/α − 1 accepted fields: 19 for a 5% budget, 99 for 1%.</li>
+            <li>Fields from one document fail together. On 32 receipts, 192 fields carried about as much
+              information as 77 independent ones.</li>
+            <li>A refusal is a valid result. On the same receipts, the line items had too few distinct
+              scores and no threshold within 5%, so every line-item row goes to a person.</li>
+            <li>Every certificate Ledger has committed bounds the expected error. None carries the
+              stronger high-probability bound, and none has been tested on held-out documents yet.</li>
+          </ul>
+        </section>
+
+        <nav class="toc" aria-labelledby="toc-h">
+          <h2 class="toc__h" id="toc-h">On this page</h2>
+          <ol>
+            <li><a class="link" href="#not-a-rate">Why a confidence score is not an error rate</a></li>
+            <li><a class="link" href="#the-example">The example: 192 fields from 32 receipts</a></li>
+            <li><a class="link" href="#add-one">The add-one rule picks the threshold</a></li>
+            <li><a class="link" href="#zero-errors">Zero errors still needs a sample</a></li>
+            <li><a class="link" href="#documents">Count documents, not fields</a></li>
+            <li><a class="link" href="#no-threshold">When the honest answer is no threshold</a></li>
+            <li><a class="link" href="#promises">What the certificate promises, and what it does not</a></li>
+            <li><a class="link" href="#costs">What it costs</a></li>
+            <li><a class="link" href="#diy">Do it yourself</a></li>
+            <li><a class="link" href="#ledger">Ledger runs these checks for you</a></li>
+            <li><a class="link" href="#open-question">The open question</a></li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- ============================== 1. NOT A RATE ============================== -->
+      <section class="post-sec container with-margin" aria-labelledby="not-a-rate">
+        <div class="post-body">
+          <h2 id="not-a-rate">Why a confidence score is not an error rate</h2>
+          <p>
+            A confidence score tells you which fields the extractor is surer of. It does not tell you
+            how many fields above any cutoff are wrong. That number exists only for documents where
+            you know the right answers. A cutoff of 0.90 chosen because it looks safe promises
+            nothing. The same cutoff chosen because, on 32 labelled receipts, the fields above it were
+            wrong at a known rate is a claim you can check.
+          </p>
+          <p>In the example below, one wrong field scored 0.9311, higher than 13 correct ones.</p>
+        </div>
+      </section>
+
+      <!-- ============================== 2. THE EXAMPLE ============================== -->
+      <section class="post-sec container with-margin" aria-labelledby="the-example">
+        <div class="post-body">
+          <h2 id="the-example">The example: 192 fields from 32 receipts</h2>
+          <p>
+            The example is a calibration sample from CORD, a public corpus of Indonesian receipts with
+            labels published by Naver Clova AI under CC BY 4.0.&nbsp;<a class="cite" href="#src-1" aria-describedby="src-1-link"><span class="vh">Source </span>1</a>
+            The documents and the right answers are someone else's, which is why I use it here. On 16
+            December 2026, Ledger 0.1.2 read the 71 receipts of its calibration split, with
+            <code>claude-sonnet-5</code> and <code>claude-haiku-4-5</code> as its two readers. The 32
+            receipts in the half that sets the threshold give six money fields each (subtotal, tax,
+            service, total, cash and change): 192 fields, each with a score and a label saying whether
+            the value was right.&nbsp;<a class="cite" href="#src-2" aria-describedby="src-2-link"><span class="vh">Source </span>2</a>
+          </p>
+          <p>Four of the 192 are wrong:&nbsp;<a class="cite" href="#src-3" aria-describedby="src-3-link"><span class="vh">Source </span>3</a></p>
+          <ul>
+            <li>
+              <strong>Receipt 0047, three fields</strong> (cash, total, change). The till prints a
+              raised dot before each amount (<code>·20,000</code>), and the model copied it. The scoring
+              spec, frozen before the run, counts <code>.20,000</code> as different from
+              <code>20,000</code>, so these count as errors. Counting them can only raise the error rate.
+            </li>
+            <li>
+              <strong>Receipt 0148, the subtotal.</strong> The receipt prints no subtotal. The model
+              returned 30.000, the receipt's total, as one. Its score was 0.9311.
+            </li>
+          </ul>
+          <p>The figure follows receipt 0148's subtotal through every step.</p>
+
+          <figure class="fig steps wide" id="fig-threshold" data-step="1" aria-labelledby="fig-threshold-cap">
+            <div class="scene" role="img" aria-label="192 scored receipt fields on a score axis from 0.907 to 0.950, four of them wrong, with a threshold line and, below, the add-one estimate at every threshold. The steps are listed below." aria-describedby="fig-threshold-steps">
+              <ul class="legend" aria-hidden="true">
+                <li class="lg-early"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4" fill="var(--fig-edge)"/></svg>a field</li>
+                <li class="lg-later"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4" fill="var(--fig-ok)"/></svg>accepted</li>
+                <li class="lg-later"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4" fill="none" stroke="var(--fig-hold)" stroke-width="1.4"/></svg>to a person</li>
+                <li><svg viewBox="0 0 14 14"><path d="M3.5 3.5l7 7M3.5 10.5l7-7" stroke="var(--fig-fail)" stroke-width="2" stroke-linecap="round"/></svg>wrong</li>
+                <li><svg viewBox="0 0 14 14"><path d="M3.5 3.5l7 7M3.5 10.5l7-7" stroke="var(--fig-follow)" stroke-width="2" stroke-linecap="round"/></svg>receipt 0148's subtotal</li>
+                <li><svg viewBox="0 0 14 14"><path d="M7 1v12" stroke="var(--fig-line)" stroke-width="1.6" stroke-dasharray="3 2"/></svg>threshold</li>
+              </ul>
+              <div class="stage stage--w" aria-hidden="true">
+                <div class="dots-box"><svg class="thr-dots" viewBox="0 0 600 168" aria-hidden="true" focusable="false"><line class="grid" x1="16" y1="165" x2="552" y2="165"/><line class="grid" x1="63.6" y1="165" x2="63.6" y2="168"/><line class="grid" x1="182.8" y1="165" x2="182.8" y2="168"/><line class="grid" x1="301.9" y1="165" x2="301.9" y2="168"/><line class="grid" x1="421.0" y1="165" x2="421.0" y2="168"/><line class="grid" x1="540.1" y1="165" x2="540.1" y2="168"/><line class="leader" x1="315.5" y1="145.1" x2="315.5" y2="111.5"/><g class="dots"><circle class="f b4 b5 b6" data-s="0.907008" data-ok="1" cx="28.0" cy="158.6" r="3.4"/><g class="f b4 b5 b6 w" data-s="0.907291" data-ok="0"><circle class="ring" cx="31.4" cy="151.5" r="5.8"/><path class="x" d="M28.6 148.7L34.2 154.3M28.6 154.3L34.2 148.7"/></g><circle class="f b4 b5 b6" data-s="0.907379" data-ok="1" cx="32.4" cy="144.4" r="3.4"/><circle class="f b4 b5 b6" data-s="0.912191" data-ok="1" cx="89.7" cy="158.6" r="3.4"/><g class="f b4 b5 b6 w" data-s="0.917972" data-ok="0"><circle class="ring" cx="158.6" cy="158.6" r="5.8"/><path class="x" d="M155.8 155.8L161.4 161.4M155.8 161.4L161.4 155.8"/></g><g class="f b4 b5 b6 w" data-s="0.917972" data-ok="0"><circle class="ring" cx="158.6" cy="151.5" r="5.8"/><path class="x" d="M155.8 148.7L161.4 154.3M155.8 154.3L161.4 148.7"/></g><circle class="f b5 b6" data-s="0.926031" data-ok="1" cx="254.6" cy="158.6" r="3.4"/><circle class="f b5 b6" data-s="0.926094" data-ok="1" cx="255.3" cy="151.5" r="3.4"/><circle class="f b5 b6" data-s="0.926716" data-ok="1" cx="262.8" cy="158.6" r="3.4"/><circle class="f b5 b6" data-s="0.926716" data-ok="1" cx="262.8" cy="151.5" r="3.4"/><circle class="f b5 b6" data-s="0.928471" data-ok="1" cx="283.7" cy="158.6" r="3.4"/><circle class="f b5 b6" data-s="0.928952" data-ok="1" cx="289.4" cy="151.5" r="3.4"/><circle class="f b5 b6" data-s="0.929442" data-ok="1" cx="295.2" cy="158.6" r="3.4"/><circle class="f b5 b6" data-s="0.93005" data-ok="1" cx="302.5" cy="158.6" r="3.4"/><circle class="f b5 b6" data-s="0.930431" data-ok="1" cx="307.0" cy="151.5" r="3.4"/><circle class="f b5 b6" data-s="0.930979" data-ok="1" cx="313.5" cy="158.6" r="3.4"/><g class="f b5 b6 w fw" data-s="0.931145" data-ok="0"><circle class="ring" cx="315.5" cy="151.5" r="5.8"/><path class="x" d="M312.7 148.7L318.3 154.3M312.7 154.3L318.3 148.7"/></g><circle class="f b6" data-s="0.931287" data-ok="1" cx="317.2" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.931287" data-ok="1" cx="317.2" cy="137.3" r="3.4"/><circle class="f b6" data-s="0.931287" data-ok="1" cx="317.2" cy="130.2" r="3.4"/><circle class="f b6" data-s="0.931426" data-ok="1" cx="318.9" cy="123.1" r="3.4"/><circle class="f b6" data-s="0.931444" data-ok="1" cx="319.1" cy="116.0" r="3.4"/><circle class="f b6" data-s="0.931444" data-ok="1" cx="319.1" cy="108.9" r="3.4"/><circle class="f b6" data-s="0.931721" data-ok="1" cx="322.4" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.931724" data-ok="1" cx="322.4" cy="101.8" r="3.4"/><circle class="f b6" data-s="0.932" data-ok="1" cx="325.7" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.932035" data-ok="1" cx="326.1" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.932507" data-ok="1" cx="331.7" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.933048" data-ok="1" cx="338.2" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.933058" data-ok="1" cx="338.3" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.933069" data-ok="1" cx="338.4" cy="137.3" r="3.4"/><circle class="f b6" data-s="0.933546" data-ok="1" cx="344.1" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.934431" data-ok="1" cx="354.6" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.9347" data-ok="1" cx="357.8" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.93492" data-ok="1" cx="360.5" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.935182" data-ok="1" cx="363.6" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.935448" data-ok="1" cx="366.8" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.935655" data-ok="1" cx="369.2" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.936311" data-ok="1" cx="377.0" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.936919" data-ok="1" cx="384.3" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.937178" data-ok="1" cx="387.4" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.937303" data-ok="1" cx="388.9" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.937303" data-ok="1" cx="388.9" cy="137.3" r="3.4"/><circle class="f b6" data-s="0.937303" data-ok="1" cx="388.9" cy="130.2" r="3.4"/><circle class="f b6" data-s="0.937715" data-ok="1" cx="393.8" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.937715" data-ok="1" cx="393.8" cy="123.1" r="3.4"/><circle class="f b6" data-s="0.937784" data-ok="1" cx="394.6" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.937784" data-ok="1" cx="394.6" cy="116.0" r="3.4"/><circle class="f b6" data-s="0.937971" data-ok="1" cx="396.8" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.93804" data-ok="1" cx="397.6" cy="137.3" r="3.4"/><circle class="f b6" data-s="0.938285" data-ok="1" cx="400.6" cy="130.2" r="3.4"/><circle class="f b6" data-s="0.938377" data-ok="1" cx="401.6" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.938377" data-ok="1" cx="401.6" cy="123.1" r="3.4"/><circle class="f b6" data-s="0.938527" data-ok="1" cx="403.4" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.938527" data-ok="1" cx="403.4" cy="116.0" r="3.4"/><circle class="f b6" data-s="0.938539" data-ok="1" cx="403.6" cy="108.9" r="3.4"/><circle class="f b6" data-s="0.938631" data-ok="1" cx="404.7" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.939213" data-ok="1" cx="411.6" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.939313" data-ok="1" cx="412.8" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.940002" data-ok="1" cx="421.0" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.940002" data-ok="1" cx="421.0" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.940049" data-ok="1" cx="421.6" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.940049" data-ok="1" cx="421.6" cy="137.3" r="3.4"/><circle class="f b6" data-s="0.940296" data-ok="1" cx="424.5" cy="130.2" r="3.4"/><circle class="f b6" data-s="0.940296" data-ok="1" cx="424.5" cy="123.1" r="3.4"/><circle class="f b6" data-s="0.940769" data-ok="1" cx="430.1" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.940889" data-ok="1" cx="431.6" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.940889" data-ok="1" cx="431.6" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.941148" data-ok="1" cx="434.7" cy="137.3" r="3.4"/><circle class="f b6" data-s="0.941148" data-ok="1" cx="434.7" cy="130.2" r="3.4"/><circle class="f b6" data-s="0.941223" data-ok="1" cx="435.5" cy="123.1" r="3.4"/><circle class="f b6" data-s="0.941223" data-ok="1" cx="435.5" cy="116.0" r="3.4"/><circle class="f b6" data-s="0.941596" data-ok="1" cx="440.0" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.941602" data-ok="1" cx="440.1" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.941602" data-ok="1" cx="440.1" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.941602" data-ok="1" cx="440.1" cy="108.9" r="3.4"/><circle class="f b6" data-s="0.941871" data-ok="1" cx="443.3" cy="137.3" r="3.4"/><circle class="f b6" data-s="0.941871" data-ok="1" cx="443.3" cy="130.2" r="3.4"/><circle class="f b6" data-s="0.941927" data-ok="1" cx="443.9" cy="123.1" r="3.4"/><circle class="f b6" data-s="0.941953" data-ok="1" cx="444.2" cy="116.0" r="3.4"/><circle class="f b6" data-s="0.941953" data-ok="1" cx="444.2" cy="101.8" r="3.4"/><circle class="f b6" data-s="0.942255" data-ok="1" cx="447.8" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.94287" data-ok="1" cx="455.2" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.942906" data-ok="1" cx="455.6" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.942906" data-ok="1" cx="455.6" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.943206" data-ok="1" cx="459.2" cy="137.3" r="3.4"/><circle class="f b6" data-s="0.943206" data-ok="1" cx="459.2" cy="130.2" r="3.4"/><circle class="f b6" data-s="0.943306" data-ok="1" cx="460.4" cy="123.1" r="3.4"/><circle class="f b6" data-s="0.943306" data-ok="1" cx="460.4" cy="116.0" r="3.4"/><circle class="f b6" data-s="0.943613" data-ok="1" cx="464.0" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.943613" data-ok="1" cx="464.0" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.943613" data-ok="1" cx="464.0" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.943623" data-ok="1" cx="464.1" cy="108.9" r="3.4"/><circle class="f b6" data-s="0.943623" data-ok="1" cx="464.1" cy="101.8" r="3.4"/><circle class="f b6" data-s="0.943623" data-ok="1" cx="464.1" cy="94.7" r="3.4"/><circle class="f b6" data-s="0.943738" data-ok="1" cx="465.5" cy="87.6" r="3.4"/><circle class="f b6" data-s="0.943738" data-ok="1" cx="465.5" cy="80.5" r="3.4"/><circle class="f b6" data-s="0.943781" data-ok="1" cx="466.0" cy="73.4" r="3.4"/><circle class="f b6" data-s="0.943795" data-ok="1" cx="466.2" cy="66.3" r="3.4"/><circle class="f b6" data-s="0.943795" data-ok="1" cx="466.2" cy="59.2" r="3.4"/><circle class="f b6" data-s="0.943795" data-ok="1" cx="466.2" cy="52.1" r="3.4"/><circle class="f b6" data-s="0.943806" data-ok="1" cx="466.3" cy="137.3" r="3.4"/><circle class="f b6" data-s="0.943806" data-ok="1" cx="466.3" cy="130.2" r="3.4"/><circle class="f b6" data-s="0.943806" data-ok="1" cx="466.3" cy="45.0" r="3.4"/><circle class="f b6" data-s="0.944024" data-ok="1" cx="468.9" cy="123.1" r="3.4"/><circle class="f b6" data-s="0.944116" data-ok="1" cx="470.0" cy="116.0" r="3.4"/><circle class="f b6" data-s="0.944347" data-ok="1" cx="472.8" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.944347" data-ok="1" cx="472.8" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.944397" data-ok="1" cx="473.4" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.944397" data-ok="1" cx="473.4" cy="108.9" r="3.4"/><circle class="f b6" data-s="0.944397" data-ok="1" cx="473.4" cy="101.8" r="3.4"/><circle class="f b6" data-s="0.944479" data-ok="1" cx="474.3" cy="137.3" r="3.4"/><circle class="f b6" data-s="0.944479" data-ok="1" cx="474.3" cy="130.2" r="3.4"/><circle class="f b6" data-s="0.944479" data-ok="1" cx="474.3" cy="94.7" r="3.4"/><circle class="f b6" data-s="0.944722" data-ok="1" cx="477.2" cy="123.1" r="3.4"/><circle class="f b6" data-s="0.944722" data-ok="1" cx="477.2" cy="116.0" r="3.4"/><circle class="f b6" data-s="0.944722" data-ok="1" cx="477.2" cy="87.6" r="3.4"/><circle class="f b6" data-s="0.944884" data-ok="1" cx="479.2" cy="80.5" r="3.4"/><circle class="f b6" data-s="0.944983" data-ok="1" cx="480.3" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.944983" data-ok="1" cx="480.3" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.944983" data-ok="1" cx="480.3" cy="73.4" r="3.4"/><circle class="f b6" data-s="0.945112" data-ok="1" cx="481.9" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.945112" data-ok="1" cx="481.9" cy="137.3" r="3.4"/><circle class="f b6" data-s="0.945326" data-ok="1" cx="484.4" cy="130.2" r="3.4"/><circle class="f b6" data-s="0.945326" data-ok="1" cx="484.4" cy="123.1" r="3.4"/><circle class="f b6" data-s="0.945464" data-ok="1" cx="486.1" cy="116.0" r="3.4"/><circle class="f b6" data-s="0.945464" data-ok="1" cx="486.1" cy="108.9" r="3.4"/><circle class="f b6" data-s="0.945574" data-ok="1" cx="487.4" cy="101.8" r="3.4"/><circle class="f b6" data-s="0.945662" data-ok="1" cx="488.4" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.945662" data-ok="1" cx="488.4" cy="151.5" r="3.4"/><circle class="f b6" data-s="0.945662" data-ok="1" cx="488.4" cy="94.7" r="3.4"/><circle class="f b6" data-s="0.945662" data-ok="1" cx="488.4" cy="87.6" r="3.4"/><circle class="f b6" data-s="0.94569" data-ok="1" cx="488.8" cy="80.5" r="3.4"/><circle class="f b6" data-s="0.94569" data-ok="1" cx="488.8" cy="73.4" r="3.4"/><circle class="f b6" data-s="0.9458" data-ok="1" cx="490.1" cy="144.4" r="3.4"/><circle class="f b6" data-s="0.946108" data-ok="1" cx="493.7" cy="137.3" r="3.4"/><circle class="f b6" data-s="0.946108" data-ok="1" cx="493.7" cy="130.2" r="3.4"/><circle class="f b6" data-s="0.946108" data-ok="1" cx="493.7" cy="123.1" r="3.4"/><circle class="f b6" data-s="0.946229" data-ok="1" cx="495.2" cy="116.0" r="3.4"/><circle class="f b6" data-s="0.946229" data-ok="1" cx="495.2" cy="108.9" r="3.4"/><circle class="f b6" data-s="0.946235" data-ok="1" cx="495.2" cy="101.8" r="3.4"/><circle class="f b6" data-s="0.946452" data-ok="1" cx="497.8" cy="158.6" r="3.4"/><circle class="f b6" data-s="0.946452" data-ok="1" cx="497.8" cy="151.5" r="3.4"/><circle class="f" data-s="0.946458" data-ok="1" cx="497.9" cy="144.4" r="3.4"/><circle class="f" data-s="0.946458" data-ok="1" cx="497.9" cy="94.7" r="3.4"/><circle class="f" data-s="0.946483" data-ok="1" cx="498.2" cy="87.6" r="3.4"/><circle class="f" data-s="0.946535" data-ok="1" cx="498.8" cy="80.5" r="3.4"/><circle class="f" data-s="0.946706" data-ok="1" cx="500.9" cy="137.3" r="3.4"/><circle class="f" data-s="0.947025" data-ok="1" cx="504.7" cy="130.2" r="3.4"/><circle class="f" data-s="0.947025" data-ok="1" cx="504.7" cy="123.1" r="3.4"/><circle class="f" data-s="0.947025" data-ok="1" cx="504.7" cy="116.0" r="3.4"/><circle class="f" data-s="0.947058" data-ok="1" cx="505.0" cy="158.6" r="3.4"/><circle class="f" data-s="0.947058" data-ok="1" cx="505.0" cy="151.5" r="3.4"/><circle class="f" data-s="0.947058" data-ok="1" cx="505.0" cy="144.4" r="3.4"/><circle class="f" data-s="0.947058" data-ok="1" cx="505.0" cy="108.9" r="3.4"/><circle class="f" data-s="0.947058" data-ok="1" cx="505.0" cy="101.8" r="3.4"/><circle class="f" data-s="0.947075" data-ok="1" cx="505.2" cy="94.7" r="3.4"/><circle class="f" data-s="0.947075" data-ok="1" cx="505.2" cy="73.4" r="3.4"/><circle class="f" data-s="0.947075" data-ok="1" cx="505.2" cy="66.3" r="3.4"/><circle class="f" data-s="0.947085" data-ok="1" cx="505.4" cy="87.6" r="3.4"/><circle class="f" data-s="0.947085" data-ok="1" cx="505.4" cy="59.2" r="3.4"/><circle class="f" data-s="0.947155" data-ok="1" cx="506.2" cy="80.5" r="3.4"/><circle class="f" data-s="0.947155" data-ok="1" cx="506.2" cy="52.1" r="3.4"/><circle class="f" data-s="0.947155" data-ok="1" cx="506.2" cy="45.0" r="3.4"/><circle class="f" data-s="0.947407" data-ok="1" cx="509.2" cy="137.3" r="3.4"/><circle class="f" data-s="0.947407" data-ok="1" cx="509.2" cy="37.9" r="3.4"/><circle class="f" data-s="0.947407" data-ok="1" cx="509.2" cy="30.8" r="3.4"/><circle class="f" data-s="0.947626" data-ok="1" cx="511.8" cy="130.2" r="3.4"/><circle class="f" data-s="0.947626" data-ok="1" cx="511.8" cy="123.1" r="3.4"/><circle class="f" data-s="0.94766" data-ok="1" cx="512.2" cy="158.6" r="3.4"/><circle class="f" data-s="0.94766" data-ok="1" cx="512.2" cy="151.5" r="3.4"/><circle class="f" data-s="0.94766" data-ok="1" cx="512.2" cy="144.4" r="3.4"/><circle class="f" data-s="0.94766" data-ok="1" cx="512.2" cy="116.0" r="3.4"/><circle class="f" data-s="0.947718" data-ok="1" cx="512.9" cy="108.9" r="3.4"/><circle class="f" data-s="0.947718" data-ok="1" cx="512.9" cy="101.8" r="3.4"/><circle class="f" data-s="0.947936" data-ok="1" cx="515.5" cy="94.7" r="3.4"/><circle class="f" data-s="0.947936" data-ok="1" cx="515.5" cy="87.6" r="3.4"/><circle class="f" data-s="0.948095" data-ok="1" cx="517.4" cy="137.3" r="3.4"/><circle class="f" data-s="0.948263" data-ok="1" cx="519.4" cy="158.6" r="3.4"/><circle class="f" data-s="0.948311" data-ok="1" cx="520.0" cy="151.5" r="3.4"/><circle class="f" data-s="0.948311" data-ok="1" cx="520.0" cy="144.4" r="3.4"/><circle class="f" data-s="0.948479" data-ok="1" cx="522.0" cy="130.2" r="3.4"/><circle class="f" data-s="0.948479" data-ok="1" cx="522.0" cy="123.1" r="3.4"/><circle class="f" data-s="0.948895" data-ok="1" cx="526.9" cy="158.6" r="3.4"/><circle class="f" data-s="0.949108" data-ok="1" cx="529.5" cy="151.5" r="3.4"/><circle class="f" data-s="0.949108" data-ok="1" cx="529.5" cy="144.4" r="3.4"/><circle class="f" data-s="0.94912" data-ok="1" cx="529.6" cy="137.3" r="3.4"/><circle class="f" data-s="0.949332" data-ok="1" cx="532.1" cy="130.2" r="3.4"/><circle class="f" data-s="0.949332" data-ok="1" cx="532.1" cy="123.1" r="3.4"/><circle class="f" data-s="0.949679" data-ok="1" cx="536.3" cy="158.6" r="3.4"/><circle class="f" data-s="0.949679" data-ok="1" cx="536.3" cy="116.0" r="3.4"/><circle class="f" data-s="0.949977" data-ok="1" cx="539.8" cy="151.5" r="3.4"/></g></svg><span class="ov follow-label" style="left:51.751%;top:66.369%">0148 subtotal<br><b>0.9311</b></span></div>
+                <div class="ticks"><span style="left:10.607%">0.91</span><span style="left:30.459%">0.92</span><span style="left:50.311%">0.93</span><span style="left:70.163%">0.94</span><span style="left:90.015%">0.95</span></div>
+                <p class="panel-name">(1 + wrong) ÷ (1 + accepted), at each threshold</p>
+                <div class="curve-box"><svg class="thr-curve" viewBox="0 0 600 100" aria-hidden="true" focusable="false"><line class="grid" x1="16" y1="96" x2="552" y2="96"/><line class="guide g5" x1="16" y1="19.3" x2="552" y2="19.3"/><line class="guide g2" x1="16" y1="65.3" x2="552" y2="65.3"/><line class="guide g1" x1="16" y1="80.7" x2="552" y2="80.7"/><path class="est" pathLength="1" d="M28.0 56.3V56.1H31.4V63.9H32.4V63.7H89.7V63.5H158.6V79.6H254.6V79.5H255.3V79.4H262.8V79.2H283.7V79.2H289.4V79.1H295.2V79.0H302.5V78.9H307.0V78.8H313.5V78.7H315.5V87.3H317.2V87.1H318.9V87.1H319.1V87.0H322.4V86.9H322.4V86.9H325.7V86.8H326.1V86.8H331.7V86.7H338.2V86.7H338.3V86.6H338.4V86.5H344.1V86.5H354.6V86.4H357.8V86.4H360.5V86.3H363.6V86.2H366.8V86.2H369.2V86.1H377.0V86.0H384.3V86.0H387.4V85.9H388.9V85.7H393.8V85.6H394.6V85.4H396.8V85.4H397.6V85.3H400.6V85.2H401.6V85.0H403.4V84.9H403.6V84.8H404.7V84.7H411.6V84.6H412.8V84.6H421.0V84.4H421.6V84.2H424.5V84.0H430.1V83.9H431.6V83.7H434.7V83.5H435.5V83.3H440.0V83.2H440.1V82.9H443.3V82.7H443.9V82.5H444.2V82.3H447.8V82.2H455.2V82.1H455.6V81.8H459.2V81.5H460.4V81.3H464.0V80.8H464.1V80.4H465.5V80.0H466.0V79.9H466.2V79.3H466.3V78.8H468.9V78.6H470.0V78.4H472.8V78.0H473.4V77.3H474.3V76.6H477.2V75.8H479.2V75.6H480.3V74.7H481.9V74.1H484.4V73.5H486.1V72.8H487.4V72.4H488.4V70.9H488.8V70.0H490.1V69.6H493.7V68.1H495.2V67.1H495.2V66.5H497.8V65.3H497.9V64.1H498.2V63.4H498.8V62.7H500.9V61.9H504.7V59.5H505.0V54.6H505.2V50.9H505.4V48.1H506.2V43.1H509.2V37.0H511.8V32.1H512.2V19.3H512.9V10.8H515.5V0.2H517.4V-6.2H519.4V-13.5H520.0V-31.8H522.0V-57.3H526.9V-74.4H529.5V-123.0H529.6V-159.6H532.1V-287.3H536.3V-670.7H539.8"/></svg><span class="ov budget b5" style="left:92.833%;top:19.333%">5%</span><span class="ov budget b2" style="left:92.833%;top:65.333%">2%</span><span class="ov budget b1" style="left:92.833%;top:80.667%">1%</span><span class="ov off-top" style="left:92.833%;top:0">↑ 50%</span><span class="marker"><span class="halo"></span></span></div>
+                <span class="line"></span>
+                <span class="flag" data-r="flag"></span>
+              </div>
+              <div class="stage stage--n" aria-hidden="true">
+                <div class="dots-box"><svg class="thr-dots" viewBox="0 0 320 252" aria-hidden="true" focusable="false"><line class="grid" x1="8" y1="249" x2="290" y2="249"/><line class="grid" x1="33.1" y1="249" x2="33.1" y2="252"/><line class="grid" x1="95.7" y1="249" x2="95.7" y2="252"/><line class="grid" x1="158.4" y1="249" x2="158.4" y2="252"/><line class="grid" x1="221.1" y1="249" x2="221.1" y2="252"/><line class="grid" x1="283.7" y1="249" x2="283.7" y2="252"/><line class="leader" x1="165.6" y1="214.6" x2="165.6" y2="161.0"/><g class="dots"><circle class="f b4 b5 b6" data-s="0.907008" data-ok="1" cx="14.3" cy="242.6" r="3.4"/><g class="f b4 b5 b6 w" data-s="0.907291" data-ok="0"><circle class="ring" cx="16.1" cy="235.4" r="5.8"/><path class="x" d="M13.3 232.6L18.9 238.2M13.3 238.2L18.9 232.6"/></g><circle class="f b4 b5 b6" data-s="0.907379" data-ok="1" cx="16.6" cy="228.2" r="3.4"/><circle class="f b4 b5 b6" data-s="0.912191" data-ok="1" cx="46.8" cy="242.6" r="3.4"/><g class="f b4 b5 b6 w" data-s="0.917972" data-ok="0"><circle class="ring" cx="83.0" cy="242.6" r="5.8"/><path class="x" d="M80.2 239.8L85.8 245.4M80.2 245.4L85.8 239.8"/></g><g class="f b4 b5 b6 w" data-s="0.917972" data-ok="0"><circle class="ring" cx="83.0" cy="235.4" r="5.8"/><path class="x" d="M80.2 232.6L85.8 238.2M80.2 238.2L85.8 232.6"/></g><circle class="f b5 b6" data-s="0.926031" data-ok="1" cx="133.5" cy="242.6" r="3.4"/><circle class="f b5 b6" data-s="0.926094" data-ok="1" cx="133.9" cy="235.4" r="3.4"/><circle class="f b5 b6" data-s="0.926716" data-ok="1" cx="137.8" cy="228.2" r="3.4"/><circle class="f b5 b6" data-s="0.926716" data-ok="1" cx="137.8" cy="221.0" r="3.4"/><circle class="f b5 b6" data-s="0.928471" data-ok="1" cx="148.8" cy="242.6" r="3.4"/><circle class="f b5 b6" data-s="0.928952" data-ok="1" cx="151.8" cy="235.4" r="3.4"/><circle class="f b5 b6" data-s="0.929442" data-ok="1" cx="154.9" cy="228.2" r="3.4"/><circle class="f b5 b6" data-s="0.93005" data-ok="1" cx="158.7" cy="242.6" r="3.4"/><circle class="f b5 b6" data-s="0.930431" data-ok="1" cx="161.1" cy="235.4" r="3.4"/><circle class="f b5 b6" data-s="0.930979" data-ok="1" cx="164.5" cy="228.2" r="3.4"/><g class="f b5 b6 w fw" data-s="0.931145" data-ok="0"><circle class="ring" cx="165.6" cy="221.0" r="5.8"/><path class="x" d="M162.8 218.2L168.4 223.8M162.8 223.8L168.4 218.2"/></g><circle class="f b6" data-s="0.931287" data-ok="1" cx="166.5" cy="242.6" r="3.4"/><circle class="f b6" data-s="0.931287" data-ok="1" cx="166.5" cy="213.8" r="3.4"/><circle class="f b6" data-s="0.931287" data-ok="1" cx="166.5" cy="206.6" r="3.4"/><circle class="f b6" data-s="0.931426" data-ok="1" cx="167.3" cy="199.4" r="3.4"/><circle class="f b6" data-s="0.931444" data-ok="1" cx="167.4" cy="192.2" r="3.4"/><circle class="f b6" data-s="0.931444" data-ok="1" cx="167.4" cy="185.0" r="3.4"/><circle class="f b6" data-s="0.931721" data-ok="1" cx="169.2" cy="235.4" r="3.4"/><circle class="f b6" data-s="0.931724" data-ok="1" cx="169.2" cy="177.8" r="3.4"/><circle class="f b6" data-s="0.932" data-ok="1" cx="170.9" cy="170.6" r="3.4"/><circle class="f b6" data-s="0.932035" data-ok="1" cx="171.2" cy="163.4" r="3.4"/><circle class="f b6" data-s="0.932507" data-ok="1" cx="174.1" cy="242.6" r="3.4"/><circle class="f b6" data-s="0.933048" data-ok="1" cx="177.5" cy="235.4" r="3.4"/><circle class="f b6" data-s="0.933058" data-ok="1" cx="177.6" cy="228.2" r="3.4"/><circle class="f b6" data-s="0.933069" data-ok="1" cx="177.6" cy="221.0" r="3.4"/><circle class="f b6" data-s="0.933546" data-ok="1" cx="180.6" cy="213.8" r="3.4"/><circle class="f b6" data-s="0.934431" data-ok="1" cx="186.2" cy="242.6" r="3.4"/><circle class="f b6" data-s="0.9347" data-ok="1" cx="187.9" cy="235.4" r="3.4"/><circle class="f b6" data-s="0.93492" data-ok="1" cx="189.2" cy="228.2" r="3.4"/><circle class="f b6" data-s="0.935182" data-ok="1" cx="190.9" cy="221.0" r="3.4"/><circle class="f b6" data-s="0.935448" data-ok="1" cx="192.5" cy="213.8" r="3.4"/><circle class="f b6" data-s="0.935655" data-ok="1" cx="193.8" cy="242.6" r="3.4"/><circle class="f b6" data-s="0.936311" data-ok="1" cx="197.9" cy="235.4" r="3.4"/><circle class="f b6" data-s="0.936919" data-ok="1" cx="201.8" cy="242.6" r="3.4"/><circle class="f b6" data-s="0.937178" data-ok="1" cx="203.4" cy="228.2" r="3.4"/><circle class="f b6" data-s="0.937303" data-ok="1" cx="204.2" cy="221.0" r="3.4"/><circle class="f b6" data-s="0.937303" data-ok="1" cx="204.2" cy="213.8" r="3.4"/><circle class="f b6" data-s="0.937303" data-ok="1" cx="204.2" cy="206.6" r="3.4"/><circle class="f b6" data-s="0.937715" data-ok="1" cx="206.7" cy="235.4" r="3.4"/><circle class="f b6" data-s="0.937715" data-ok="1" cx="206.7" cy="199.4" r="3.4"/><circle class="f b6" data-s="0.937784" data-ok="1" cx="207.2" cy="192.2" r="3.4"/><circle class="f b6" data-s="0.937784" data-ok="1" cx="207.2" cy="185.0" r="3.4"/><circle class="f b6" data-s="0.937971" data-ok="1" cx="208.4" cy="177.8" r="3.4"/><circle class="f b6" data-s="0.93804" data-ok="1" cx="208.8" cy="170.6" r="3.4"/><circle class="f b6" data-s="0.938285" data-ok="1" cx="210.3" cy="242.6" r="3.4"/><circle class="f b6" data-s="0.938377" data-ok="1" cx="210.9" cy="228.2" r="3.4"/><circle class="f b6" data-s="0.938377" data-ok="1" cx="210.9" cy="163.4" r="3.4"/><circle class="f b6" data-s="0.938527" data-ok="1" cx="211.8" cy="221.0" r="3.4"/><circle class="f b6" data-s="0.938527" data-ok="1" cx="211.8" cy="213.8" r="3.4"/><circle class="f b6" data-s="0.938539" data-ok="1" cx="211.9" cy="206.6" r="3.4"/><circle class="f b6" data-s="0.938631" data-ok="1" cx="212.5" cy="156.2" r="3.4"/><circle class="f b6" data-s="0.939213" data-ok="1" cx="216.1" cy="235.4" r="3.4"/><circle class="f b6" data-s="0.939313" data-ok="1" cx="216.8" cy="199.4" r="3.4"/><circle class="f b6" data-s="0.940002" data-ok="1" cx="221.1" cy="242.6" r="3.4"/><circle class="f b6" data-s="0.940002" data-ok="1" cx="221.1" cy="228.2" r="3.4"/><circle class="f b6" data-s="0.940049" data-ok="1" cx="221.4" cy="221.0" r="3.4"/><circle class="f b6" data-s="0.940049" data-ok="1" cx="221.4" cy="213.8" r="3.4"/><circle class="f b6" data-s="0.940296" data-ok="1" cx="222.9" cy="206.6" r="3.4"/><circle class="f b6" data-s="0.940296" data-ok="1" cx="222.9" cy="192.2" r="3.4"/><circle class="f b6" data-s="0.940769" data-ok="1" cx="225.9" cy="235.4" r="3.4"/><circle class="f b6" data-s="0.940889" data-ok="1" cx="226.6" cy="199.4" r="3.4"/><circle class="f b6" data-s="0.940889" data-ok="1" cx="226.6" cy="185.0" r="3.4"/><circle class="f b6" data-s="0.941148" data-ok="1" cx="228.3" cy="177.8" r="3.4"/><circle class="f b6" data-s="0.941148" data-ok="1" cx="228.3" cy="170.6" r="3.4"/><circle class="f b6" data-s="0.941223" data-ok="1" cx="228.7" cy="242.6" r="3.4"/><circle class="f b6" data-s="0.941223" data-ok="1" cx="228.7" cy="228.2" r="3.4"/><circle class="f b6" data-s="0.941596" data-ok="1" cx="231.1" cy="221.0" r="3.4"/><circle class="f b6" data-s="0.941602" data-ok="1" cx="231.1" cy="213.8" r="3.4"/><circle class="f b6" data-s="0.941602" data-ok="1" cx="231.1" cy="206.6" r="3.4"/><circle class="f b6" data-s="0.941602" data-ok="1" cx="231.1" cy="192.2" r="3.4"/><circle class="f b6" data-s="0.941871" data-ok="1" cx="232.8" cy="163.4" r="3.4"/><circle class="f b6" data-s="0.941871" data-ok="1" cx="232.8" cy="156.2" r="3.4"/><circle class="f b6" data-s="0.941927" data-ok="1" cx="233.1" cy="235.4" r="3.4"/><circle class="f b6" data-s="0.941953" data-ok="1" cx="233.3" cy="149.0" r="3.4"/><circle class="f b6" data-s="0.941953" data-ok="1" cx="233.3" cy="141.8" r="3.4"/><circle class="f b6" data-s="0.942255" data-ok="1" cx="235.2" cy="199.4" r="3.4"/><circle class="f b6" data-s="0.94287" data-ok="1" cx="239.1" cy="242.6" r="3.4"/><circle class="f b6" data-s="0.942906" data-ok="1" cx="239.3" cy="228.2" r="3.4"/><circle class="f b6" data-s="0.942906" data-ok="1" cx="239.3" cy="221.0" r="3.4"/><circle class="f b6" data-s="0.943206" data-ok="1" cx="241.2" cy="235.4" r="3.4"/><circle class="f b6" data-s="0.943206" data-ok="1" cx="241.2" cy="213.8" r="3.4"/><circle class="f b6" data-s="0.943306" data-ok="1" cx="241.8" cy="206.6" r="3.4"/><circle class="f b6" data-s="0.943306" data-ok="1" cx="241.8" cy="192.2" r="3.4"/><circle class="f b6" data-s="0.943613" data-ok="1" cx="243.7" cy="199.4" r="3.4"/><circle class="f b6" data-s="0.943613" data-ok="1" cx="243.7" cy="185.0" r="3.4"/><circle class="f b6" data-s="0.943613" data-ok="1" cx="243.7" cy="177.8" r="3.4"/><circle class="f b6" data-s="0.943623" data-ok="1" cx="243.8" cy="170.6" r="3.4"/><circle class="f b6" data-s="0.943623" data-ok="1" cx="243.8" cy="163.4" r="3.4"/><circle class="f b6" data-s="0.943623" data-ok="1" cx="243.8" cy="156.2" r="3.4"/><circle class="f b6" data-s="0.943738" data-ok="1" cx="244.5" cy="149.0" r="3.4"/><circle class="f b6" data-s="0.943738" data-ok="1" cx="244.5" cy="141.8" r="3.4"/><circle class="f b6" data-s="0.943781" data-ok="1" cx="244.8" cy="134.6" r="3.4"/><circle class="f b6" data-s="0.943795" data-ok="1" cx="244.8" cy="127.4" r="3.4"/><circle class="f b6" data-s="0.943795" data-ok="1" cx="244.8" cy="120.2" r="3.4"/><circle class="f b6" data-s="0.943795" data-ok="1" cx="244.8" cy="113.0" r="3.4"/><circle class="f b6" data-s="0.943806" data-ok="1" cx="244.9" cy="105.8" r="3.4"/><circle class="f b6" data-s="0.943806" data-ok="1" cx="244.9" cy="98.6" r="3.4"/><circle class="f b6" data-s="0.943806" data-ok="1" cx="244.9" cy="91.4" r="3.4"/><circle class="f b6" data-s="0.944024" data-ok="1" cx="246.3" cy="242.6" r="3.4"/><circle class="f b6" data-s="0.944116" data-ok="1" cx="246.9" cy="228.2" r="3.4"/><circle class="f b6" data-s="0.944347" data-ok="1" cx="248.3" cy="221.0" r="3.4"/><circle class="f b6" data-s="0.944347" data-ok="1" cx="248.3" cy="84.2" r="3.4"/><circle class="f b6" data-s="0.944397" data-ok="1" cx="248.6" cy="235.4" r="3.4"/><circle class="f b6" data-s="0.944397" data-ok="1" cx="248.6" cy="213.8" r="3.4"/><circle class="f b6" data-s="0.944397" data-ok="1" cx="248.6" cy="77.0" r="3.4"/><circle class="f b6" data-s="0.944479" data-ok="1" cx="249.1" cy="206.6" r="3.4"/><circle class="f b6" data-s="0.944479" data-ok="1" cx="249.1" cy="192.2" r="3.4"/><circle class="f b6" data-s="0.944479" data-ok="1" cx="249.1" cy="69.8" r="3.4"/><circle class="f b6" data-s="0.944722" data-ok="1" cx="250.7" cy="62.6" r="3.4"/><circle class="f b6" data-s="0.944722" data-ok="1" cx="250.7" cy="55.4" r="3.4"/><circle class="f b6" data-s="0.944722" data-ok="1" cx="250.7" cy="48.2" r="3.4"/><circle class="f b6" data-s="0.944884" data-ok="1" cx="251.7" cy="199.4" r="3.4"/><circle class="f b6" data-s="0.944983" data-ok="1" cx="252.3" cy="185.0" r="3.4"/><circle class="f b6" data-s="0.944983" data-ok="1" cx="252.3" cy="177.8" r="3.4"/><circle class="f b6" data-s="0.944983" data-ok="1" cx="252.3" cy="170.6" r="3.4"/><circle class="f b6" data-s="0.945112" data-ok="1" cx="253.1" cy="163.4" r="3.4"/><circle class="f b6" data-s="0.945112" data-ok="1" cx="253.1" cy="156.2" r="3.4"/><circle class="f b6" data-s="0.945326" data-ok="1" cx="254.4" cy="242.6" r="3.4"/><circle class="f b6" data-s="0.945326" data-ok="1" cx="254.4" cy="228.2" r="3.4"/><circle class="f b6" data-s="0.945464" data-ok="1" cx="255.3" cy="149.0" r="3.4"/><circle class="f b6" data-s="0.945464" data-ok="1" cx="255.3" cy="141.8" r="3.4"/><circle class="f b6" data-s="0.945574" data-ok="1" cx="256.0" cy="235.4" r="3.4"/><circle class="f b6" data-s="0.945662" data-ok="1" cx="256.5" cy="221.0" r="3.4"/><circle class="f b6" data-s="0.945662" data-ok="1" cx="256.5" cy="213.8" r="3.4"/><circle class="f b6" data-s="0.945662" data-ok="1" cx="256.5" cy="206.6" r="3.4"/><circle class="f b6" data-s="0.945662" data-ok="1" cx="256.5" cy="192.2" r="3.4"/><circle class="f b6" data-s="0.94569" data-ok="1" cx="256.7" cy="134.6" r="3.4"/><circle class="f b6" data-s="0.94569" data-ok="1" cx="256.7" cy="127.4" r="3.4"/><circle class="f b6" data-s="0.9458" data-ok="1" cx="257.4" cy="120.2" r="3.4"/><circle class="f b6" data-s="0.946108" data-ok="1" cx="259.3" cy="199.4" r="3.4"/><circle class="f b6" data-s="0.946108" data-ok="1" cx="259.3" cy="113.0" r="3.4"/><circle class="f b6" data-s="0.946108" data-ok="1" cx="259.3" cy="105.8" r="3.4"/><circle class="f b6" data-s="0.946229" data-ok="1" cx="260.1" cy="185.0" r="3.4"/><circle class="f b6" data-s="0.946229" data-ok="1" cx="260.1" cy="177.8" r="3.4"/><circle class="f b6" data-s="0.946235" data-ok="1" cx="260.1" cy="170.6" r="3.4"/><circle class="f b6" data-s="0.946452" data-ok="1" cx="261.5" cy="163.4" r="3.4"/><circle class="f b6" data-s="0.946452" data-ok="1" cx="261.5" cy="156.2" r="3.4"/><circle class="f" data-s="0.946458" data-ok="1" cx="261.5" cy="98.6" r="3.4"/><circle class="f" data-s="0.946458" data-ok="1" cx="261.5" cy="91.4" r="3.4"/><circle class="f" data-s="0.946483" data-ok="1" cx="261.7" cy="242.6" r="3.4"/><circle class="f" data-s="0.946535" data-ok="1" cx="262.0" cy="228.2" r="3.4"/><circle class="f" data-s="0.946706" data-ok="1" cx="263.1" cy="149.0" r="3.4"/><circle class="f" data-s="0.947025" data-ok="1" cx="265.1" cy="235.4" r="3.4"/><circle class="f" data-s="0.947025" data-ok="1" cx="265.1" cy="221.0" r="3.4"/><circle class="f" data-s="0.947025" data-ok="1" cx="265.1" cy="213.8" r="3.4"/><circle class="f" data-s="0.947058" data-ok="1" cx="265.3" cy="206.6" r="3.4"/><circle class="f" data-s="0.947058" data-ok="1" cx="265.3" cy="192.2" r="3.4"/><circle class="f" data-s="0.947058" data-ok="1" cx="265.3" cy="141.8" r="3.4"/><circle class="f" data-s="0.947058" data-ok="1" cx="265.3" cy="134.6" r="3.4"/><circle class="f" data-s="0.947058" data-ok="1" cx="265.3" cy="127.4" r="3.4"/><circle class="f" data-s="0.947075" data-ok="1" cx="265.4" cy="120.2" r="3.4"/><circle class="f" data-s="0.947075" data-ok="1" cx="265.4" cy="84.2" r="3.4"/><circle class="f" data-s="0.947075" data-ok="1" cx="265.4" cy="77.0" r="3.4"/><circle class="f" data-s="0.947085" data-ok="1" cx="265.5" cy="69.8" r="3.4"/><circle class="f" data-s="0.947085" data-ok="1" cx="265.5" cy="62.6" r="3.4"/><circle class="f" data-s="0.947155" data-ok="1" cx="265.9" cy="55.4" r="3.4"/><circle class="f" data-s="0.947155" data-ok="1" cx="265.9" cy="48.2" r="3.4"/><circle class="f" data-s="0.947155" data-ok="1" cx="265.9" cy="41.0" r="3.4"/><circle class="f" data-s="0.947407" data-ok="1" cx="267.5" cy="199.4" r="3.4"/><circle class="f" data-s="0.947407" data-ok="1" cx="267.5" cy="185.0" r="3.4"/><circle class="f" data-s="0.947407" data-ok="1" cx="267.5" cy="177.8" r="3.4"/><circle class="f" data-s="0.947626" data-ok="1" cx="268.9" cy="170.6" r="3.4"/><circle class="f" data-s="0.947626" data-ok="1" cx="268.9" cy="163.4" r="3.4"/><circle class="f" data-s="0.94766" data-ok="1" cx="269.1" cy="242.6" r="3.4"/><circle class="f" data-s="0.94766" data-ok="1" cx="269.1" cy="156.2" r="3.4"/><circle class="f" data-s="0.94766" data-ok="1" cx="269.1" cy="113.0" r="3.4"/><circle class="f" data-s="0.94766" data-ok="1" cx="269.1" cy="105.8" r="3.4"/><circle class="f" data-s="0.947718" data-ok="1" cx="269.4" cy="228.2" r="3.4"/><circle class="f" data-s="0.947718" data-ok="1" cx="269.4" cy="98.6" r="3.4"/><circle class="f" data-s="0.947936" data-ok="1" cx="270.8" cy="149.0" r="3.4"/><circle class="f" data-s="0.947936" data-ok="1" cx="270.8" cy="91.4" r="3.4"/><circle class="f" data-s="0.948095" data-ok="1" cx="271.8" cy="33.8" r="3.4"/><circle class="f" data-s="0.948263" data-ok="1" cx="272.8" cy="235.4" r="3.4"/><circle class="f" data-s="0.948311" data-ok="1" cx="273.1" cy="221.0" r="3.4"/><circle class="f" data-s="0.948311" data-ok="1" cx="273.1" cy="213.8" r="3.4"/><circle class="f" data-s="0.948479" data-ok="1" cx="274.2" cy="206.6" r="3.4"/><circle class="f" data-s="0.948479" data-ok="1" cx="274.2" cy="192.2" r="3.4"/><circle class="f" data-s="0.948895" data-ok="1" cx="276.8" cy="242.6" r="3.4"/><circle class="f" data-s="0.949108" data-ok="1" cx="278.1" cy="228.2" r="3.4"/><circle class="f" data-s="0.949108" data-ok="1" cx="278.1" cy="199.4" r="3.4"/><circle class="f" data-s="0.94912" data-ok="1" cx="278.2" cy="185.0" r="3.4"/><circle class="f" data-s="0.949332" data-ok="1" cx="279.5" cy="177.8" r="3.4"/><circle class="f" data-s="0.949332" data-ok="1" cx="279.5" cy="170.6" r="3.4"/><circle class="f" data-s="0.949679" data-ok="1" cx="281.7" cy="235.4" r="3.4"/><circle class="f" data-s="0.949679" data-ok="1" cx="281.7" cy="221.0" r="3.4"/><circle class="f" data-s="0.949977" data-ok="1" cx="283.6" cy="213.8" r="3.4"/></g></svg><span class="ov follow-label" style="left:50.180%;top:63.889%">0148 subtotal<br><b>0.9311</b></span></div>
+                <div class="ticks"><span style="left:10.333%">0.91</span><span style="left:29.917%">0.92</span><span style="left:49.500%">0.93</span><span style="left:69.083%">0.94</span><span style="left:88.667%">0.95</span></div>
+                <p class="panel-name">(1 + wrong) ÷ (1 + accepted), at each threshold</p>
+                <div class="curve-box"><svg class="thr-curve" viewBox="0 0 320 100" aria-hidden="true" focusable="false"><line class="grid" x1="8" y1="96" x2="290" y2="96"/><line class="guide g5" x1="8" y1="19.3" x2="290" y2="19.3"/><line class="guide g2" x1="8" y1="65.3" x2="290" y2="65.3"/><line class="guide g1" x1="8" y1="80.7" x2="290" y2="80.7"/><path class="est" pathLength="1" d="M14.3 56.3V56.1H16.1V63.9H16.6V63.7H46.8V63.5H83.0V79.6H133.5V79.5H133.9V79.4H137.8V79.2H148.8V79.2H151.8V79.1H154.9V79.0H158.7V78.9H161.1V78.8H164.5V78.7H165.6V87.3H166.5V87.1H167.3V87.1H167.4V87.0H169.2V86.9H169.2V86.9H170.9V86.8H171.2V86.8H174.1V86.7H177.5V86.7H177.6V86.6H177.6V86.5H180.6V86.5H186.2V86.4H187.9V86.4H189.2V86.3H190.9V86.2H192.5V86.2H193.8V86.1H197.9V86.0H201.8V86.0H203.4V85.9H204.2V85.7H206.7V85.6H207.2V85.4H208.4V85.4H208.8V85.3H210.3V85.2H210.9V85.0H211.8V84.9H211.9V84.8H212.5V84.7H216.1V84.6H216.8V84.6H221.1V84.4H221.4V84.2H222.9V84.0H225.9V83.9H226.6V83.7H228.3V83.5H228.7V83.3H231.1V83.2H231.1V82.9H232.8V82.7H233.1V82.5H233.3V82.3H235.2V82.2H239.1V82.1H239.3V81.8H241.2V81.5H241.8V81.3H243.7V80.8H243.8V80.4H244.5V80.0H244.8V79.9H244.8V79.3H244.9V78.8H246.3V78.6H246.9V78.4H248.3V78.0H248.6V77.3H249.1V76.6H250.7V75.8H251.7V75.6H252.3V74.7H253.1V74.1H254.4V73.5H255.3V72.8H256.0V72.4H256.5V70.9H256.7V70.0H257.4V69.6H259.3V68.1H260.1V67.1H260.1V66.5H261.5V65.3H261.5V64.1H261.7V63.4H262.0V62.7H263.1V61.9H265.1V59.5H265.3V54.6H265.4V50.9H265.5V48.1H265.9V43.1H267.5V37.0H268.9V32.1H269.1V19.3H269.4V10.8H270.8V0.2H271.8V-6.2H272.8V-13.5H273.1V-31.8H274.2V-57.3H276.8V-74.4H278.1V-123.0H278.2V-159.6H279.5V-287.3H281.7V-670.7H283.6"/></svg><span class="ov budget b5" style="left:92.188%;top:19.333%">5%</span><span class="ov budget b2" style="left:92.188%;top:65.333%">2%</span><span class="ov budget b1" style="left:92.188%;top:80.667%">1%</span><span class="ov off-top" style="left:92.188%;top:0">↑ 50%</span><span class="marker"><span class="halo"></span></span></div>
+                <span class="line"></span>
+                <span class="flag" data-r="flag"></span>
+              </div>
+              <p class="readout" aria-hidden="true">
+                <span>threshold <b data-r="t">none</b></span>
+                <span>accepted <b data-r="acc">–</b></span>
+                <span>wrong among accepted <b data-r="wrong">–</b></span>
+                <span>to a person <b data-r="rev">–</b></span>
+                <span>(1 + wrong) ÷ (1 + accepted) <b data-r="est">–</b></span>
+                <span class="tag" data-r="tag"></span>
+              </p>
+            </div>
+
+            <ol class="step-list" id="fig-threshold-steps">
+              <li class="is-current"><span class="step-name">The sample.</span> Each dot is one field from the 32 receipts, placed by its score, from 0.907 on the left to 0.950 on the right. Four are wrong. The amber one is receipt 0148's subtotal: the receipt prints no subtotal, the model returned the total, and the score was 0.9311.</li>
+              <li><span class="step-name">The rule.</span> Put a threshold at a score and accept every field at or above it. Count the accepted fields and the wrong ones among them, add one to each, and divide. The line in the lower panel is that estimate at every threshold. On the far right, with few fields left, it climbs to 50%.</li>
+              <li><span class="step-name">A 5% budget.</span> The lowest score, 0.907008, already gives (1 + 4) ÷ (1 + 192) = 2.6%, within 5%. All 192 fields are accepted, the four wrong ones included. This is the threshold of the certificate Ledger issued.</li>
+              <li><span class="step-name">A 2% budget, computed.</span> The threshold moves to 0.926031, and six fields go to a person, three of them wrong. Of the 186 accepted, one is wrong: receipt 0148's subtotal. (1 + 1) ÷ (1 + 186) = 1.1%. Computed with Ledger's rule; Ledger issued only the 5% certificate.</li>
+              <li><span class="step-name">A 1% budget, computed.</span> The threshold moves to 0.931287, just above receipt 0148's 0.931145, and its subtotal goes to a person with 16 other fields. Of the 175 accepted, none is wrong: 1 ÷ 176 = 0.57%. This is where the rule puts the threshold on this sample, not evidence that a 1% error rate is achieved. Computed with Ledger's rule; Ledger issued only the 5% certificate.</li>
+              <li><span class="step-name">Zero errors is not enough.</span> At 0.946458, 49 fields are accepted and none is wrong, yet the estimate is 1 ÷ 50 = 2%. With no errors the rule needs 1/α − 1 accepted fields: 99 for a 1% budget. Ledger's gate also asks for at least 50.<span class="js-only"> Move the slider to try other thresholds; every position is computed with Ledger's rule.</span></li>
+            </ol>
+            <div class="step-controls">
+              <button class="btn btn--plain" type="button" data-dir="-1">Back</button>
+              <span class="step-count" aria-hidden="true">1 of 6</span>
+              <button class="btn btn--plain" type="button" data-dir="1">Next</button>
+              <span class="thr-play">
+                <label for="thr-range">Threshold</label>
+                <input id="thr-range" type="range" min="0" max="113" step="1" value="90"
+                       aria-valuetext="threshold 0.946458: 49 accepted, 0 wrong among them, 143 to a person, estimate 2.0%">
+              </span>
+            </div>
+            <figcaption id="fig-threshold-cap">
+              The 192 scalar fields of the threshold half of Ledger's CORD calibration split, read on 16
+              December 2026 (report <code>cord-calibration-eeda3545</code>), one dot each, drawn to
+              scale. The 5% threshold is the one in the certificate Ledger issued,
+              <code>830e9f09a99cf6eb</code>. The 2% and 1% thresholds, and every slider position, are
+              computed with Ledger's rule on the same fields; Ledger issued only the 5% certificate.
+              The lower panel stops at 6%.
+            </figcaption>
+          </figure>
+        </div>
+        <aside class="sources" aria-label="Sources for this section">
+          <ol>
+            <li id="src-1"><span class="sources__n" aria-hidden="true">1</span><span><span class="sources__kind">Dataset (GitHub)</span><a class="link" id="src-1-link" href="https://github.com/clovaai/cord" target="_blank" rel="noopener">CORD, Naver Clova AI<span class="vh"> (opens in a new tab)</span></a></span></li>
+            <li id="src-2"><span class="sources__n" aria-hidden="true">2</span><span><span class="sources__kind">Scored fields (GitHub)</span><a class="link" id="src-2-link" href="https://github.com/saademad200/ledger-document-extraction/blob/v0.2.3/reports/cord-calibration-eeda3545.json" target="_blank" rel="noopener">cord-calibration-eeda3545.json<span class="vh"> (opens in a new tab)</span></a></span></li>
+            <li id="src-3"><span class="sources__n" aria-hidden="true">3</span><span><span class="sources__kind">Report (GitHub)</span><a class="link" id="src-3-link" href="https://github.com/saademad200/ledger-document-extraction/blob/v0.2.3/reports/p2-stage1.md" target="_blank" rel="noopener">Stage 1 of the pre-registered run<span class="vh"> (opens in a new tab)</span></a></span></li>
+          </ol>
+        </aside>
+      </section>
+
+      <!-- ============================== 3. THE ADD-ONE RULE ============================== -->
+      <section class="post-sec container with-margin" aria-labelledby="add-one">
+        <div class="post-body">
+          <h2 id="add-one">The add-one rule picks the threshold</h2>
+          <p>
+            The add-one rule sets the threshold at the lowest score whose add-one error estimate is
+            within your error budget, α: the share of accepted fields you are prepared to have wrong.
+            For a threshold <em>t</em>, the test is
+          </p>
+          <pre tabindex="0" aria-label="The add-one test for a threshold t"><code>(1 + wrong fields scoring ≥ t) ÷ (1 + fields scoring ≥ t) ≤ α</code></pre>
+          <p>
+            The two ones count the next field, the one you haven't seen yet, as wrong. That is what
+            lets the rule bound the expected error on fields it has not seen. Ledger's
+            <code>tier1_threshold</code> function implements this rule.&nbsp;<a class="cite" href="#src-4" aria-describedby="src-4-link"><span class="vh">Source </span>4</a>
+          </p>
+          <p>On the CORD sample:</p>
+          <div class="table-wrap wide" tabindex="0" role="region" aria-label="The add-one rule on the 192 CORD fields, one error budget per row">
+            <table class="post-table">
+              <caption>The add-one rule on the 192 CORD fields, one error budget per row</caption>
+              <thead>
+                <tr><th scope="col">Error budget</th><th scope="col">Threshold</th><th scope="col">Accepted</th><th scope="col">Wrong among accepted</th><th scope="col">Sent to review</th><th scope="col">(1 + wrong) ÷ (1 + accepted)</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">5% (the certificate Ledger issued)</th><td class="num">0.9070</td><td class="num">192</td><td class="num">4</td><td class="num">0</td><td class="num">2.6%</td></tr>
+                <tr><th scope="row">2% (computed)</th><td class="num">0.9260</td><td class="num">186</td><td class="num">1</td><td class="num">6</td><td class="num">1.1%</td></tr>
+                <tr><th scope="row">1% (computed)</th><td class="num">0.9313</td><td class="num">175</td><td class="num">0</td><td class="num">17</td><td class="num">0.57%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <em>The 2% and 1% rows are computed with Ledger's rule on the same 192 fields; Ledger issued
+            only the 5% certificate.</em>&nbsp;<a class="cite" href="#src-5" aria-describedby="src-5-link"><span class="vh">Source </span>5</a>
+          </p>
+          <p>
+            Read the rows one at a time. All three come from the same 192 fields, so together they show
+            how the threshold moves as the budget tightens; they are not three results that hold at
+            once. The 1% row, with 175 fields accepted and none wrong, is what the rule gives on this
+            sample. It is not evidence that a 1% error rate has been achieved.
+          </p>
+          <p>
+            At a 5% budget the rule accepts everything, the four wrong fields included, because four
+            wrong in 192 is already within budget. The threshold starts to move only when the budget
+            drops below 2.6%, the add-one estimate for accepting everything. Receipt 0148's subtotal is
+            the last wrong field to leave: it stays accepted at 2%, and the 1% threshold, 0.93129, sits
+            just above its 0.93115.
+          </p>
+        </div>
+        <aside class="sources" aria-label="Sources for this section">
+          <ol>
+            <li id="src-4"><span class="sources__n" aria-hidden="true">4</span><span><span class="sources__kind">Code (GitHub)</span><a class="link" id="src-4-link" href="https://github.com/saademad200/ledger-document-extraction/blob/v0.2.3/src/ledger/calibrate.py" target="_blank" rel="noopener">calibrate.py: the rule and the gates<span class="vh"> (opens in a new tab)</span></a></span></li>
+            <li id="src-5"><span class="sources__n" aria-hidden="true">5</span><span><span class="sources__kind">Certificate (GitHub)</span><a class="link" id="src-5-link" href="https://github.com/saademad200/ledger-document-extraction/blob/v0.2.3/certs/cord_receipt.v2.json" target="_blank" rel="noopener">830e9f09a99cf6eb<span class="vh"> (opens in a new tab)</span></a></span></li>
+          </ol>
+        </aside>
+      </section>
+
+      <!-- ============================== 4. ZERO ERRORS ============================== -->
+      <section class="post-sec container with-margin" aria-labelledby="zero-errors">
+        <div class="post-body">
+          <h2 id="zero-errors">Zero errors still needs a sample</h2>
+          <p>
+            The add-one rule refuses to trust a small sample, even a perfect one. With no wrong fields,
+            the rule needs 1 ÷ (1 + accepted) ≤ α, which means at least 1/α − 1 accepted fields: 19
+            for a 5% budget, 49 for 2%, 99 for 1%. Below that, no threshold exists, however clean the
+            data looks.
+          </p>
+          <p>
+            Ledger asks for more than the arithmetic does. Its gates refuse to certify with fewer than
+            30 calibration documents, or at a threshold that accepts fewer than 50 fields, because a
+            bound on fewer rests on too little data.&nbsp;<a class="cite" href="#src-6" aria-describedby="src-6-link"><span class="vh">Source </span>6</a>
+            On the CORD sample, any threshold above 0.9465 accepts fewer than 50 fields.
+          </p>
+        </div>
+        <aside class="sources" aria-label="Sources for this section">
+          <ol>
+            <li id="src-6"><span class="sources__n" aria-hidden="true">6</span><span><span class="sources__kind">README (GitHub)</span><a class="link" id="src-6-link" href="https://github.com/saademad200/ledger-document-extraction/blob/v0.2.3/README.md#3-a-certificate-or-a-refusal" target="_blank" rel="noopener">A certificate, or a refusal<span class="vh"> (opens in a new tab)</span></a></span></li>
+          </ol>
+        </aside>
+      </section>
+
+      <!-- ============================== 5. DOCUMENTS ============================== -->
+      <section class="post-sec container with-margin" aria-labelledby="documents">
+        <div class="post-body">
+          <h2 id="documents">Count documents, not fields</h2>
+          <p>
+            Fields from one document tend to fail together. Three of the four wrong CORD fields are on
+            receipt 0047, because its till prints a raised dot before each amount. A sample of 192
+            fields from 32 receipts is therefore worth less than 192 independent fields.
+          </p>
+
+          <figure class="fig" id="fig-receipts" aria-labelledby="fig-receipts-cap">
+            <div class="scene">
+              <ul class="rcs" aria-label="32 receipts, six fields each. Receipt 0047 has three wrong fields, receipt 0148 one; the other 30 receipts have none.">
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc rc--named"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><path class="x-fail" d="M23.6 23.6L30.4 30.4M23.6 30.4L30.4 23.6"/><path class="x-fail" d="M8.6 35.6L15.4 42.4M8.6 42.4L15.4 35.6"/><path class="x-fail" d="M23.6 35.6L30.4 42.4M23.6 42.4L30.4 35.6"/></svg><span class="rc__n">0047</span></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc rc--named"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><path class="x-follow" d="M8.6 11.6L15.4 18.4M8.6 18.4L15.4 11.6"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg><span class="rc__n">0148</span></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+<li class="rc"><svg viewBox="0 0 40 52" aria-hidden="true" focusable="false"><path class="doc" d="M1.5 1.5h28l9 9v40h-37z"/><path class="fold" d="M29.5 1.5v9h9"/><circle class="m" cx="12" cy="15" r="3.4"/><circle class="m" cx="27" cy="15" r="3.4"/><circle class="m" cx="12" cy="27" r="3.4"/><circle class="m" cx="27" cy="27" r="3.4"/><circle class="m" cx="12" cy="39" r="3.4"/><circle class="m" cx="27" cy="39" r="3.4"/></svg></li>
+              </ul>
+              <ul class="legend" aria-hidden="true">
+                <li><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4" fill="var(--fig-edge)"/></svg>right</li>
+                <li><svg viewBox="0 0 14 14"><path d="M3.5 3.5l7 7M3.5 10.5l7-7" stroke="var(--fig-fail)" stroke-width="2" stroke-linecap="round"/></svg>wrong</li>
+                <li><svg viewBox="0 0 14 14"><path d="M3.5 3.5l7 7M3.5 10.5l7-7" stroke="var(--fig-follow)" stroke-width="2" stroke-linecap="round"/></svg>receipt 0148's subtotal</li>
+              </ul>
+            </div>
+            <figcaption id="fig-receipts-cap">
+              The 32 receipts behind the 192 fields, six fields each: subtotal, tax, service, total,
+              cash and change. Three of the four errors are on one receipt, 0047.
+            </figcaption>
+          </figure>
+
+          <p>
+            Ledger measures this. It compares the variance of the error rate across documents with
+            what independent fields would give, a ratio called the design effect. On this sample the
+            design effect is 2.50, so the 192 fields carry about as much information as 77 independent
+            ones.&nbsp;<a class="cite" href="#src-5" aria-describedby="src-5-link"><span class="vh">Source </span>5</a>
+            It is also why the sample is split by document, never by field: fields cluster within a
+            document, and that shrinks the effective sample.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== 6. NO THRESHOLD ============================== -->
+      <section class="post-sec container with-margin" aria-labelledby="no-threshold">
+        <div class="post-body">
+          <h2 id="no-threshold">When the honest answer is no threshold</h2>
+          <p>
+            The same 32 receipts also carry line items: one row per item bought, with its name,
+            quantity and prices. Ledger scores a line item as a whole row, so a row counts as right
+            only when every cell in it is right. On this sample there are 92 rows, and two of Ledger's
+            gates fail:&nbsp;<a class="cite" href="#src-7" aria-describedby="src-7-link"><span class="vh">Source </span>7</a>
+          </p>
+          <ul>
+            <li>
+              <strong>Distinct scores.</strong> The 92 rows have only 47 distinct scores, and the gate
+              needs 50. When many rows share a score, a threshold can't separate them, and a collapsed
+              score distribution breaks calibration without raising an error.
+            </li>
+            <li>
+              <strong>A threshold within budget.</strong> No threshold reaches 5%. Of the thresholds
+              Ledger tried for the stronger bound, the best accepted 65 rows, 8 of them wrong.
+            </li>
+          </ul>
+          <p>
+            So Ledger refuses. Line items on CORD have no certificate, and every row goes to a person.
+            The scalar fields on the same receipts have one, and the refusal names each gate that
+            failed.
+          </p>
+
+          <figure class="fig fig-enter wide" id="fig-gates" aria-labelledby="fig-gates-cap">
+            <div class="scene">
+              <div class="cols" aria-hidden="true">
+                <span></span>
+                <span class="cols__k"><span>30+ documents</span><span>Distinct scores</span><span>A threshold within 5%</span><span>50+ accepted</span><span>Result</span></span>
+              </div>
+              <div class="run run--pass">
+                <p class="run__name">Scalar fields <span>192 fields</span></p>
+                <div class="run__track">
+                  <ol class="run__gates" aria-label="Gates for the scalar fields">
+                    <li class="gate is-ok" style="--i:0"><span class="gate__k">30+ documents</span><span class="gate__v"><b aria-hidden="true">✓</b><span class="vh">passes:</span> 32</span></li>
+                    <li class="gate is-ok" style="--i:1"><span class="gate__k">Distinct scores</span><span class="gate__v"><b aria-hidden="true">✓</b><span class="vh">passes:</span> 114, 96 needed</span></li>
+                    <li class="gate is-ok" style="--i:2"><span class="gate__k">A threshold within 5%</span><span class="gate__v"><b aria-hidden="true">✓</b><span class="vh">passes:</span> 0.9070</span></li>
+                    <li class="gate is-ok" style="--i:3"><span class="gate__k">50+ accepted</span><span class="gate__v"><b aria-hidden="true">✓</b><span class="vh">passes:</span> 192</span></li>
+                    <li class="gate gate--end is-ok" style="--i:4"><span class="gate__k">Result</span><span class="gate__v">certificate 830e9f09a99cf6eb</span></li>
+                  </ol>
+                  <span class="carrier" aria-hidden="true"><span class="dot"></span><svg class="orbit" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" pathLength="1"/></svg></span>
+                </div>
+              </div>
+              <div class="run run--fail">
+                <p class="run__name">Line-item rows <span>92 rows</span></p>
+                <div class="run__track">
+                  <ol class="run__gates" aria-label="Gates for the line-item rows">
+                    <li class="gate is-ok" style="--i:0"><span class="gate__k">30+ documents</span><span class="gate__v"><b aria-hidden="true">✓</b> passed</span></li>
+                    <li class="gate is-fail" style="--i:1"><span class="gate__k">Distinct scores</span><span class="gate__v"><b aria-hidden="true">✗</b><span class="vh">fails:</span> 47, 50 needed</span></li>
+                    <li class="gate is-fail" style="--i:2"><span class="gate__k">A threshold within 5%</span><span class="gate__v"><b aria-hidden="true">✗</b><span class="vh">fails:</span> none</span></li>
+                    <li class="gate is-hold" style="--i:3"><span class="gate__k">50+ accepted</span><span class="gate__v">no threshold</span></li>
+                    <li class="gate gate--end is-fail" style="--i:4"><span class="gate__k">Result</span><span class="gate__v">refused: every row to a person</span></li>
+                  </ol>
+                  <span class="carrier" aria-hidden="true"><span class="dot"></span><svg class="orbit" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" pathLength="1"/></svg></span>
+                </div>
+              </div>
+            </div>
+            <button class="replay" type="button">Replay</button>
+            <figcaption id="fig-gates-cap">
+              The same receipts through the same gates, in report <code>cord-calibration-eeda3545</code>.
+              The scalar fields pass every gate and get certificate <code>830e9f09a99cf6eb</code>. The
+              line-item rows fail two, and Ledger refuses them.
+            </figcaption>
+          </figure>
+
+          <p>The full list of gates, each tied to a way these bounds break without warning:&nbsp;<a class="cite" href="#src-6" aria-describedby="src-6-link"><span class="vh">Source </span>6</a></p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Ledger's calibration gates">
+            <table class="post-table">
+              <caption>Ledger's calibration gates</caption>
+              <thead><tr><th scope="col">Gate</th><th scope="col">Why it exists</th></tr></thead>
+              <tbody>
+                <tr><td>Split the sample by document, never by field</td><td>fields cluster within a document</td></tr>
+                <tr><td>Fit the score on one half and choose the threshold on the other</td><td>otherwise the score's optimism carries into the threshold</td></tr>
+                <tr><td>At least 30 calibration documents</td><td>below that the bound rests on too little data</td></tr>
+                <tr><td>Distinct scores at least half the sample (floor 50, ceiling 200)</td><td>tied scores leave nothing to separate</td></tr>
+                <tr><td>At least 50 fields accepted at the threshold</td><td>the same</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="sources" aria-label="Sources for this section">
+          <ol>
+            <li id="src-7"><span class="sources__n" aria-hidden="true">7</span><span><span class="sources__kind">Report (GitHub)</span><a class="link" id="src-7-link" href="https://github.com/saademad200/ledger-document-extraction/blob/v0.2.3/reports/cord-calibration-eeda3545.md" target="_blank" rel="noopener">The CORD calibration report, with the line-item refusal<span class="vh"> (opens in a new tab)</span></a></span></li>
+          </ol>
+        </aside>
+      </section>
+
+      <!-- ============================== 7. PROMISES ============================== -->
+      <section class="post-sec container with-margin" aria-labelledby="promises">
+        <div class="post-body">
+          <h2 id="promises">What the certificate promises, and what it does not</h2>
+          <p>
+            A Ledger certificate at a 5% budget says this: at most 5% of the fields it auto-accepts are
+            expected to be wrong. That is an expectation bound, which Ledger calls Tier 1. It holds if
+            fields are interchangeable. Fields from one document fail together, so they are not, and
+            Ledger's code says so: that is why the stronger bound exists, and why Ledger measures the
+            design effect.&nbsp;<a class="cite" href="#src-4" aria-describedby="src-4-link"><span class="vh">Source </span>4</a>
+          </p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="The two kinds of bound">
+            <table class="post-table">
+              <caption>The two kinds of bound</caption>
+              <thead><tr><th scope="col"></th><th scope="col">Tier 1: expectation bound</th><th scope="col">Tier 3: high-probability bound</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">What it says</th><td>on average, at most α of accepted fields are wrong</td><td>with probability at least 1 − δ, at most α of accepted fields are wrong</td></tr>
+                <tr><th scope="row">On these corpora</th><td>issued on all three, on 16 December 2026</td><td>attempted first on all three, and declined</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The stronger bound declined on CORD at p = 0.19 against δ = 0.025. It also declined on the
+            other two corpora: p = 0.058 and p = 0.16, each against δ = 0.05.&nbsp;<a class="cite" href="#src-3" aria-describedby="src-3-link"><span class="vh">Source </span>3</a>
+            Ledger never ships the weaker bound under the stronger name. Tier 1 has to be asked for,
+            and it is labelled <code>tier1_practical</code> in every file it touches.&nbsp;<a class="cite" href="#src-6" aria-describedby="src-6-link"><span class="vh">Source </span>6</a>
+          </p>
+          <p>
+            None of these certificates has been tested on held-out documents yet: the run that
+            measures the test splits under them has not happened. A certificate also holds only for
+            the configuration it was calibrated on: the models, the prompts, the worked examples and
+            the switches that move scores. Change any of them and the certificate is void until it is
+            recalibrated.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================== 8. COSTS ============================== -->
+      <section class="post-sec container with-margin" aria-labelledby="costs">
+        <div class="post-body">
+          <h2 id="costs">What it costs</h2>
+          <p>
+            The rule costs review time, and it costs labels. At a 1% budget, the rule sends 17 of the
+            192 fields on this sample to a person (computed, as above). Line items on CORD go to a
+            person every time. Every document type needs its own labelled sample of at least 30
+            documents, and every model or prompt change needs a new one.
+          </p>
+          <p>Cheaper options exist, and Ledger doesn't take them:</p>
+          <ul>
+            <li><strong>A fixed cutoff such as 0.90.</strong> It is easy to set, and it tells you nothing
+              about the error rate above it.</li>
+            <li><strong>Scoring line items cell by cell.</strong> Every cell in a row shares the row's
+              score, so a per-cell bound would claim a sample larger than the data by a factor of the
+              number of columns.</li>
+            <li><strong>Loosening a gate when a certificate fails.</strong> When CORD first had too few
+              calibration receipts, the gate stayed where it was and the corpus grew from 200 receipts
+              to 399.&nbsp;<a class="cite" href="#src-8" aria-describedby="src-8-link"><span class="vh">Source </span>8</a></li>
+          </ul>
+        </div>
+        <aside class="sources" aria-label="Sources for this section">
+          <ol>
+            <li id="src-8"><span class="sources__n" aria-hidden="true">8</span><span><span class="sources__kind">Results (GitHub)</span><a class="link" id="src-8-link" href="https://github.com/saademad200/ledger-document-extraction/blob/v0.2.3/docs/RESULTS.md" target="_blank" rel="noopener">Ledger's results, with the CORD history<span class="vh"> (opens in a new tab)</span></a></span></li>
+          </ol>
+        </aside>
+      </section>
+
+      <!-- ============================== 9. DIY ============================== -->
+      <section class="post-sec container with-margin" aria-labelledby="diy">
+        <div class="post-body">
+          <h2 id="diy">Do it yourself</h2>
+          <p>
+            You need a labelled sample: for each field, its score and whether the value was right.
+            Group the sample by document, split it into two halves by document, use one half to settle
+            how you compute the score, and run this on the other:
+          </p>
+          <pre tabindex="0" aria-label="The add-one rule in Python"><code>def add_one_threshold(scored, alpha):
+    """scored: list of (score, correct) pairs. Returns the lowest allowed threshold, or None."""
+    best = None
+    for t in sorted({s for s, _ in scored}, reverse=True):
+        accepted = [ok for s, ok in scored if s &gt;= t]
+        wrong = accepted.count(False)
+        if (1 + wrong) / (1 + len(accepted)) &lt;= alpha:
+            best = t
+    return best</code></pre>
+          <p>To reproduce the table above from Ledger's committed outcomes:&nbsp;<a class="cite" href="#src-2" aria-describedby="src-2-link"><span class="vh">Source </span>2</a></p>
+          <pre tabindex="0" aria-label="Reproduce the table from Ledger's committed outcomes"><code>curl -sLO https://raw.githubusercontent.com/saademad200/ledger-document-extraction/v0.2.3/reports/cord-calibration-eeda3545.json
+python3 -c '
+import json
+from threshold import add_one_threshold   # the function above, saved as threshold.py
+rows = [(o["confidence"], o["correct"]) for o in json.load(open("cord-calibration-eeda3545.json"))["calibration_outcomes"]]
+for a in (0.05, 0.02, 0.01): print(a, add_one_threshold(rows, a))'</code></pre>
+          <pre tabindex="0" aria-label="Expected output"><code><span class="muted">0.05 0.907008
+0.02 0.926031
+0.01 0.931287</span></code></pre>
+          <p>Then check before you trust the threshold:</p>
+          <ol>
+            <li>At least 30 documents in the half that set the threshold.</li>
+            <li>At least 50 fields accepted at the threshold. With no errors, the rule already needs 1/α − 1.</li>
+            <li>At least half as many distinct scores as fields, and never fewer than 50.</li>
+            <li>A threshold exists at all. If none does, send every field of that kind to a person, and
+              say so in the output.</li>
+            <li>The same model, prompts and settings as the ones you will run. If anything changes,
+              label a new sample.</li>
+            <li>Write down that the bound is on the expected error. It makes no promise about any one batch.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============================== 10. LEDGER ============================== -->
+      <section class="post-sec container with-margin" aria-labelledby="ledger">
+        <div class="post-body">
+          <h2 id="ledger">Ledger runs these checks for you</h2>
+          <p>
+            Ledger is the open-source extractor these numbers come from. Without a certificate it
+            auto-accepts nothing: every field goes to review, and the output says so. Calibration
+            checks every gate above and refuses when one fails, and each certificate is bound to the
+            exact configuration it was calibrated on.&nbsp;<a class="cite" href="#src-6" aria-describedby="src-6-link"><span class="vh">Source </span>6</a>
+            For its score, Ledger's main signal is where on the page it found each value.
+          </p>
+          <p>
+            Today it has three Tier 1 certificates, all from calibration samples: invoices with a text
+            layer, degraded invoice photos generated by the repository, and CORD receipts. Line items
+            on CORD are not certified. It runs on Python 3.11 or later, through a Claude subscription
+            and the Claude Code CLI, or with your own API key. It is MIT-licensed.
+          </p>
+
+          <figure class="fig wide" id="fig-cert" aria-labelledby="fig-cert-cap">
+            <pre tabindex="0" aria-label="Certificate excerpt"><code>{
+  <span class="muted">…</span>
+  "alpha": 0.05,
+  "delta": 0.025,
+  "tier": "tier1_practical",
+  "threshold": 0.9070083536426075,
+  "coverage": 1.0,
+  "achieved_risk": 0.020833333333333332,
+  "n_calibration_documents": 32,
+  "n_calibration_fields": 192,
+  "n_accepted": 192,
+  "design_effect": 2.5038,
+  "n_effective": 76.68,
+  "distinct_score_values": 114,
+  <span class="muted">…</span>
+  "tier3_threshold": null,
+  <span class="muted">…</span>
+  "scope": "scalar_fields",
+  <span class="muted">…</span>
+  "created_at": "2026-12-16T10:38:47.215719+00:00",
+  <span class="muted">…</span>
+  "binding": {
+    <span class="muted">…</span>
+    "hunter_model": "claude-sonnet-5",
+    "mapper_model": "claude-haiku-4-5",
+    "prompt_hash": "b23853ab7c7887df",
+    <span class="muted">…</span>
+  },
+  <span class="muted">…</span>
+  "certificate_id": "830e9f09a99cf6eb"
+}</code></pre>
+            <figcaption id="fig-cert-cap">
+              An excerpt of the CORD certificate, <code>certs/cord_receipt.v2.json</code>, in file order;
+              … marks keys left out. <code>achieved_risk</code> is the observed share wrong, 4 of 192.
+            </figcaption>
+          </figure>
+
+          <p>
+            The code, the certificates and every report behind this post are in the repository:
+            <a class="link" href="https://github.com/saademad200/ledger-document-extraction" target="_blank" rel="noopener">github.com/saademad200/ledger-document-extraction<span class="vh"> (opens in a new tab)</span></a>.&nbsp;<a class="cite" href="#src-9" aria-describedby="src-9-link"><span class="vh">Source </span>9</a>
+          </p>
+        </div>
+        <aside class="sources" aria-label="Sources for this section">
+          <ol>
+            <li id="src-9"><span class="sources__n" aria-hidden="true">9</span><span><span class="sources__kind">GitHub</span><a class="link" id="src-9-link" href="https://github.com/saademad200/ledger-document-extraction" target="_blank" rel="noopener">saademad200/<wbr>ledger-document-extraction<span class="vh"> (opens in a new tab)</span></a></span></li>
+          </ol>
+        </aside>
+      </section>
+
+      <!-- ============================== 11. OPEN QUESTION ============================== -->
+      <section class="post-sec container with-margin" aria-labelledby="open-question">
+        <div class="post-body">
+          <h2 id="open-question">The open question</h2>
+          <p>
+            Does a 5% expectation bound, earned on 32 receipts, hold on receipts the threshold has
+            never seen? The second stage of the pre-registered run measures that on the held-out
+            receipts, and it has not run yet.&nbsp;<a class="cite" href="#src-3" aria-describedby="src-3-link"><span class="vh">Source </span>3</a>
+          </p>
+        </div>
+      </section>
+
+      <footer class="post-foot container">
+        <div class="post-foot__inner">
+          <p>
+            I maintain Ledger, so its description here is the author's. To report a mistake in this
+            post, open an issue on the
+            <a class="link" href="https://github.com/saademad200/ledger-document-extraction/issues" target="_blank" rel="noopener">repository<span class="vh"> (opens in a new tab)</span></a>.
+          </p>
+          <p><a class="link" href="../">All posts</a> &middot; <a class="link" href="../../#work">The tools on the home page</a></p>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__about">Syed Saad Hasan Emad. Senior applied AI engineer in Karachi. Builds production AI systems in Python and AWS: RAG and document AI, LLM agents and MCP, computer vision.</p>
+      <div class="footer__right">
+        <button class="theme-toggle theme-toggle--footer" id="themeToggleFooter" type="button"
+                aria-label="Switch to dark theme" title="Switch theme">
+          <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/>
+              <line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/>
+              <line x1="5.2" y1="5.2" x2="7" y2="7"/><line x1="17" y1="17" x2="18.8" y2="18.8"/>
+              <line x1="18.8" y1="5.2" x2="17" y2="7"/><line x1="7" y1="17" x2="5.2" y2="18.8"/>
+            </g>
+          </svg>
+          <span class="theme-toggle__label" aria-hidden="true">Theme</span>
+        </button>
+        <p class="footer__copy">© <span id="year">2026</span> Syed Saad Hasan Emad</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sync the theme toggles' labels before main.js runs (same as the home page) -->
+  <script>
+    (function () {
+      var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      var ids = ['themeToggle', 'themeToggleFooter'];
+      for (var i = 0; i < ids.length; i++) {
+        var b = document.getElementById(ids[i]);
+        if (b) b.setAttribute('aria-label', 'Switch to ' + (isLight ? 'dark' : 'light') + ' theme');
+      }
+    })();
+  </script>
+
+  <script src="../../main.js" defer></script>
+  <script src="../blog.js" defer></script>
+
+  <script>
+    /* Figure 1: the readout, the estimate's pulse, and the slider on the last step. The positions
+       for steps 1-6 live in the CSS above; the slider sets them inline and clears them on leaving. */
+    (function () {
+      "use strict";
+      var fig = document.getElementById("fig-threshold");
+      if (!fig) return;
+      var G = {"S0": 0.906, "S1": 0.951, "EMAX": 0.06, "w": {"W": 600, "X0": 16, "X1": 552}, "n": {"W": 320, "X0": 8, "X1": 290}};
+      var STEP6 = 90;
+      var STEP_T = { 2: 0.907008, 3: 0.907008, 4: 0.926031, 5: 0.931287, 6: 0.946458 };
+      var TAG = { 3: "the certificate Ledger issued", 4: "computed", 5: "computed" };
+      var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+      // Count on one layout's dots; switch the state of both layouts' dots.
+      var dots = Array.prototype.map.call(fig.querySelectorAll(".stage--w .dots .f"), function (el) {
+        return { s: Number(el.getAttribute("data-s")), ok: el.getAttribute("data-ok") === "1" };
+      });
+      var allDots = fig.querySelectorAll(".dots .f");
+      var scores = dots.map(function (d) { return d.s; })
+        .filter(function (s, i, a) { return a.indexOf(s) === i; })
+        .sort(function (a, b) { return a - b; });
+      var out = {};
+      ["t", "acc", "wrong", "rev", "est", "tag"].forEach(function (k) { out[k] = fig.querySelector('[data-r="' + k + '"]'); });
+      var flags = fig.querySelectorAll('[data-r="flag"]');
+      var markers = fig.querySelectorAll(".marker");
+      var range = document.getElementById("thr-range");
+
+      function count(t) {
+        var acc = 0, wrong = 0;
+        dots.forEach(function (d) { if (d.s >= t) { acc++; if (!d.ok) wrong++; } });
+        return { acc: acc, wrong: wrong, rev: dots.length - acc, est: (1 + wrong) / (1 + acc) };
+      }
+      function pct(e) { var p = e * 100; return (p < 1 ? p.toFixed(2) : p.toFixed(1)) + "%"; }
+      function gate(c) { return c.acc < 50 ? "computed; below the 50 accepted fields Ledger asks for" : "computed"; }
+      function xPct(L, s) { return (L.X0 + (s - G.S0) / (G.S1 - G.S0) * (L.X1 - L.X0)) / L.W * 100; }
+      function yPct(e) { return Math.max(0, Math.min(100, 96 - e / G.EMAX * 92)); }
+      function write(t) {
+        var c = count(t);
+        out.t.textContent = "≥ " + t.toFixed(6);
+        each(flags, function (f) { f.textContent = "≥ " + t.toFixed(6); });
+        out.acc.textContent = c.acc;
+        out.wrong.textContent = c.wrong;
+        out.rev.textContent = c.rev;
+        out.est.textContent = pct(c.est);
+        return c;
+      }
+      function valuetext(t, c) {
+        return "threshold " + t.toFixed(6) + ": " + c.acc + " accepted, " + c.wrong + " wrong among them, " +
+          c.rev + " to a person, estimate " + pct(c.est);
+      }
+      function pulse() {
+        each(markers, function (m) { m.classList.remove("pulse"); void m.offsetWidth; m.classList.add("pulse"); });
+      }
+      function leavePlay() {
+        fig.classList.remove("is-play");
+        ["--txw", "--txn", "--ty"].forEach(function (k) { fig.style.removeProperty(k); });
+        each(allDots, function (el) { el.classList.remove("rv"); });
+      }
+
+      fig.addEventListener("stepchange", function (e) {
+        var n = e.detail.step;
+        leavePlay();
+        fig.classList.toggle("flag-left", n === 6);
+        if (n === 1) {
+          out.t.textContent = "none";
+          ["acc", "wrong", "rev", "est"].forEach(function (k) { out[k].textContent = "–"; });
+          out.tag.textContent = "";
+          return;
+        }
+        var c = write(STEP_T[n]);
+        out.tag.textContent = n === 6 ? gate(c) : (TAG[n] || "");
+        if (n === 6) {
+          range.value = STEP6;
+          range.setAttribute("aria-valuetext", valuetext(STEP_T[6], c));
+        }
+        pulse();
+      });
+
+      range.addEventListener("input", function () {
+        var t = scores[Number(range.value)];
+        var xw = xPct(G.w, t);
+        var c = write(t);
+        fig.classList.add("is-play");
+        fig.classList.toggle("flag-left", xw > 55);
+        fig.style.setProperty("--txw", xw.toFixed(3) + "%");
+        fig.style.setProperty("--txn", xPct(G.n, t).toFixed(3) + "%");
+        fig.style.setProperty("--ty", yPct(c.est).toFixed(3) + "%");
+        each(allDots, function (el) { el.classList.toggle("rv", Number(el.getAttribute("data-s")) < t); });
+        out.tag.textContent = gate(c);
+        range.setAttribute("aria-valuetext", valuetext(t, c));
+      });
+    })();
+  </script>
+</body>
+</html>
