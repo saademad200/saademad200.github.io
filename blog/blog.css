@@ -690,3 +690,14 @@ a.cite { transition: background-color .12s ease, color .12s ease; }
 .is-live .scrolly__steps li.is-current:not([data-part]) { border-left-color: var(--accent); }
 /* a long headline steps down a size so the hero plate still starts above the fold */
 .title2--long { max-width: 30ch; font-size: clamp(1.9rem, 1.1rem + 2.1vw, 2.9rem); line-height: 1.1; }
+/* masthead kept short enough that the hero's headline number sits above the fold at 1440 x 900 */
+@media (min-width: 1024px) {
+  .mast__in { padding-block: var(--s-4) var(--s-5); }
+  .eyebrow2 { margin-top: var(--s-4); }
+  .title2 { margin-top: var(--s-3); }
+  .facts2 { padding-block: var(--s-3); }
+  .facts2 dd { margin-top: 3px; }
+  .facts2 dd small { display: inline; margin: 0 0 0 .6em; }
+  .mast__plate { padding-top: var(--s-5); }
+  .plate__stage { padding-top: 0; }
+}
