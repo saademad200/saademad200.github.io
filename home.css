@@ -102,3 +102,141 @@
   #work .section__body { margin-top: var(--s-4); }
   #work .group__intro { margin-top: var(--s-2); font-size: .9375rem; line-height: 1.5; }
 }
+
+/* ================================================================ pass 2 */
+/* proof tiles: the link is the short source name */
+.proof2__src { margin-top: var(--s-2); font: 400 .75rem/1.5 var(--mono); letter-spacing: .04em; }
+
+/* tool card: head, sentence and tags, then the figure, then the post and sources on phones;
+   on wide screens the post and sources sit beside the sentence, above the figure */
+.tool2 { display: grid; grid-template-columns: minmax(0, 1fr); }
+.tool2__text { display: contents; }
+.tool2__head { order: 1; }
+.tool2__lead { order: 2; margin-top: var(--s-2); display: grid; gap: var(--s-2); }
+.tool2 > .plate { order: 3; }
+.tool2__more { order: 4; margin-top: var(--s-3); }
+@media (min-width: 1024px) {
+  .tool2 { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--s-7); }
+  .tool2__head, .tool2 > .plate { grid-column: 1 / -1; }
+  .tool2__lead { grid-column: 1; }
+  .tool2__more { grid-column: 2; order: 2; margin-top: var(--s-2); }
+}
+
+/* ---------------------------------------------------------------- compact work cards */
+.cards3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); margin-top: var(--s-4); border: 0; }
+.cards3 .card3 { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4); border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+.card3__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px var(--s-3); }
+.card3 .row__title { font-size: 1.1875rem; line-height: 1.25; }
+.card3 .status { margin: 0; font: 400 .6875rem/1.5 var(--mono); letter-spacing: .08em; }
+.card3__lead { font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.card3 .fact { margin: 0; font-size: .75rem; }
+.card3 .stack, .tool2 .stack, .job .stack { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-top: 2px; }
+.card3 .stack li, .tool2 .stack li, .job .stack li { padding: 1px 8px; border: 1px solid var(--rule); border-radius: 999px; font: 400 .75rem/1.6 var(--mono); color: var(--muted); }
+.card3 .stack li::after, .tool2 .stack li::after, .job .stack li::after { content: none; }
+.card3 .how2--more summary { min-height: 32px; font-size: .875rem; }
+.card3 .how2--more p { font-size: .875rem; }
+.card3__link { margin-top: auto; font-size: .8125rem; line-height: 1.45; overflow-wrap: anywhere; }
+.card3__link + .card3__link { margin-top: 0; }
+@media (min-width: 700px) { .cards3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cards3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#work .group + .group { margin-top: var(--s-7); }
+
+/* ---------------------------------------------------------------- testimonials band */
+.band2 {
+  background-color: var(--fig-ground);
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--ink) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--ink) 4%, transparent) 1px, transparent 1px);
+  background-size: 80px 80px; background-position: -1px -1px;
+  border-block: 1px solid var(--rule);
+}
+.band2__in { display: grid; gap: var(--s-6); padding-block: var(--s-7); }
+.band2 .quote { max-width: none; padding-left: 0; border-left: 0; position: relative; padding-top: 2.25rem; }
+.band2 .quote::before { content: "\201C"; position: absolute; top: -0.35rem; left: -0.05em; font: 600 4rem/1 var(--serif); color: var(--fig-follow); }
+.band2 .quote blockquote p { font: 400 clamp(1.1875rem, 1.05rem + .5vw, 1.4375rem)/1.4 var(--serif); letter-spacing: -0.005em; }
+.band2 .quote figcaption { margin-top: var(--s-3); font-size: .9375rem; }
+@media (min-width: 900px) { .band2__in { grid-template-columns: 1.25fr 1fr 1fr; column-gap: var(--s-7); } }
+
+/* ---------------------------------------------------------------- sections after the band: tighter */
+#research.section, #experience.section, #about.section, #skills.section, #contact.section { padding-block: var(--s-7); }
+#research.section { border-top: 0; }
+.papers { gap: var(--s-4); }
+@media (min-width: 1024px) { .papers { gap: var(--s-4); } }
+.paper { padding: var(--s-5); border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+.paper__award { font: 600 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.1 var(--serif); letter-spacing: -0.015em; color: var(--fig-follow); }
+.paper__venue { margin-top: 4px; font: 400 .8125rem/1.5 var(--mono); }
+.paper__title { font-size: 1.1875rem; }
+.paper__gist { font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+
+/* experience as a timeline */
+.jobs { position: relative; }
+.job { position: relative; padding-block: var(--s-4); padding-left: var(--s-5); border-top: 0; }
+.job + .job { border-top: 0; }
+.job::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+.job:first-child::before { top: 1.6rem; }
+.job:last-child::before { bottom: auto; height: 1.6rem; }
+.job::after { content: ""; position: absolute; left: 0; top: 1.45rem; width: 9px; height: 9px; border-radius: 50%; background: var(--fig-store); }
+.job__dates { font: 400 .8125rem/1.5 var(--mono); color: var(--muted); }
+.job__body { font-size: .9375rem; line-height: 1.5; }
+@media (min-width: 1024px) { .job { grid-template-columns: 11rem minmax(0, 46rem); } }
+
+/* skills as grouped chips */
+.skills { gap: var(--s-3); max-width: none; }
+@media (min-width: 900px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-7); } }
+.skills__group, .skills__group[class] { display: block; }
+.skills .label { font: 400 .75rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.skills .inline-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.skills .inline-list li { display: block; padding: 1px 9px; border: 1px solid var(--rule); border-radius: 999px; font-size: .8125rem; line-height: 1.6; }
+.skills .inline-list li::after, .skills .inline-list li:not(:last-child)::after { content: none; }
+.skills__note { margin-top: 6px; font-size: .875rem; }
+#skills .subsection { margin-top: var(--s-5); }
+#skills .creds { display: grid; gap: 0 var(--s-6); max-width: none; }
+#skills .creds li { padding: 6px 0; font-size: .9375rem; }
+@media (min-width: 900px) { #skills .creds { grid-template-columns: repeat(2, minmax(0, 1fr)); } #skills .creds li:last-child { border-bottom: 0; } }
+
+/* ================================================================ pass 2: length */
+#work.section { padding-block: var(--s-7); }
+#work .section__intro { margin-top: var(--s-2); max-width: none; font-size: 1.0625rem; }
+#work .section__body { margin-top: var(--s-5); }
+#work .group__intro { margin-top: var(--s-2); max-width: 52rem; font-size: 1rem; }
+#work .group__label + .tool2, #work .group__intro + .tool2 { padding-top: var(--s-4); }
+#work .group + .group { margin-top: var(--s-6); }
+@media (min-width: 1100px) {
+  .group:nth-of-type(2) .cards3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* five open-source cards: three, then two wide */
+  .group:nth-of-type(3) .cards3 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .group:nth-of-type(3) .card3 { grid-column: span 2; }
+  .group:nth-of-type(3) .card3:nth-child(n+4) { grid-column: span 3; }
+}
+.band2__in { padding-block: var(--s-6); }
+#research.section, #experience.section, #about.section, #skills.section, #contact.section { padding-block: var(--s-6); }
+.section .section__body { margin-top: var(--s-4); }
+.job { padding-block: var(--s-3); }
+.job__title { font-size: 1.1875rem; }
+.job .stack { margin-top: var(--s-2); }
+@media (min-width: 1024px) {
+  /* about: the two paragraphs side by side, education under them in one row */
+  #about .prose { max-width: none; columns: 2; column-gap: var(--s-7); }
+  #about .prose p { break-inside: avoid; margin-top: 0; font-size: 1rem; line-height: 1.55; }
+  #about .prose .lead { font-size: 1.0625rem; }
+  #about .facts { max-width: none; margin-top: var(--s-4); display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; }
+  #about .facts__list { margin-top: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-6); }
+  #about .facts__list li, #about .facts__list li:last-child { border-bottom: 1px solid var(--rule); font-size: .9375rem; }
+  .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-6); }
+  #skills .subsection { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; margin-top: var(--s-4); }
+  #skills .creds { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+  #skills .creds li { border-bottom: 1px solid var(--rule); font-size: .875rem; }
+  /* contact: the note beside the list */
+  #contact .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: var(--s-8); }
+  #contact .section__h, #contact .contact__lead { grid-column: 1; }
+  #contact .contact__lead { font-size: 1.0625rem; }
+  #contact .contact__grid { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  #contact .contact__side .btn { width: auto; }
+}
+@media (max-width: 599px) {
+  /* phones: the figure comes straight after the title and the sentence */
+  .tool2__lead { display: contents; }
+  .tool2__lead > .feature__body { order: 2; margin-top: var(--s-2); }
+  .tool2__lead > .tool2__tags, .tool2__lead > .how2 { order: 4; margin-top: var(--s-2); }
+  .tool2__more { order: 5; }
+}
