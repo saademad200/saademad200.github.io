@@ -73,6 +73,9 @@
   <link rel="preload" href="../assets/fonts/CitedSerif-Var.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../blog/blog.css">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="wwm.css">
 </head>
 
 <body>
@@ -124,14 +127,11 @@
   <main id="main" tabindex="-1">
 
     <!-- ============================== PAGE HEAD ============================== -->
-    <section class="page-head" aria-labelledby="page-h">
+    <section class="page-head hero2 wwm-head" aria-labelledby="page-h">
       <div class="container">
         <h1 class="display" id="page-h">Work with me</h1>
-        <p class="lead page-head__lead">
-          I&#39;m Syed Saad Hasan Emad, a senior applied AI engineer in Karachi. I build production AI
-          systems in Python and AWS: RAG and document AI, LLM agents and MCP, and computer vision. If
-          you have an AI system that needs to work properly, or one you want built, tell me about it.
-        </p>
+        <p class="lead page-head__lead">If you have an AI system that needs to work properly, or one you want built, tell me about it.</p>
+        <p class="hero2__more">I&#39;m Syed Saad Hasan Emad, a senior applied AI engineer in Karachi. I build production AI systems in Python and AWS: RAG and document AI, LLM agents and MCP, and computer vision.</p>
         <p class="page-head__where">Remote from Karachi (UTC+5), with 4+ hours of US East / EU overlap.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#enquiry">Send an enquiry</a>
@@ -140,10 +140,9 @@
       </div>
     </section>
 
-    <div class="band">
-    <div class="container wwm">
       <!-- ============================== WHAT I CAN HELP WITH ============================== -->
-      <section id="help" aria-labelledby="help-h">
+      <section class="section wwm-help" id="help" aria-labelledby="help-h">
+      <div class="container">
         <h2 class="section__h" id="help-h">What I can help with</h2>
         <p class="section__intro">Three kinds of project, each with public work you can check.</p>
 
@@ -196,31 +195,86 @@
             </div>
           </li>
         </ul>
+      </div>
+      </section>
 
-        <div class="said">
-          <h3 class="said__h">What people I&#39;ve worked with say</h3>
-          <div class="quotes">
-            <figure class="quote">
+    <!-- ============================== HOW A PROJECT RUNS ============================== -->
+    <section class="section" id="how" aria-labelledby="how-h">
+      <div class="container">
+        <h2 class="section__h" id="how-h">How a project runs</h2>
+        <p class="section__intro">Small and checkable first, then milestones.</p>
+
+        <ol class="section__body steps">
+          <li class="step">
+            <p class="step__n">Step 1</p>
+            <div>
+              <h3 class="step__title">A scope call</h3>
+              <p class="step__body">
+                We talk through the problem, your data, and what a good result looks like. A call or
+                a written exchange, whichever suits you. By the end we both know whether I&#39;m the
+                right person for it.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <p class="step__n">Step 2</p>
+            <div>
+              <h3 class="step__title">A fixed first step</h3>
+              <p class="step__body">
+                A small piece of work with a clear scope and a result you can check, agreed before
+                it starts. For an assistant that gives wrong answers, that might be a test set and a
+                written diagnosis. For a new system, a working prototype on your data.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <p class="step__n">Step 3</p>
+            <div>
+              <h3 class="step__title">Milestones</h3>
+              <p class="step__body">
+                If you want to go further, the rest of the work is split into milestones. Each one
+                ends in something you can run or review: code, tests, and short design notes that
+                explain the choices.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="steps__after">
+          I work remotely from Karachi (UTC+5), with 4+ hours of overlap with US East and EU working
+          hours, and I&#39;m happy to work asynchronously.
+        </p>
+      </div>
+    </section>
+
+    <aside class="band2" aria-labelledby="said-h">
+      <div class="container">
+        <h2 class="band2__h" id="said-h">What people I&#39;ve worked with say</h2>
+        <div class="band2__in">
+          <figure class="quote">
               <blockquote><p>&ldquo;Syed has been great to work with as a ML and backend engineer. We needed to get up several machine learning services in a production-ready environment, and he was able to do so quickly. I hope to continue working with Syed.&rdquo;</p></blockquote>
               <figcaption>Scott Campit, CTO, Couro<span class="quote__src"><a class="link" href="https://www.upwork.com/freelancers/~01300ab2580cf3d533" target="_blank" rel="noopener">Upwork review<span class="vh"> (opens in a new tab)</span></a>, Nov 2024</span></figcaption>
             </figure>
-            <figure class="quote">
+          <figure class="quote">
               <blockquote><p>&ldquo;Amazing worker, can&#39;t recommend him enough. Integral to our build and growth strategies.&rdquo;</p></blockquote>
               <figcaption>Cameron Van, CEO, Couro<span class="quote__src">YunoJuno reference, Dec 2026</span></figcaption>
             </figure>
-            <figure class="quote">
+          <figure class="quote">
               <blockquote><p>&ldquo;Sorted our problems easily, will work with him again&rdquo;</p></blockquote>
               <figcaption>Client, multi-tenant serverless image pipeline<span class="quote__src"><a class="link" href="https://www.upwork.com/freelancers/~01300ab2580cf3d533" target="_blank" rel="noopener">Upwork review<span class="vh"> (opens in a new tab)</span></a>, Oct 2024</span></figcaption>
             </figure>
-          </div>
         </div>
-      </section>
+      </div>
+    </aside>
 
       <!-- ============================== ENQUIRY FORM ============================== -->
-      <section id="enquiry" aria-labelledby="enquiry-h">
+      <section class="section wwm-enquiry" id="enquiry" aria-labelledby="enquiry-h">
+      <div class="container wwm-enquiry__in">
+        <div class="wwm-enquiry__head">
         <h2 class="section__h" id="enquiry-h">Send an enquiry</h2>
         <p class="section__intro">Tell me what you&#39;re working on.</p>
 
+        </div>
         <div class="enquiry-box">
           <!--
             ======================= ENQUIRY FORM SETTINGS (Web3Forms) =======================
@@ -346,58 +400,8 @@
             </p>
           </form>
         </div>
-      </section>
-    </div>
-    </div>
-
-    <!-- ============================== HOW A PROJECT RUNS ============================== -->
-    <section class="section" id="how" aria-labelledby="how-h">
-      <div class="container">
-        <h2 class="section__h" id="how-h">How a project runs</h2>
-        <p class="section__intro">Small and checkable first, then milestones.</p>
-
-        <ol class="section__body steps">
-          <li class="step">
-            <p class="step__n">Step 1</p>
-            <div>
-              <h3 class="step__title">A scope call</h3>
-              <p class="step__body">
-                We talk through the problem, your data, and what a good result looks like. A call or
-                a written exchange, whichever suits you. By the end we both know whether I&#39;m the
-                right person for it.
-              </p>
-            </div>
-          </li>
-          <li class="step">
-            <p class="step__n">Step 2</p>
-            <div>
-              <h3 class="step__title">A fixed first step</h3>
-              <p class="step__body">
-                A small piece of work with a clear scope and a result you can check, agreed before
-                it starts. For an assistant that gives wrong answers, that might be a test set and a
-                written diagnosis. For a new system, a working prototype on your data.
-              </p>
-            </div>
-          </li>
-          <li class="step">
-            <p class="step__n">Step 3</p>
-            <div>
-              <h3 class="step__title">Milestones</h3>
-              <p class="step__body">
-                If you want to go further, the rest of the work is split into milestones. Each one
-                ends in something you can run or review: code, tests, and short design notes that
-                explain the choices.
-              </p>
-            </div>
-          </li>
-        </ol>
-
-        <p class="steps__after">
-          I work remotely from Karachi (UTC+5), with 4+ hours of overlap with US East and EU working
-          hours, and I&#39;m happy to work asynchronously.
-        </p>
       </div>
-    </section>
+      </section>
 
     <!-- ============================== QUESTIONS ============================== -->
     <section class="section" id="questions" aria-labelledby="faq-h">

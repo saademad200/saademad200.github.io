@@ -1,0 +1,61 @@
+/* Work with me page. Uses the site's tokens, the blog's figure ground and the home page's hero and band. */
+
+/* ---------------------------------------------------------------- first screen */
+.wwm-head { padding-block: var(--s-8) var(--s-7); }
+.wwm-head .page-head__lead { margin-top: var(--s-4); max-width: 40rem; font-size: clamp(1.25rem, 1.05rem + .8vw, 1.5rem); line-height: 1.35; color: var(--ink); }
+.wwm-head .hero2__more { max-width: 40rem; }
+.wwm-head .page-head__where { margin-top: var(--s-2); font: 400 .8125rem/1.5 var(--mono); color: var(--muted); }
+.wwm-head .hero__actions { margin-top: var(--s-5); }
+
+/* ---------------------------------------------------------------- sections */
+.wwm-help.section, #how.section, .wwm-enquiry.section, #questions.section { padding-block: var(--s-7); }
+.wwm-help.section { border-top: 0; }
+.wwm-help .section__intro, #how .section__intro, .wwm-enquiry .section__intro { margin-top: var(--s-2); font-size: 1.0625rem; }
+
+/* ---------------------------------------------------------------- the three offers */
+.offers { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); margin-top: var(--s-5); }
+.offers .offer { display: flex; flex-direction: column; padding: var(--s-5); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 6px; background: var(--surface); }
+.offers .offer + .offer { border-top: 3px solid var(--accent); }
+.offer__title { font-size: 1.3125rem; line-height: 1.25; text-wrap: balance; }
+.offer__body { margin-top: var(--s-3); font-size: 1rem; line-height: 1.55; }
+.offer__check { margin-top: auto; padding-top: var(--s-4); }
+.offer__check-k { padding-top: var(--s-3); border-top: 1px solid var(--rule); font: 400 .75rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.offer__check ul { margin-top: var(--s-1); }
+.offer__check li { padding: 3px 0; font-size: .9375rem; line-height: 1.45; }
+@media (min-width: 1000px) { .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------------------------------------------------------------- how a project runs: three steps in a row */
+.steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); max-width: none; counter-reset: none; }
+.steps .step { display: block; position: relative; padding: var(--s-4) 0 0; border-top: 2px solid var(--rule); }
+.steps .step + .step { border-top: 2px solid var(--rule); }
+.steps .step::before { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--fig-store); }
+.step__n { padding-top: 0; font: 500 .8125rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.step__title { margin-top: var(--s-1); font-size: 1.375rem; }
+.step__body { max-width: 34rem; font-size: 1rem; line-height: 1.55; }
+.steps__after { margin-top: var(--s-5); max-width: none; font-size: 1rem; color: var(--muted); }
+@media (min-width: 900px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); } }
+
+/* ---------------------------------------------------------------- testimonials band */
+.band2__h { padding-top: var(--s-5); font: 400 .75rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.band2__h + .band2__in { padding-top: var(--s-4); }
+
+/* ---------------------------------------------------------------- the enquiry form */
+.wwm-enquiry__in { display: grid; gap: var(--s-5); }
+.enquiry-box { margin-top: 0; padding: var(--s-5); border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+.field__input { min-height: 48px; background: var(--paper); }
+.field__label { font-size: .9375rem; }
+.enquiry__submit { min-height: 48px; }
+.enquiry__alt a, .enquiry__privacy a { display: inline-block; padding-block: 4px; overflow-wrap: anywhere; }
+@media (min-width: 1000px) {
+  .wwm-enquiry__in { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); column-gap: var(--s-8); align-items: start; }
+  .enquiry__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) { .enquiry-box { padding: var(--s-4); margin-inline: calc(var(--s-2) * -1); } }
+
+/* ---------------------------------------------------------------- questions */
+.faq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--s-7); max-width: none; }
+.faq .faq__item { padding-block: var(--s-4); border-top: 1px solid var(--rule); }
+.faq__q { font-size: 1.125rem; line-height: 1.3; }
+.faq__a { margin-top: var(--s-2); max-width: none; font-size: 1rem; line-height: 1.55; }
+@media (min-width: 900px) { .faq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.enquiry__row { align-items: start; }
