@@ -221,7 +221,8 @@
     }
     #fig-guc .legend li, #fig-walk .legend li { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
     #fig-walk .scene { --pad: clamp(8px, 1.5vw, 16px); }
-    #fig-walk .scene__grid { grid-template-areas: "pic" "ro" "legend"; }
+    /* narrow: the readout is the result, so it sits above the picture, clear of the docked step text */
+    #fig-walk .scene__grid { grid-template-areas: "ro" "pic" "legend"; }
     #fig-walk .legend { margin-top: 0; }
     @container walk (min-width: 640px) {
       #fig-walk .scene__grid { grid-template-areas: "pic ro" "legend legend"; align-items: center; }
