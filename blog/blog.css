@@ -648,3 +648,26 @@ a.cite { transition: background-color .12s ease, color .12s ease; }
 /* steps stay at full contrast; the current one is marked by its edge and ground */
 .is-live .scrolly__steps li { opacity: 1; background: transparent; }
 .is-live .scrolly__steps li.is-current { background: var(--surface); }
+
+/* more figure vocabulary: pass and fail marks, the allowed interval, ink points */
+.fsvg .s-ok { stroke: var(--fig-ok); fill: none; }
+.fsvg .f-ok { fill: var(--fig-ok); }
+.fsvg .f-fail { fill: var(--fig-fail); }
+.fsvg .f-ink { fill: var(--ink); }
+.fsvg .b-hold { fill: color-mix(in oklab, var(--fig-hold) 16%, transparent); stroke: var(--fig-hold); stroke-dasharray: 3 4; stroke-width: 1; }
+.plate__legend .k-fail { background: var(--fig-fail); border-radius: 50%; }
+.plate__legend .k-ok { background: var(--fig-ok); border-radius: 50%; }
+.fig2 details { max-width: 42rem; }
+
+/* the current step takes the colour of the part that changes in it; the others step back */
+.scrolly__steps li[data-part] { border-left-color: var(--field); }
+.is-live .scrolly__steps li { color: var(--muted); margin-bottom: 38vh; }
+.is-live .scrolly__steps li.is-current { color: var(--ink); }
+.scrolly__steps li .step-n::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 2px; background: var(--step-c, var(--field)); }
+.scrolly__steps li[data-part="src"] { --step-c: var(--fig-src); }
+.scrolly__steps li[data-part="store"] { --step-c: var(--fig-store); }
+.scrolly__steps li[data-part="out"] { --step-c: var(--fig-out); }
+.scrolly__steps li[data-part="fail"] { --step-c: var(--fig-fail); }
+.scrolly__steps li[data-part="ok"] { --step-c: var(--fig-ok); }
+.is-live .scrolly__steps li.is-current { border-left-color: var(--step-c); background: color-mix(in oklab, var(--step-c) 9%, var(--surface)); border-color: color-mix(in oklab, var(--step-c) 35%, var(--rule)); border-left-color: var(--step-c); }
+.no-js .scrolly__steps li, html:not(.blog-js) .scrolly__steps li { border-left-color: var(--step-c); }

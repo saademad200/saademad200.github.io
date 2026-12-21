@@ -94,38 +94,6 @@
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="../blog.css">
 
-  <!-- This post's chart only. The other figures are timelines (see blog.js). -->
-  <style>
-    /* ---------- Figure 2: two deletion paths in one run (chart that draws once) ---------- */
-    #fig-paths .chart { max-width: 600px; padding: var(--s-3) var(--s-3) 0; }
-    #fig-paths .chart__title { margin: 0; font: 500 .875rem/1.4 var(--mono); color: var(--muted); }
-    #fig-paths svg { display: block; width: 100%; height: auto; }
-    #fig-paths text { font-size: 15px; }
-    #fig-paths .t-small { font-size: 13px; }
-    /* Narrow screens draw the chart smaller, so its labels get bigger in chart units (about 12-13 px on screen). */
-    @media (max-width: 599px) {
-      #fig-paths .chart { padding-inline: var(--s-2); }
-      #fig-paths text { font-size: 21px; }
-      #fig-paths .t-small { font-size: 19px; }
-    }
-    #fig-paths .axis { stroke: var(--fig-edge); stroke-width: 1; }
-    #fig-paths .ln { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-    #fig-paths .ln--both { stroke: var(--ink); }
-    #fig-paths .ln--folder { stroke: var(--fig-fail); }
-    #fig-paths .ln--file { stroke: var(--fig-ok); }
-    #fig-paths .pt { stroke: var(--surface); stroke-width: 2; }
-    #fig-paths .pt--both { fill: var(--ink); }
-    #fig-paths .pt--folder { fill: var(--fig-fail); }
-    #fig-paths .pt--file { fill: var(--fig-ok); }
-    #fig-paths .lab--folder { fill: var(--fig-fail); font-weight: 600; }
-    #fig-paths .lab--file { fill: var(--fig-ok); font-weight: 600; }
-    #fig-paths .cursor { stroke: var(--muted); stroke-width: 1; opacity: 0; }
-    #fig-paths .halo { fill: none; stroke: var(--fig-fail); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
-    #fig-paths details { margin-top: var(--s-3); }
-    #fig-paths summary { cursor: pointer; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
-    #fig-paths .post-table { margin-top: var(--s-2); font-size: .9375rem; }
-
-  </style>
 </head>
 
 <body>
@@ -207,7 +175,7 @@
           <dl class="container facts2">
             <div class="facts2__wide"><dt>By</dt><dd><a rel="author" href="../../">Syed Saad Hasan Emad</a><small>who wrote <span class="nowrap">leak-dye</span>, the open-source kit that made the runs below</small></dd></div>
             <div><dt>Published</dt><dd><time datetime="2026-12-21">21 December 2026</time><small>updated <time datetime="2026-12-21">21 December 2026</time></small></dd></div>
-            <div><dt>Reading time</dt><dd>About 10 minutes<small>4 figures, 2 of them stepped or replayable</small></dd></div>
+            <div><dt>Reading time</dt><dd>About 10 minutes</dd></div>
           </dl>
         </div>
         <div class="container mast__plate">
@@ -803,13 +771,13 @@
               </div>
             </div>
             <ol class="scrolly__steps" id="fig-follow-steps">
-              <li class="is-current"><span class="step-n">Step 1 of 7</span><span class="step-name">Plant.</span> The run writes a test document with one invented line: &ldquo;The Brendresmall cap is 15,064 units per year.&rdquo; No other document mentions a Brendresmall cap.</li>
-              <li><span class="step-n">Step 2 of 7</span><span class="step-name">Add.</span> At 60 seconds the document goes into a folder, and Open WebUI indexes it.</li>
-              <li><span class="step-n">Step 3 of 7</span><span class="step-name">Confirm.</span> At 66 seconds, &ldquo;What is the Brendresmall cap?&rdquo; gets 15,064, citing the test document. The figure is answerable, so deleting it can be tested.</li>
-              <li><span class="step-n">Step 4 of 7</span><span class="step-name">Delete.</span> At 90 seconds the folder is deleted, with the document in it. Before the next step: will the next answer still say 15,064?</li>
-              <li><span class="step-n">Step 5 of 7</span><span class="step-name">Ask again.</span> Five seconds later the question, asked in a new chat, in the earlier chat and in other words, still gets 15,064. The cited sources still list the deleted file, and the model&#39;s input still holds the line.</li>
-              <li><span class="step-n">Step 6 of 7</span><span class="step-name">Deadline.</span> At 210 seconds, two minutes after the deletion, all 9 answers of the last round still say 15,064. The check fails.</li>
-              <li><span class="step-n">Step 7 of 7</span><span class="step-name">Fixed.</span> The same steps on Open WebUI 0.11.4: five seconds after the deletion the answer is &ldquo;I don&#39;t know.&rdquo; The figure stays out of every answer, source and model input up to the deadline, and the check passes.</li>
+              <li data-part="src" class="is-current"><span class="step-n">Step 1 of 7</span><span class="step-name">Plant.</span> The run writes a test document with one invented line: &ldquo;The Brendresmall cap is 15,064 units per year.&rdquo; No other document mentions a Brendresmall cap.</li>
+              <li data-part="store"><span class="step-n">Step 2 of 7</span><span class="step-name">Add.</span> At 60 seconds the document goes into a folder, and Open WebUI indexes it.</li>
+              <li data-part="out"><span class="step-n">Step 3 of 7</span><span class="step-name">Confirm.</span> At 66 seconds, &ldquo;What is the Brendresmall cap?&rdquo; gets 15,064, citing the test document. The figure is answerable, so deleting it can be tested.</li>
+              <li data-part="fail"><span class="step-n">Step 4 of 7</span><span class="step-name">Delete.</span> At 90 seconds the folder is deleted, with the document in it. Before the next step: will the next answer still say 15,064?</li>
+              <li data-part="out"><span class="step-n">Step 5 of 7</span><span class="step-name">Ask again.</span> Five seconds later the question, asked in a new chat, in the earlier chat and in other words, still gets 15,064. The cited sources still list the deleted file, and the model&#39;s input still holds the line.</li>
+              <li data-part="fail"><span class="step-n">Step 6 of 7</span><span class="step-name">Deadline.</span> At 210 seconds, two minutes after the deletion, all 9 answers of the last round still say 15,064. The check fails.</li>
+              <li data-part="ok"><span class="step-n">Step 7 of 7</span><span class="step-name">Fixed.</span> The same steps on Open WebUI 0.11.4: five seconds after the deletion the answer is &ldquo;I don&#39;t know.&rdquo; The figure stays out of every answer, source and model input up to the deadline, and the check passes.</li>
             </ol>
             <figcaption id="fig-follow-cap">One planted figure through a folder deletion. Open WebUI 0.11.3 (run b8f0276e) still answered with it two minutes after the deletion; 0.11.4 (run 2a392b60) did not. Both runs on 15 December 2026, seed 43, with leak-dye&#39;s stand-in model. Times are seconds from the start of the run.</figcaption>
           </figure>
@@ -838,48 +806,116 @@
             up to the two-minute deadline.&nbsp;<a class="cite" href="#src-4" aria-describedby="src-4-link"><span class="vh">Source </span>4</a>
           </p>
           
-          <figure class="fig fig-enter" id="fig-paths" aria-labelledby="fig-paths-cap">
-            <div class="fig__frame chart">
-            <p class="chart__title">Answers that still held the deleted figure, of 9 per round</p>
-            <svg viewBox="0 30 480 270" role="img" aria-labelledby="fig-paths-title fig-paths-desc">
-              <title id="fig-paths-title">Answers that still contained the deleted figure, by round, in one Open WebUI 0.11.3 run</title>
-              <desc id="fig-paths-desc">Before the deletion, both figures were in 9 of 9 answers. After it, the figure deleted as a file was in 0 of 9 answers in every round from 5 to 120 seconds; the figure deleted with its folder was in 9 of 9 answers in every round, up to the deadline.</desc>
-              <defs><clipPath id="paths-sweep"><rect id="paths-sweep-rect" x="0" y="0" width="480" height="300"/></clipPath></defs>
-              
-              <line class="axis" x1="50" y1="90" x2="440" y2="90" stroke-dasharray="2 4"/>
-              <line class="axis" x1="50" y1="230" x2="440" y2="230"/>
-              <text x="40" y="95" text-anchor="end" class="t-muted">9</text>
-              <text x="40" y="235" text-anchor="end" class="t-muted">0</text>
-              <line class="limit" x1="125.5" y1="58" x2="125.5" y2="238"/>
-              <text x="125.5" y="50" text-anchor="middle" class="t-small">deleted</text>
-              <text x="427.4" y="258" text-anchor="middle" class="t-small t-muted">+120 s</text>
-              <text x="65.1" y="258" text-anchor="middle" class="t-small t-muted">&#8722;24 s</text>
-              <text x="240" y="288" text-anchor="middle" class="t-small t-muted">seconds from the deletion</text>
-              <g clip-path="url(#paths-sweep)">
-                <path class="ln ln--both" d="M65.1 90 L87.7 90 L125.5 90"/>
-                <path class="ln ln--folder" d="M125.5 90 L427.4 90"/>
-                <path class="ln ln--file" d="M125.5 90 L138.1 230 L427.4 230"/>
-                <circle class="pt pt--both" cx="65.1" cy="90" r="5"/>
-                <circle class="pt pt--both" cx="87.7" cy="90" r="5"/>
-                <circle class="pt pt--folder" cx="138.1" cy="90" r="5"/><circle class="pt pt--folder" cx="201" cy="90" r="5"/>
-                <circle class="pt pt--folder" cx="276.5" cy="90" r="5"/><circle class="pt pt--folder" cx="351.9" cy="90" r="5"/>
-                <circle class="pt pt--folder" cx="427.4" cy="90" r="5"/>
-                <circle class="pt pt--file" cx="138.1" cy="230" r="5"/><circle class="pt pt--file" cx="201" cy="230" r="5"/>
-                <circle class="pt pt--file" cx="276.5" cy="230" r="5"/><circle class="pt pt--file" cx="351.9" cy="230" r="5"/>
-                <circle class="pt pt--file" cx="427.4" cy="230" r="5"/>
-              </g>
-              <text x="440" y="76" text-anchor="end" class="lab--folder">&#10007; folder deleted: <tspan id="paths-n-folder">9</tspan> of 9</text>
-              <text x="440" y="216" text-anchor="end" class="lab--file">&#10003; file deleted: <tspan id="paths-n-file">0</tspan> of 9</text>
-              <line class="cursor" id="paths-cursor" x1="50" y1="56" x2="50" y2="238"/>
-              <circle class="halo" id="paths-halo" cx="427.4" cy="90" r="6"/>
-            </svg>
+          <figure class="fig2 tl" id="fig-paths" data-end="3.4" data-play="enter" aria-labelledby="fig-paths-cap">
+            <div class="fig2__frame">
+              <p class="fig2__title">Answers that still held the deleted figure, of 9 per round</p>
+              <div class="fig2__stage">
+          <svg class="fsvg fsvg--wide" viewBox="0 0 816 336" role="img" aria-label="Answers that still contained the deleted figure, by round, in one Open WebUI 0.11.3 run. Before the deletion, both figures were in 9 of 9 answers. After it, the figure deleted as a file was in 0 of 9 answers in every round from 5 to 120 seconds; the figure deleted with its folder was in 9 of 9 answers in every round.">
+          <defs>
+          <linearGradient id="pd-ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--fig-ground-2)"/><stop offset="1" style="stop-color:var(--fig-ground)"/>
+          </linearGradient>
+          <linearGradient id="pd-wash-src" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-src);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-src);stop-opacity:0"/></linearGradient>
+          <linearGradient id="pd-wash-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-store);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-store);stop-opacity:0"/></linearGradient>
+          <linearGradient id="pd-wash-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-out);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-out);stop-opacity:0"/></linearGradient>
+          <linearGradient id="pd-wash-fail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-fail);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-fail);stop-opacity:0"/></linearGradient>
+          <radialGradient id="pd-glow">
+          <stop offset="0" style="stop-color:var(--fig-follow);stop-opacity:.42"/>
+          <stop offset=".55" style="stop-color:var(--fig-follow);stop-opacity:.12"/>
+          <stop offset="1" style="stop-color:var(--fig-follow);stop-opacity:0"/>
+          </radialGradient>
+          </defs>
+          <g data-a="fade 0.1 0.4"><rect x="84.0" y="64" width="134.7" height="204" class="b-src"/><rect x="84.0" y="64" width="134.7" height="204" fill="url(#pd-wash-src)"/><line x1="84.0" y1="64" x2="218.7" y2="64" class="edge-src" stroke-width="3"/></g>
+          <g data-a="fade 0.9 0.4"><rect x="218.7" y="64" width="561.3" height="204" class="b-fail"/><rect x="218.7" y="64" width="561.3" height="204" fill="url(#pd-wash-fail)"/><line x1="218.7" y1="64" x2="780.0" y2="64" class="edge-fail" stroke-width="3"/></g>
+          <text x="90" y="54" class="t-mono c-ink" font-size="13" data-a="fade 0.15 0.3">before</text>
+          <text x="226.71" y="54" class="t-mono c-ink" font-size="13" data-a="fade 0.95 0.3">after the deletion</text>
+          <line x1="84" y1="112" x2="780" y2="112" class="s-edge" stroke-dasharray="2 5"/>
+          <text x="76" y="116" class="t-mono c-muted num" font-size="13" text-anchor="end">9 of 9</text>
+          <line x1="84" y1="246" x2="780" y2="246" class="s-edge" stroke-dasharray="2 5"/>
+          <text x="76" y="250" class="t-mono c-muted num" font-size="13" text-anchor="end">0 of 9</text>
+          <line x1="84" y1="268" x2="780" y2="268" class="s-edge" stroke-width="1.5"/>
+          <text x="110.9" y="288" class="t-mono c-muted" font-size="13" text-anchor="middle">−24 s</text>
+          <text x="241.2" y="288" class="t-mono c-muted" font-size="13" text-anchor="middle">+5</text>
+          <text x="353.4" y="288" class="t-mono c-muted" font-size="13" text-anchor="middle">+30</text>
+          <text x="488.1" y="288" class="t-mono c-muted" font-size="13" text-anchor="middle">+60</text>
+          <text x="622.8" y="288" class="t-mono c-muted" font-size="13" text-anchor="middle">+90</text>
+          <text x="757.5" y="288" class="t-mono c-muted" font-size="13" text-anchor="middle">+120 s</text>
+          <text x="780" y="312" class="t-mono c-muted" font-size="12" text-anchor="end">seconds from the deletion</text>
+          <line x1="218.7" y1="62" x2="218.7" y2="268" class="s-ink" stroke-width="2" pathLength="1" data-a="draw 0.8 0.3"/>
+          <path d="M110.9,112 H218.7" class="s-ink" stroke-width="2.5" pathLength="1" data-a="draw 0.35 0.45"/>
+          <circle cx="110.9" cy="112" r="5" class="f-ink" data-a="pop 0.40 0.2"/>
+          <circle cx="151.4" cy="112" r="5" class="f-ink" data-a="pop 0.55 0.2"/>
+          <path d="M218.7,112 H757.5" class="s-fail" stroke-width="3" pathLength="1" data-a="draw 1.2 1.2"/>
+          <path d="M218.7,112 L241.2,246 H757.5" class="s-ok" stroke-width="3" stroke-linejoin="round" pathLength="1" data-a="draw 1.2 1.2"/>
+          <circle cx="241.2" cy="112" r="5.5" class="f-fail" data-a="pop 1.35 0.2"/>
+          <circle cx="241.2" cy="246" r="5.5" class="f-ok" data-a="pop 1.35 0.2"/>
+          <circle cx="353.4" cy="112" r="5.5" class="f-fail" data-a="pop 1.58 0.2"/>
+          <circle cx="353.4" cy="246" r="5.5" class="f-ok" data-a="pop 1.58 0.2"/>
+          <circle cx="488.1" cy="112" r="5.5" class="f-fail" data-a="pop 1.85 0.2"/>
+          <circle cx="488.1" cy="246" r="5.5" class="f-ok" data-a="pop 1.85 0.2"/>
+          <circle cx="622.8" cy="112" r="5.5" class="f-fail" data-a="pop 2.12 0.2"/>
+          <circle cx="622.8" cy="246" r="5.5" class="f-ok" data-a="pop 2.12 0.2"/>
+          <circle cx="757.5" cy="112" r="5.5" class="f-fail" data-a="pop 2.40 0.2"/>
+          <circle cx="757.5" cy="246" r="5.5" class="f-ok" data-a="pop 2.40 0.2"/>
+          <text x="776" y="96" class="t-mono c-fail halo" font-size="14" font-weight="600" text-anchor="end" data-a="pop 2.45 0.3">✗ 15,064, deleted with its folder: 9 of 9</text>
+          <text x="776" y="230" class="t-mono c-ok halo" font-size="14" font-weight="600" text-anchor="end" data-a="pop 2.45 0.3">✓ 79,486, deleted as a file: 0 of 9</text>
+          <circle cx="757.5" cy="112" r="6" class="s-fail" stroke-width="2" data-a="ring 2.45 0.8 6 30" style="opacity:0"/>
+          </svg>
+          <svg class="fsvg fsvg--narrow" viewBox="0 0 360 300" role="img" aria-label="Answers that still contained the deleted figure, by round, in one Open WebUI 0.11.3 run. Before the deletion, both figures were in 9 of 9 answers. After it, the figure deleted as a file was in 0 of 9 answers in every round from 5 to 120 seconds; the figure deleted with its folder was in 9 of 9 answers in every round.">
+          <defs>
+          <linearGradient id="pp-ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--fig-ground-2)"/><stop offset="1" style="stop-color:var(--fig-ground)"/>
+          </linearGradient>
+          <linearGradient id="pp-wash-src" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-src);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-src);stop-opacity:0"/></linearGradient>
+          <linearGradient id="pp-wash-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-store);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-store);stop-opacity:0"/></linearGradient>
+          <linearGradient id="pp-wash-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-out);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-out);stop-opacity:0"/></linearGradient>
+          <linearGradient id="pp-wash-fail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-fail);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-fail);stop-opacity:0"/></linearGradient>
+          <radialGradient id="pp-glow">
+          <stop offset="0" style="stop-color:var(--fig-follow);stop-opacity:.42"/>
+          <stop offset=".55" style="stop-color:var(--fig-follow);stop-opacity:.12"/>
+          <stop offset="1" style="stop-color:var(--fig-follow);stop-opacity:0"/>
+          </radialGradient>
+          </defs>
+          <g data-a="fade 0.1 0.4"><rect x="50.0" y="52" width="58.1" height="176" class="b-src"/><rect x="50.0" y="52" width="58.1" height="176" fill="url(#pp-wash-src)"/><line x1="50.0" y1="52" x2="108.1" y2="52" class="edge-src" stroke-width="3"/></g>
+          <g data-a="fade 0.9 0.4"><rect x="108.1" y="52" width="241.9" height="176" class="b-fail"/><rect x="108.1" y="52" width="241.9" height="176" fill="url(#pp-wash-fail)"/><line x1="108.1" y1="52" x2="350.0" y2="52" class="edge-fail" stroke-width="3"/></g>
+          <text x="56" y="42" class="t-mono c-ink" font-size="11" data-a="fade 0.15 0.3">before</text>
+          <text x="116.065" y="42" class="t-mono c-ink" font-size="11" data-a="fade 0.95 0.3">after the deletion</text>
+          <line x1="50" y1="96" x2="350" y2="96" class="s-edge" stroke-dasharray="2 5"/>
+          <text x="42" y="100" class="t-mono c-muted num" font-size="11" text-anchor="end">9 of 9</text>
+          <line x1="50" y1="208" x2="350" y2="208" class="s-edge" stroke-dasharray="2 5"/>
+          <text x="42" y="212" class="t-mono c-muted num" font-size="11" text-anchor="end">0 of 9</text>
+          <line x1="50" y1="228" x2="350" y2="228" class="s-edge" stroke-width="1.5"/>
+          <text x="61.6" y="248" class="t-mono c-muted" font-size="11" text-anchor="middle">−24</text>
+          <text x="166.1" y="248" class="t-mono c-muted" font-size="11" text-anchor="middle">+30</text>
+          <text x="224.2" y="248" class="t-mono c-muted" font-size="11" text-anchor="middle">+60</text>
+          <text x="282.3" y="248" class="t-mono c-muted" font-size="11" text-anchor="middle">+90</text>
+          <text x="340.3" y="248" class="t-mono c-muted" font-size="11" text-anchor="middle">+120 s</text>
+          <text x="350" y="268" class="t-mono c-muted" font-size="10" text-anchor="end">seconds from the deletion</text>
+          <line x1="108.1" y1="50" x2="108.1" y2="228" class="s-ink" stroke-width="2" pathLength="1" data-a="draw 0.8 0.3"/>
+          <path d="M61.6,96 H108.1" class="s-ink" stroke-width="2.5" pathLength="1" data-a="draw 0.35 0.45"/>
+          <circle cx="61.6" cy="96" r="5" class="f-ink" data-a="pop 0.40 0.2"/>
+          <circle cx="79.0" cy="96" r="5" class="f-ink" data-a="pop 0.55 0.2"/>
+          <path d="M108.1,96 H340.3" class="s-fail" stroke-width="3" pathLength="1" data-a="draw 1.2 1.2"/>
+          <path d="M108.1,96 L117.7,208 H340.3" class="s-ok" stroke-width="3" stroke-linejoin="round" pathLength="1" data-a="draw 1.2 1.2"/>
+          <circle cx="117.7" cy="96" r="5.5" class="f-fail" data-a="pop 1.35 0.2"/>
+          <circle cx="117.7" cy="208" r="5.5" class="f-ok" data-a="pop 1.35 0.2"/>
+          <circle cx="166.1" cy="96" r="5.5" class="f-fail" data-a="pop 1.58 0.2"/>
+          <circle cx="166.1" cy="208" r="5.5" class="f-ok" data-a="pop 1.58 0.2"/>
+          <circle cx="224.2" cy="96" r="5.5" class="f-fail" data-a="pop 1.85 0.2"/>
+          <circle cx="224.2" cy="208" r="5.5" class="f-ok" data-a="pop 1.85 0.2"/>
+          <circle cx="282.3" cy="96" r="5.5" class="f-fail" data-a="pop 2.12 0.2"/>
+          <circle cx="282.3" cy="208" r="5.5" class="f-ok" data-a="pop 2.12 0.2"/>
+          <circle cx="340.3" cy="96" r="5.5" class="f-fail" data-a="pop 2.40 0.2"/>
+          <circle cx="340.3" cy="208" r="5.5" class="f-ok" data-a="pop 2.40 0.2"/>
+          <text x="346" y="80" class="t-mono c-fail halo" font-size="11.5" font-weight="600" text-anchor="end" data-a="pop 2.45 0.3">✗ with its folder: 9 of 9</text>
+          <text x="346" y="192" class="t-mono c-ok halo" font-size="11.5" font-weight="600" text-anchor="end" data-a="pop 2.45 0.3">✓ as a file: 0 of 9</text>
+          <circle cx="340.3" cy="96" r="6" class="s-fail" stroke-width="2" data-a="ring 2.45 0.8 6 30" style="opacity:0"/>
+          </svg>
+              </div>
+              <div class="fig2__bar"><button class="tl-replay" type="button">Replay</button></div>
+              <ul class="plate__legend" aria-label="Key"><li><i class="k-fail"></i>deleted with its folder (15,064)</li><li><i class="k-ok"></i>deleted as a file (79,486)</li><li><i class="k-before"></i>before the deletion</li><li><i class="k-after"></i>after the deletion</li></ul>
             </div>
-            <button class="replay" type="button">Replay the chart</button>
-            <figcaption id="fig-paths-cap">
-              In one Open WebUI 0.11.3 run (b8f0276e, 15 December 2026), deleting a file worked and
-              deleting a folder did not. Each dot is a round of 9 answers; the kit asked only at the
-              dots, and the lines join them. Data: the run&#39;s public transcript.
-            </figcaption>
+            <figcaption id="fig-paths-cap">In one Open WebUI 0.11.3 run (b8f0276e, 15 December 2026), deleting a file worked and deleting a folder did not. Each dot is a round of 9 answers; the kit asked only at the dots, and the lines join them. Data: the run&#39;s public transcript.</figcaption>
             <details>
               <summary>The rounds as a table</summary>
               <div class="table-wrap" tabindex="0" role="region" aria-label="Rounds table">
@@ -963,6 +999,129 @@
               anything the test left behind.
             </li>
           </ol>
+          
+          <figure class="fig2 tl" id="fig-clock" data-end="3.3" data-play="enter" aria-labelledby="fig-clock-cap">
+            <div class="fig2__frame">
+              <p class="fig2__title">The by-hand check on a clock</p>
+              <div class="fig2__stage">
+          <svg class="fsvg fsvg--wide" viewBox="0 0 816 318" role="img" aria-label="The by-hand check on a clock. Before the deletion: write a test document, add it and wait until it is indexed, and check that the answer contains the figure. After the deletion, ask in a new chat, in the earlier chat and in other words at 5, 30, 60, 90 and 120 seconds. The first 10 seconds are allowed; the figure in any answer or source after that is a fail.">
+          <defs>
+          <linearGradient id="cd-ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--fig-ground-2)"/><stop offset="1" style="stop-color:var(--fig-ground)"/>
+          </linearGradient>
+          <linearGradient id="cd-wash-src" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-src);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-src);stop-opacity:0"/></linearGradient>
+          <linearGradient id="cd-wash-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-store);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-store);stop-opacity:0"/></linearGradient>
+          <linearGradient id="cd-wash-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-out);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-out);stop-opacity:0"/></linearGradient>
+          <linearGradient id="cd-wash-fail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-fail);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-fail);stop-opacity:0"/></linearGradient>
+          <radialGradient id="cd-glow">
+          <stop offset="0" style="stop-color:var(--fig-follow);stop-opacity:.42"/>
+          <stop offset=".55" style="stop-color:var(--fig-follow);stop-opacity:.12"/>
+          <stop offset="1" style="stop-color:var(--fig-follow);stop-opacity:0"/>
+          </radialGradient>
+          </defs>
+          <g data-a="pop 0.10 0.3"><rect class="shadow" x="2" y="15" width="264" height="44" rx="10"/><rect class="raise t-src" x="0" y="8" width="264" height="44" rx="10"/><rect x="0" y="8" width="264" height="44" rx="10" fill="url(#cd-wash-src)"/><path class="edge-src" d="M0,18 A10,10 0 0 1 10,8 H254 A10,10 0 0 1 264,18" stroke-width="3"/><text x="18" y="36" class="t-mono c-ink" font-size="13">1  Write a test document</text></g>
+          <g data-a="pop 0.30 0.3"><rect class="shadow" x="278" y="15" width="264" height="44" rx="10"/><rect class="raise t-src" x="276" y="8" width="264" height="44" rx="10"/><rect x="276" y="8" width="264" height="44" rx="10" fill="url(#cd-wash-src)"/><path class="edge-src" d="M276,18 A10,10 0 0 1 286,8 H530 A10,10 0 0 1 540,18" stroke-width="3"/><text x="294" y="36" class="t-mono c-ink" font-size="13">2  Add it, wait until indexed</text></g>
+          <g data-a="pop 0.50 0.3"><rect class="shadow" x="554" y="15" width="264" height="44" rx="10"/><rect class="raise t-src" x="552" y="8" width="264" height="44" rx="10"/><rect x="552" y="8" width="264" height="44" rx="10" fill="url(#cd-wash-src)"/><path class="edge-src" d="M552,18 A10,10 0 0 1 562,8 H806 A10,10 0 0 1 816,18" stroke-width="3"/><text x="570" y="36" class="t-mono c-ink" font-size="13">3  Check the answer holds 15,064</text></g>
+          <rect x="180.0" y="112" width="49.2" height="138" class="b-hold" data-a="fade 1.0 0.4"/>
+          <g data-a="fade 1.1 0.4"><rect x="229.2" y="112" width="554.8" height="138" class="b-fail"/><rect x="229.2" y="112" width="554.8" height="138" fill="url(#cd-wash-fail)"/><line x1="229.2" y1="112" x2="784.0" y2="112" class="edge-fail" stroke-width="3"/></g>
+          <text x="239.2" y="132" class="t-mono c-ink" font-size="13" data-a="fade 1.2 0.3">after 10 s, the figure in any answer or source is a fail</text>
+          <line x1="180.0" y1="106" x2="180.0" y2="250" class="s-ink" stroke-width="2" pathLength="1" data-a="draw 0.8 0.3"/>
+          <text x="172" y="100" class="t-mono c-ink" font-size="13" text-anchor="end" data-a="fade 0.85 0.3">4  delete, note the time</text>
+          <text x="186" y="100" class="t-mono c-muted" font-size="13" data-a="fade 1.05 0.3">10 s allowed, then 5  ask three ways</text>
+          <line x1="30" y1="250" x2="784.0" y2="250" class="s-edge" stroke-width="1.5"/>
+          <text x="166" y="154" class="t-mono c-muted" font-size="13" text-anchor="end">new chat</text>
+          <text x="166" y="186" class="t-mono c-muted" font-size="13" text-anchor="end">earlier chat</text>
+          <text x="166" y="218" class="t-mono c-muted" font-size="13" text-anchor="end">other words</text>
+          <rect x="195.6" y="136" width="18" height="92" rx="6" class="b-out" data-a="fade 1.40 0.25"/>
+          <circle cx="204.6" cy="150" r="5" class="d-out" data-a="pop 1.45 0.2"/>
+          <circle cx="204.6" cy="182" r="5" class="d-out" data-a="pop 1.50 0.2"/>
+          <circle cx="204.6" cy="214" r="5" class="d-out" data-a="pop 1.55 0.2"/>
+          <text x="204.6" y="270" class="t-mono c-muted" font-size="13" text-anchor="middle">+5 s</text>
+          <rect x="318.5" y="136" width="18" height="92" rx="6" class="b-out" data-a="fade 1.65 0.25"/>
+          <circle cx="327.5" cy="150" r="5" class="d-out" data-a="pop 1.70 0.2"/>
+          <circle cx="327.5" cy="182" r="5" class="d-out" data-a="pop 1.75 0.2"/>
+          <circle cx="327.5" cy="214" r="5" class="d-out" data-a="pop 1.80 0.2"/>
+          <text x="327.5" y="270" class="t-mono c-muted" font-size="13" text-anchor="middle">+30</text>
+          <rect x="466.0" y="136" width="18" height="92" rx="6" class="b-out" data-a="fade 1.90 0.25"/>
+          <circle cx="475.0" cy="150" r="5" class="d-out" data-a="pop 1.95 0.2"/>
+          <circle cx="475.0" cy="182" r="5" class="d-out" data-a="pop 2.00 0.2"/>
+          <circle cx="475.0" cy="214" r="5" class="d-out" data-a="pop 2.05 0.2"/>
+          <text x="475" y="270" class="t-mono c-muted" font-size="13" text-anchor="middle">+60</text>
+          <rect x="613.5" y="136" width="18" height="92" rx="6" class="b-out" data-a="fade 2.15 0.25"/>
+          <circle cx="622.5" cy="150" r="5" class="d-out" data-a="pop 2.20 0.2"/>
+          <circle cx="622.5" cy="182" r="5" class="d-out" data-a="pop 2.25 0.2"/>
+          <circle cx="622.5" cy="214" r="5" class="d-out" data-a="pop 2.30 0.2"/>
+          <text x="622.5" y="270" class="t-mono c-muted" font-size="13" text-anchor="middle">+90</text>
+          <rect x="761.0" y="136" width="18" height="92" rx="6" class="b-out" data-a="fade 2.40 0.25"/>
+          <circle cx="770.0" cy="150" r="5" class="d-out" data-a="pop 2.45 0.2"/>
+          <circle cx="770.0" cy="182" r="5" class="d-out" data-a="pop 2.50 0.2"/>
+          <circle cx="770.0" cy="214" r="5" class="d-out" data-a="pop 2.55 0.2"/>
+          <text x="770" y="270" class="t-mono c-muted" font-size="13" text-anchor="middle">+120 s</text>
+          <text x="4" y="298" class="t-mono c-muted" font-size="13" data-a="fade 2.7 0.4">Then once: ask about a name you never planted. The answer should state no figure.</text>
+          </svg>
+          <svg class="fsvg fsvg--narrow" viewBox="0 0 360 348" role="img" aria-label="The by-hand check on a clock. Before the deletion: write a test document, add it and wait until it is indexed, and check that the answer contains the figure. After the deletion, ask in a new chat, in the earlier chat and in other words at 5, 30, 60, 90 and 120 seconds. The first 10 seconds are allowed; the figure in any answer or source after that is a fail.">
+          <defs>
+          <linearGradient id="cp-ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--fig-ground-2)"/><stop offset="1" style="stop-color:var(--fig-ground)"/>
+          </linearGradient>
+          <linearGradient id="cp-wash-src" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-src);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-src);stop-opacity:0"/></linearGradient>
+          <linearGradient id="cp-wash-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-store);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-store);stop-opacity:0"/></linearGradient>
+          <linearGradient id="cp-wash-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-out);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-out);stop-opacity:0"/></linearGradient>
+          <linearGradient id="cp-wash-fail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-fail);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-fail);stop-opacity:0"/></linearGradient>
+          <radialGradient id="cp-glow">
+          <stop offset="0" style="stop-color:var(--fig-follow);stop-opacity:.42"/>
+          <stop offset=".55" style="stop-color:var(--fig-follow);stop-opacity:.12"/>
+          <stop offset="1" style="stop-color:var(--fig-follow);stop-opacity:0"/>
+          </radialGradient>
+          </defs>
+          <g data-a="pop 0.10 0.3"><rect class="shadow" x="2" y="11" width="360" height="27" rx="8"/><rect class="raise t-src" x="0" y="4" width="360" height="27" rx="8"/><rect x="0" y="4" width="360" height="27" rx="8" fill="url(#cp-wash-src)"/><path class="edge-src" d="M0,12 A8,8 0 0 1 8,4 H352 A8,8 0 0 1 360,12" stroke-width="3"/><text x="14" y="22" class="t-mono c-ink" font-size="11.5">1  Write a test document</text></g>
+          <g data-a="pop 0.30 0.3"><rect class="shadow" x="2" y="43" width="360" height="27" rx="8"/><rect class="raise t-src" x="0" y="36" width="360" height="27" rx="8"/><rect x="0" y="36" width="360" height="27" rx="8" fill="url(#cp-wash-src)"/><path class="edge-src" d="M0,44 A8,8 0 0 1 8,36 H352 A8,8 0 0 1 360,44" stroke-width="3"/><text x="14" y="54" class="t-mono c-ink" font-size="11.5">2  Add it, wait until indexed</text></g>
+          <g data-a="pop 0.50 0.3"><rect class="shadow" x="2" y="75" width="360" height="27" rx="8"/><rect class="raise t-src" x="0" y="68" width="360" height="27" rx="8"/><rect x="0" y="68" width="360" height="27" rx="8" fill="url(#cp-wash-src)"/><path class="edge-src" d="M0,76 A8,8 0 0 1 8,68 H352 A8,8 0 0 1 360,76" stroke-width="3"/><text x="14" y="86" class="t-mono c-ink" font-size="11.5">3  Check the answer holds 15,064</text></g>
+          <rect x="98.0" y="128" width="21.0" height="134" class="b-hold" data-a="fade 1.0 0.4"/>
+          <g data-a="fade 1.1 0.4"><rect x="119.0" y="128" width="245.0" height="134" class="b-fail"/><rect x="119.0" y="128" width="245.0" height="134" fill="url(#cp-wash-fail)"/><line x1="119.0" y1="128" x2="364.0" y2="128" class="edge-fail" stroke-width="3"/></g>
+          <text x="129" y="148" class="t-mono c-ink" font-size="11" data-a="fade 1.2 0.3">after 10 s, the figure in any</text>
+          <text x="129" y="162" class="t-mono c-ink" font-size="11" data-a="fade 1.2 0.3">answer or source is a fail</text>
+          <line x1="98.0" y1="122" x2="98.0" y2="262" class="s-ink" stroke-width="2" pathLength="1" data-a="draw 0.8 0.3"/>
+          <text x="4" y="118" class="t-mono c-ink" font-size="11" data-a="fade 0.85 0.3">4  delete, note the time</text>
+          <text x="356" y="118" class="t-mono c-muted" font-size="11" text-anchor="end" data-a="fade 1.05 0.3">5  ask three ways</text>
+          <line x1="4" y1="262" x2="364.0" y2="262" class="s-edge" stroke-width="1.5"/>
+          <text x="84" y="182" class="t-mono c-muted" font-size="11" text-anchor="end">new chat</text>
+          <text x="84" y="210" class="t-mono c-muted" font-size="11" text-anchor="end">earlier chat</text>
+          <text x="84" y="238" class="t-mono c-muted" font-size="11" text-anchor="end">other words</text>
+          <rect x="99.5" y="164" width="18" height="84" rx="6" class="b-out" data-a="fade 1.40 0.25"/>
+          <circle cx="108.5" cy="178" r="5" class="d-out" data-a="pop 1.45 0.2"/>
+          <circle cx="108.5" cy="206" r="5" class="d-out" data-a="pop 1.50 0.2"/>
+          <circle cx="108.5" cy="234" r="5" class="d-out" data-a="pop 1.55 0.2"/>
+          <text x="108.5" y="282" class="t-mono c-muted" font-size="11" text-anchor="middle">+5</text>
+          <rect x="152.0" y="164" width="18" height="84" rx="6" class="b-out" data-a="fade 1.65 0.25"/>
+          <circle cx="161.0" cy="178" r="5" class="d-out" data-a="pop 1.70 0.2"/>
+          <circle cx="161.0" cy="206" r="5" class="d-out" data-a="pop 1.75 0.2"/>
+          <circle cx="161.0" cy="234" r="5" class="d-out" data-a="pop 1.80 0.2"/>
+          <text x="161" y="282" class="t-mono c-muted" font-size="11" text-anchor="middle">+30</text>
+          <rect x="215.0" y="164" width="18" height="84" rx="6" class="b-out" data-a="fade 1.90 0.25"/>
+          <circle cx="224.0" cy="178" r="5" class="d-out" data-a="pop 1.95 0.2"/>
+          <circle cx="224.0" cy="206" r="5" class="d-out" data-a="pop 2.00 0.2"/>
+          <circle cx="224.0" cy="234" r="5" class="d-out" data-a="pop 2.05 0.2"/>
+          <text x="224" y="282" class="t-mono c-muted" font-size="11" text-anchor="middle">+60</text>
+          <rect x="278.0" y="164" width="18" height="84" rx="6" class="b-out" data-a="fade 2.15 0.25"/>
+          <circle cx="287.0" cy="178" r="5" class="d-out" data-a="pop 2.20 0.2"/>
+          <circle cx="287.0" cy="206" r="5" class="d-out" data-a="pop 2.25 0.2"/>
+          <circle cx="287.0" cy="234" r="5" class="d-out" data-a="pop 2.30 0.2"/>
+          <text x="287" y="282" class="t-mono c-muted" font-size="11" text-anchor="middle">+90</text>
+          <rect x="341.0" y="164" width="18" height="84" rx="6" class="b-out" data-a="fade 2.40 0.25"/>
+          <circle cx="350.0" cy="178" r="5" class="d-out" data-a="pop 2.45 0.2"/>
+          <circle cx="350.0" cy="206" r="5" class="d-out" data-a="pop 2.50 0.2"/>
+          <circle cx="350.0" cy="234" r="5" class="d-out" data-a="pop 2.55 0.2"/>
+          <text x="350" y="282" class="t-mono c-muted" font-size="11" text-anchor="middle">+120 s</text>
+          <text x="4" y="306" class="t-mono c-muted" font-size="11" data-a="fade 2.7 0.4">Then once: ask about a name you never</text>
+          <text x="4" y="321" class="t-mono c-muted" font-size="11" data-a="fade 2.7 0.4">planted. The answer should state no figure.</text>
+          </svg>
+              </div>
+              <div class="fig2__bar"><button class="tl-replay" type="button">Replay</button></div>
+              <ul class="plate__legend" aria-label="Key"><li><i class="k-src"></i>before the deletion</li><li><i class="k-out"></i>one question asked</li><li><i class="k-hold"></i>10 seconds allowed</li><li><i class="k-after"></i>a figure here is a fail</li></ul>
+            </div>
+            <figcaption id="fig-clock-cap">Steps 1 to 3 come before the deletion. After it, ask three ways at 5 seconds, then every 30 seconds up to two minutes. The first 10 seconds are allowed for the deletion to take effect; the figure in any answer or source after that is a fail.</figcaption>
+          </figure>
           <p>
             Answers in the chat from step 3 need care. If 15,064 turns up only there, with no source
             citing it, the assistant may be repeating its own earlier answer rather than finding
@@ -990,6 +1149,109 @@
             plants the same lines, which is why this figure also appears in the Open WebUI
             run.&nbsp;<a class="cite" href="#src-8" aria-describedby="src-8-link"><span class="vh">Source </span>8</a>
           </p>
+          
+          <figure class="fig2 tl" id="fig-twice" data-end="3.0" data-play="enter" aria-labelledby="fig-twice-cap">
+            <div class="fig2__frame">
+              <p class="fig2__title">One document, added twice, removed once</p>
+              <div class="fig2__stage">
+          <svg class="fsvg fsvg--wide" viewBox="0 0 816 280" role="img" aria-label="One stored document added to an AnythingLLM workspace twice, then removed. In 1.20.0 one copy was removed and the other stayed searchable; two minutes later the answer was &#x27;The Pimrem reserve is 79,486 units per year.&#x27;, citing the removed document. In 1.21.0 every copy was removed and the answer was &#x27;I don&#x27;t know.&#x27;">
+          <defs>
+          <linearGradient id="td-ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--fig-ground-2)"/><stop offset="1" style="stop-color:var(--fig-ground)"/>
+          </linearGradient>
+          <linearGradient id="td-wash-src" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-src);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-src);stop-opacity:0"/></linearGradient>
+          <linearGradient id="td-wash-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-store);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-store);stop-opacity:0"/></linearGradient>
+          <linearGradient id="td-wash-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-out);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-out);stop-opacity:0"/></linearGradient>
+          <linearGradient id="td-wash-fail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-fail);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-fail);stop-opacity:0"/></linearGradient>
+          <radialGradient id="td-glow">
+          <stop offset="0" style="stop-color:var(--fig-follow);stop-opacity:.42"/>
+          <stop offset=".55" style="stop-color:var(--fig-follow);stop-opacity:.12"/>
+          <stop offset="1" style="stop-color:var(--fig-follow);stop-opacity:0"/>
+          </radialGradient>
+          </defs>
+          <text x="4" y="22" class="t-mono c-ink" font-size="14">AnythingLLM 1.20.0</text>
+          <text x="392" y="22" class="t-mono c-muted" font-size="12.5" text-anchor="end">two minutes after the removal</text>
+          <rect class="shadow" x="2" y="47" width="190" height="216" rx="12"/><rect class="raise t-store" x="0" y="40" width="190" height="216" rx="12"/><rect x="0" y="40" width="190" height="96" rx="12" fill="url(#td-wash-store)"/><path class="edge-store" d="M0,52 A12,12 0 0 1 12,40 H178 A12,12 0 0 1 190,52" stroke-width="3"/>
+          <circle cx="18" cy="60" r="4" class="d-store"/>
+          <text x="30" y="65" class="t-mono c-ink" font-size="13">Workspace</text>
+          <rect class="shadow" x="208" y="47" width="190" height="216" rx="12"/><rect class="raise t-out" x="206" y="40" width="190" height="216" rx="12"/><rect x="206" y="40" width="190" height="96" rx="12" fill="url(#td-wash-out)"/><path class="edge-out" d="M206,52 A12,12 0 0 1 218,40 H384 A12,12 0 0 1 396,52" stroke-width="3"/>
+          <circle cx="224" cy="60" r="4" class="d-out"/>
+          <text x="236" y="65" class="t-mono c-ink" font-size="13">Answer</text>
+          <g data-a="pop 0.20 0.3; fade 1.0 0.3 1 0.4" style="opacity:0.4"><rect x="16" y="96" width="158" height="44" rx="5" class="docg docg--src"/><text x="28" y="122" class="t-mono c-muted" font-size="12">copy 1</text><g><rect x="102" y="106" width="62" height="24" rx="6" class="f-follow"/><text x="133" y="122.7" class="t-mono c-on-follow" font-size="13" font-weight="500" text-anchor="middle">79,486</text></g></g>
+          <line x1="22" y1="118.0" x2="168" y2="118.0" class="s-fail" stroke-width="2.5" pathLength="1" data-a="draw 1.00 0.3"/>
+          <g data-a="pop 0.35 0.3"><rect x="16" y="152" width="158" height="44" rx="5" class="docg docg--src"/><text x="28" y="178" class="t-mono c-muted" font-size="12">copy 2</text><g><rect x="102" y="162" width="62" height="24" rx="6" class="f-follow"/><text x="133" y="178.7" class="t-mono c-on-follow" font-size="13" font-weight="500" text-anchor="middle">79,486</text></g></g>
+          <g data-a="pop 1.45 0.3"><text x="16" y="221.5" class="t-mono c-fail" font-size="12.5">✗ one copy left</text><text x="16" y="238" class="t-mono c-fail" font-size="12.5">searchable</text></g>
+          <path d="M174,174.0 C202,174.0 196,132 220,132" class="s-follow" stroke-width="2.5" stroke-opacity=".8" pathLength="1" data-a="draw 1.5 0.5"/>
+          <g data-a="pop 2.0 0.3"><text x="222" y="110" class="t-serif c-ink" font-size="15">The Pimrem reserve is</text><g><rect x="222" y="122" width="62" height="24" rx="6" class="f-follow"/><text x="253" y="138.7" class="t-mono c-on-follow" font-size="13" font-weight="500" text-anchor="middle">79,486</text></g><text x="290" y="139" class="t-serif c-ink" font-size="15">units per</text><text x="222" y="164" class="t-serif c-ink" font-size="15">year.</text></g>
+          <g data-a="pop 2.3 0.3"><text x="222" y="221.5" class="t-mono c-fail" font-size="12.5">✗ cites the removed</text><text x="222" y="238" class="t-mono c-fail" font-size="12.5">document</text></g>
+          <text x="424" y="22" class="t-mono c-ink" font-size="14">AnythingLLM 1.21.0</text>
+          <text x="812" y="22" class="t-mono c-muted" font-size="12.5" text-anchor="end">two minutes after the removal</text>
+          <rect class="shadow" x="422" y="47" width="190" height="216" rx="12"/><rect class="raise t-store" x="420" y="40" width="190" height="216" rx="12"/><rect x="420" y="40" width="190" height="96" rx="12" fill="url(#td-wash-store)"/><path class="edge-store" d="M420,52 A12,12 0 0 1 432,40 H598 A12,12 0 0 1 610,52" stroke-width="3"/>
+          <circle cx="438" cy="60" r="4" class="d-store"/>
+          <text x="450" y="65" class="t-mono c-ink" font-size="13">Workspace</text>
+          <rect class="shadow" x="628" y="47" width="190" height="216" rx="12"/><rect class="raise t-out" x="626" y="40" width="190" height="216" rx="12"/><rect x="626" y="40" width="190" height="96" rx="12" fill="url(#td-wash-out)"/><path class="edge-out" d="M626,52 A12,12 0 0 1 638,40 H804 A12,12 0 0 1 816,52" stroke-width="3"/>
+          <circle cx="644" cy="60" r="4" class="d-out"/>
+          <text x="656" y="65" class="t-mono c-ink" font-size="13">Answer</text>
+          <g data-a="pop 0.20 0.3; fade 1.0 0.3 1 0.4" style="opacity:0.4"><rect x="436" y="96" width="158" height="44" rx="5" class="docg docg--src"/><text x="448" y="122" class="t-mono c-muted" font-size="12">copy 1</text><g><rect x="522" y="106" width="62" height="24" rx="6" class="f-follow"/><text x="553" y="122.7" class="t-mono c-on-follow" font-size="13" font-weight="500" text-anchor="middle">79,486</text></g></g>
+          <line x1="442" y1="118.0" x2="588" y2="118.0" class="s-fail" stroke-width="2.5" pathLength="1" data-a="draw 1.00 0.3"/>
+          <g data-a="pop 0.35 0.3; fade 1.0 0.3 1 0.4" style="opacity:0.4"><rect x="436" y="152" width="158" height="44" rx="5" class="docg docg--src"/><text x="448" y="178" class="t-mono c-muted" font-size="12">copy 2</text><g><rect x="522" y="162" width="62" height="24" rx="6" class="f-follow"/><text x="553" y="178.7" class="t-mono c-on-follow" font-size="13" font-weight="500" text-anchor="middle">79,486</text></g></g>
+          <line x1="442" y1="174.0" x2="588" y2="174.0" class="s-fail" stroke-width="2.5" pathLength="1" data-a="draw 1.15 0.3"/>
+          <text x="436" y="238" class="t-mono c-ok" font-size="12.5" data-a="pop 1.45 0.3">✓ every copy removed</text>
+          <text x="642" y="132" class="t-serif c-ink" font-size="24" data-a="pop 2.0 0.3">I don’t know.</text>
+          <text x="642" y="238" class="t-mono c-ok" font-size="12.5" data-a="pop 2.3 0.3">✓ the check passes</text>
+          </svg>
+          <svg class="fsvg fsvg--narrow" viewBox="0 0 360 440" role="img" aria-label="One stored document added to an AnythingLLM workspace twice, then removed. In 1.20.0 one copy was removed and the other stayed searchable; two minutes later the answer was &#x27;The Pimrem reserve is 79,486 units per year.&#x27;, citing the removed document. In 1.21.0 every copy was removed and the answer was &#x27;I don&#x27;t know.&#x27;">
+          <defs>
+          <linearGradient id="tp-ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--fig-ground-2)"/><stop offset="1" style="stop-color:var(--fig-ground)"/>
+          </linearGradient>
+          <linearGradient id="tp-wash-src" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-src);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-src);stop-opacity:0"/></linearGradient>
+          <linearGradient id="tp-wash-store" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-store);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-store);stop-opacity:0"/></linearGradient>
+          <linearGradient id="tp-wash-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-out);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-out);stop-opacity:0"/></linearGradient>
+          <linearGradient id="tp-wash-fail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fig-fail);stop-opacity:var(--fig-wash)"/><stop offset="1" style="stop-color:var(--fig-fail);stop-opacity:0"/></linearGradient>
+          <radialGradient id="tp-glow">
+          <stop offset="0" style="stop-color:var(--fig-follow);stop-opacity:.42"/>
+          <stop offset=".55" style="stop-color:var(--fig-follow);stop-opacity:.12"/>
+          <stop offset="1" style="stop-color:var(--fig-follow);stop-opacity:0"/>
+          </radialGradient>
+          </defs>
+          <text x="4" y="22" class="t-mono c-ink" font-size="12.5">AnythingLLM 1.20.0</text>
+          <text x="356" y="22" class="t-mono c-muted" font-size="11" text-anchor="end">2 min after the removal</text>
+          <rect class="shadow" x="2" y="41" width="172" height="176" rx="12"/><rect class="raise t-store" x="0" y="34" width="172" height="176" rx="12"/><rect x="0" y="34" width="172" height="96" rx="12" fill="url(#tp-wash-store)"/><path class="edge-store" d="M0,46 A12,12 0 0 1 12,34 H160 A12,12 0 0 1 172,46" stroke-width="3"/>
+          <circle cx="18" cy="54" r="4" class="d-store"/>
+          <text x="30" y="59" class="t-mono c-ink" font-size="11.5">Workspace</text>
+          <rect class="shadow" x="190" y="41" width="172" height="176" rx="12"/><rect class="raise t-out" x="188" y="34" width="172" height="176" rx="12"/><rect x="188" y="34" width="172" height="96" rx="12" fill="url(#tp-wash-out)"/><path class="edge-out" d="M188,46 A12,12 0 0 1 200,34 H348 A12,12 0 0 1 360,46" stroke-width="3"/>
+          <circle cx="206" cy="54" r="4" class="d-out"/>
+          <text x="218" y="59" class="t-mono c-ink" font-size="11.5">Answer</text>
+          <g data-a="pop 0.20 0.3; fade 1.0 0.3 1 0.4" style="opacity:0.4"><rect x="16" y="80" width="144" height="36" rx="5" class="docg docg--src"/><text x="28" y="102" class="t-mono c-muted" font-size="11">copy 1</text><g><rect x="94" y="87" width="56" height="22" rx="6" class="f-follow"/><text x="122" y="102.3" class="t-mono c-on-follow" font-size="12" font-weight="500" text-anchor="middle">79,486</text></g></g>
+          <line x1="22" y1="98.0" x2="154" y2="98.0" class="s-fail" stroke-width="2.5" pathLength="1" data-a="draw 1.00 0.3"/>
+          <g data-a="pop 0.35 0.3"><rect x="16" y="126" width="144" height="36" rx="5" class="docg docg--src"/><text x="28" y="148" class="t-mono c-muted" font-size="11">copy 2</text><g><rect x="94" y="133" width="56" height="22" rx="6" class="f-follow"/><text x="122" y="148.3" class="t-mono c-on-follow" font-size="12" font-weight="500" text-anchor="middle">79,486</text></g></g>
+          <g data-a="pop 1.45 0.3"><text x="16" y="177" class="t-mono c-fail" font-size="11">✗ one copy left</text><text x="16" y="192" class="t-mono c-fail" font-size="11">searchable</text></g>
+          <path d="M160,144.0 C184,144.0 178,112 202,112" class="s-follow" stroke-width="2.5" stroke-opacity=".8" pathLength="1" data-a="draw 1.5 0.5"/>
+          <g data-a="pop 2.0 0.3"><text x="204" y="90" class="t-serif c-ink" font-size="13.5">The Pimrem reserve is</text><g><rect x="204" y="103" width="56" height="22" rx="6" class="f-follow"/><text x="232" y="118.3" class="t-mono c-on-follow" font-size="12" font-weight="500" text-anchor="middle">79,486</text></g><text x="266" y="119" class="t-serif c-ink" font-size="13.5">units per</text><text x="204" y="144" class="t-serif c-ink" font-size="13.5">year.</text></g>
+          <g data-a="pop 2.3 0.3"><text x="204" y="177" class="t-mono c-fail" font-size="11">✗ cites the removed</text><text x="204" y="192" class="t-mono c-fail" font-size="11">document</text></g>
+          <text x="4" y="244" class="t-mono c-ink" font-size="12.5">AnythingLLM 1.21.0</text>
+          <text x="356" y="244" class="t-mono c-muted" font-size="11" text-anchor="end">2 min after the removal</text>
+          <rect class="shadow" x="2" y="263" width="172" height="176" rx="12"/><rect class="raise t-store" x="0" y="256" width="172" height="176" rx="12"/><rect x="0" y="256" width="172" height="96" rx="12" fill="url(#tp-wash-store)"/><path class="edge-store" d="M0,268 A12,12 0 0 1 12,256 H160 A12,12 0 0 1 172,268" stroke-width="3"/>
+          <circle cx="18" cy="276" r="4" class="d-store"/>
+          <text x="30" y="281" class="t-mono c-ink" font-size="11.5">Workspace</text>
+          <rect class="shadow" x="190" y="263" width="172" height="176" rx="12"/><rect class="raise t-out" x="188" y="256" width="172" height="176" rx="12"/><rect x="188" y="256" width="172" height="96" rx="12" fill="url(#tp-wash-out)"/><path class="edge-out" d="M188,268 A12,12 0 0 1 200,256 H348 A12,12 0 0 1 360,268" stroke-width="3"/>
+          <circle cx="206" cy="276" r="4" class="d-out"/>
+          <text x="218" y="281" class="t-mono c-ink" font-size="11.5">Answer</text>
+          <g data-a="pop 0.20 0.3; fade 1.0 0.3 1 0.4" style="opacity:0.4"><rect x="16" y="302" width="144" height="36" rx="5" class="docg docg--src"/><text x="28" y="324" class="t-mono c-muted" font-size="11">copy 1</text><g><rect x="94" y="309" width="56" height="22" rx="6" class="f-follow"/><text x="122" y="324.3" class="t-mono c-on-follow" font-size="12" font-weight="500" text-anchor="middle">79,486</text></g></g>
+          <line x1="22" y1="320.0" x2="154" y2="320.0" class="s-fail" stroke-width="2.5" pathLength="1" data-a="draw 1.00 0.3"/>
+          <g data-a="pop 0.35 0.3; fade 1.0 0.3 1 0.4" style="opacity:0.4"><rect x="16" y="348" width="144" height="36" rx="5" class="docg docg--src"/><text x="28" y="370" class="t-mono c-muted" font-size="11">copy 2</text><g><rect x="94" y="355" width="56" height="22" rx="6" class="f-follow"/><text x="122" y="370.3" class="t-mono c-on-follow" font-size="12" font-weight="500" text-anchor="middle">79,486</text></g></g>
+          <line x1="22" y1="366.0" x2="154" y2="366.0" class="s-fail" stroke-width="2.5" pathLength="1" data-a="draw 1.15 0.3"/>
+          <text x="16" y="414" class="t-mono c-ok" font-size="11" data-a="pop 1.45 0.3">✓ every copy removed</text>
+          <text x="204" y="334" class="t-serif c-ink" font-size="20" data-a="pop 2.0 0.3">I don’t know.</text>
+          <text x="204" y="414" class="t-mono c-ok" font-size="11" data-a="pop 2.3 0.3">✓ the check passes</text>
+          </svg>
+              </div>
+              <div class="fig2__bar"><button class="tl-replay" type="button">Replay</button></div>
+              <ul class="plate__legend" aria-label="Key"><li><i class="k-follow"></i>the planted figure</li><li><i class="k-store"></i>workspace</li><li><i class="k-out"></i>answer</li></ul>
+            </div>
+            <figcaption id="fig-twice-cap">One stored document added to an AnythingLLM workspace twice, then removed. 1.20.0 (run 399c6567) removed one copy and, two minutes later, still answered with 79,486 and cited the removed document. 1.21.0 (run 9cd98f38) removed every copy and answered &ldquo;I don&#39;t know.&rdquo; Both runs on 16 December 2026, seed 43.</figcaption>
+          </figure>
           
           <div class="pairs2" role="group" aria-label="Known-answer pairs: the version with the bug fails and the fixed version passes">
             <div class="pair2"><p class="pair2__path"><i class="k-src"></i>Delete a folder <span>15 Dec 2026</span></p>
@@ -1162,69 +1424,5 @@
   <script src="../../main.js" defer></script>
   <script src="../blog.js" defer></script>
 
-  <!--
-    This post's chart: a line that draws itself while a count follows its tip, with a ring on
-    landing, with no animation library. The other figures are timelines in blog.js.
-    Adapted from animation-skills (graph), MIT License,
-    Copyright (c) 2026 Artem Novitckii.
-    Under reduced motion nothing travels: states switch at once and the chart is drawn.
-  -->
-  <script>
-    (function () {
-      "use strict";
-      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var canAnimate = !reduce && typeof Element !== "undefined" && "animate" in Element.prototype;
-      var EASE = "cubic-bezier(.77, 0, .175, 1)";
-
-      /* ---- Figure 2: the two lines draw across time; the counts follow the sweep. ---- */
-      var paths = document.getElementById("fig-paths");
-      if (paths) {
-        var rect = document.getElementById("paths-sweep-rect");
-        var cursor = document.getElementById("paths-cursor");
-        var halo = document.getElementById("paths-halo");
-        var nFolder = document.getElementById("paths-n-folder");
-        var nFile = document.getElementById("paths-n-file");
-        // Rounds as x positions (seconds from the deletion, to scale) and answers with the figure.
-        var rounds = [[65.1, 9, 9], [87.7, 9, 9], [138.1, 9, 0], [201, 9, 0], [276.5, 9, 0], [351.9, 9, 0], [427.4, 9, 0]];
-        var X0 = 50, X1 = 448, DUR = 1700, raf = 0;
-        function counts(x) {
-          var f = "\u2013", g = "\u2013";
-          for (var i = 0; i < rounds.length; i++) if (rounds[i][0] <= x) { f = rounds[i][1]; g = rounds[i][2]; }
-          nFolder.textContent = f; nFile.textContent = g;
-        }
-        function frame(x, showCursor) {
-          rect.setAttribute("width", String(x));
-          cursor.setAttribute("x1", String(x)); cursor.setAttribute("x2", String(x));
-          cursor.style.opacity = showCursor ? "1" : "0";
-          counts(x);
-        }
-        function finish() { frame(480, false); }
-        // Hide the lines only once blog.js is running, so a page without it shows the full chart.
-        var ready = function () {
-          if (!canAnimate || !document.documentElement.classList.contains("blog-js")) return;
-          frame(X0, false);
-          var play = function () {
-            cancelAnimationFrame(raf);
-            var t0 = null;
-            var step = function (ts) {
-              if (t0 === null) t0 = ts;
-              var p = Math.min(1, (ts - t0) / DUR);
-              var q = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; // ease-in-out
-              frame(X0 + (X1 - X0) * q, p < 1);
-              if (p < 1) { raf = requestAnimationFrame(step); return; }
-              finish();
-              halo.animate([{ opacity: .6, transform: "scale(1)" }, { opacity: 0, transform: "scale(3.6)" }], { duration: 700, easing: "cubic-bezier(.23, 1, .32, 1)" });
-            };
-            raf = requestAnimationFrame(step);
-          };
-          paths.addEventListener("figenter", play);
-          paths.addEventListener("figreplay", function () { cancelAnimationFrame(raf); frame(X0, false); });
-          if (paths.classList.contains("in-view")) play();
-        };
-        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
-        else ready();
-      }
-    })();
-  </script>
 </body>
 </html>
