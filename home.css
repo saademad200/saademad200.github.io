@@ -277,3 +277,16 @@
 /* client and company work: two wide cards a row, so the four cards come out close in height */
 @media (min-width: 1100px) { .group:nth-of-type(2) .cards3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { #skills.section, #experience.section { padding-block: var(--s-5); } }
+
+/* What I build: one row per area, each linking to the projects on the page that show it. */
+.areas { list-style: none; }
+.area { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px var(--s-5); padding-block: var(--s-3); border-bottom: 1px solid var(--rule); }
+.area__name { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.area__body { font-size: .9375rem; line-height: 1.5; color: var(--muted); }
+.area__see { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 0 var(--s-3); align-items: baseline; }
+.area__see .link { display: inline-block; padding-block: 6px; }
+.area__k { font: 400 .6875rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#work .areas + .group { margin-top: var(--s-6); }
+@media (min-width: 900px) { .area { grid-template-columns: 17rem minmax(0, 1fr); } .area__body > p:first-child { max-width: 46rem; } }
+.card3:target { border-color: var(--accent); background: var(--accent-tint); }
+@media (min-width: 700px) { .cards3 .card3--wide { grid-column: 1 / -1; } }
